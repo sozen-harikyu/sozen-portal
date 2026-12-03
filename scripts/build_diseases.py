@@ -1974,7 +1974,7 @@ def resolve_subdomain_papers(d: dict, ev: dict) -> tuple[str, list]:
 
 def render_category_cards(d: dict) -> str:
     """案B：ツボ詳細一覧・論文エビデンスを折りたたみ収納し、受診最優先サインを見やすく配置する。"""
-    ev = CATEGORY_EVIDENCE.get(d["category"])
+    ev = CATEGORY_EVIDENCE.get(d["category"]) or CATEGORY_EVIDENCE.get("自律神経のお悩み")
     if not ev:
         return ""
     ev = resolve_specialized_acupoint_profile(d, ev)
@@ -2013,7 +2013,7 @@ def render_category_cards(d: dict) -> str:
     paper_cnt = len(paper_rows_list)
 
     return f'''
-    <details id="sec-acupoints" class="bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">
+    <details id="sec-acupoints" class="scroll-mt-6 bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">
       <summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#faf8f4] transition-colors">
         <div>
           <p class="text-[11px] font-bold text-[#b68d40]">04. ツボ詳細・セルフケア一覧</p>
@@ -2036,7 +2036,7 @@ def render_category_cards(d: dict) -> str:
       </div>
     </details>
 
-    <details id="sec-evidence" class="bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">
+    <details id="sec-evidence" class="scroll-mt-6 bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">
       <summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#faf8f4] transition-colors">
         <div>
           <p class="text-[11px] font-bold text-[#b68d40]">05. 医学的根拠・国際査読論文（PubMed / Cochrane）</p>
@@ -2979,12 +2979,35 @@ def render_detail_html(d: dict, by_category: dict[str, list[dict]]) -> str:
     </div>
   </div>
   <script>
-    document.querySelectorAll('a[href^="#sec-"]').forEach(function(a){{
-      a.addEventListener('click', function(){{
-        var target = document.querySelector(a.getAttribute('href'));
-        if (target && target.tagName === 'DETAILS') target.open = true;
+    (function(){{
+      function jumpToSection(hash, smooth){{
+        if (!hash || hash.indexOf('#sec-') !== 0) return;
+        var target = document.querySelector(hash);
+        if (!target) return;
+        var detailsEl = target.tagName === 'DETAILS' ? target : target.closest('details');
+        if (detailsEl) detailsEl.open = true;
+        requestAnimationFrame(function(){{
+          requestAnimationFrame(function(){{
+            var rect = target.getBoundingClientRect();
+            var top = window.pageYOffset + rect.top - 16;
+            window.scrollTo({{ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' }});
+          }});
+        }});
+      }}
+      document.querySelectorAll('a[href^="#sec-"]').forEach(function(a){{
+        a.addEventListener('click', function(e){{
+          var hash = a.getAttribute('href');
+          var target = document.querySelector(hash);
+          if (!target) return;
+          e.preventDefault();
+          if (history.replaceState) history.replaceState(null, '', hash);
+          jumpToSection(hash, true);
+        }});
       }});
-    }});
+      if (window.location.hash && window.location.hash.indexOf('#sec-') === 0) {{
+        window.addEventListener('load', function(){{ jumpToSection(window.location.hash, false); }});
+      }}
+    }})();
   </script>
 </body>
 </html>'''
