@@ -59,87 +59,6 @@
       .tab-btn { flex: 1 1 44%; font-size: 0.8rem; padding: 8px 10px; }
     }
 
-    /* ★ 感覚的に開く「疾患クイック検索バー」（diseases.json自動連動） */
-    .quick-search-card {
-      background: #ffffff;
-      border: 1.5px solid #e5d5b5;
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .quick-search-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-    .quick-search-label { font-size: 0.84rem; font-weight: 800; color: var(--primary); }
-    .quick-search-count { font-size: 0.72rem; font-weight: 700; color: #8c6239; background: #faf5eb; padding: 2px 10px; border-radius: 9999px; border: 1px solid #e5d5b5; }
-    .quick-search-input-wrap { display: flex; gap: 8px; }
-    .quick-search-input {
-      flex: 1;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1.5px solid #d4c8b4;
-      font-size: 0.9rem;
-      font-family: inherit;
-      outline: none;
-      background: #faf9f6;
-    }
-    .quick-search-input:focus { border-color: var(--primary); background: #fff; }
-    .quick-search-all-btn {
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-    }
-    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .quick-chip {
-      padding: 4px 10px;
-      border-radius: 9999px;
-      background: #f8f5ef;
-      border: 1px solid #e8e3d9;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #475569;
-      cursor: pointer;
-    }
-    .quick-chip:hover { background: #faf0da; color: var(--primary); border-color: var(--color-honiin); }
-    .quick-results {
-      margin-top: 10px;
-      border-top: 1px dashed #e8e3d9;
-      padding-top: 10px;
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .quick-results.open { display: flex; }
-    .quick-result-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: #faf9f6;
-      border: 1px solid #ece6da;
-      text-decoration: none;
-      color: var(--text-dark);
-      transition: 0.15s;
-    }
-    .quick-result-item:hover { background: #faf5eb; border-color: var(--color-honiin); }
-    .quick-result-name { font-size: 0.86rem; font-weight: 700; color: var(--primary); }
-    .quick-result-cat { font-size: 0.7rem; color: #8c6239; background: #fff; border: 1px solid #e5d5b5; padding: 2px 8px; border-radius: 9999px; white-space: nowrap; }
-
     .map-dashboard { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 16px; margin-bottom: 24px; box-shadow: var(--shadow-sm); }
     .map-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px dashed var(--border); padding-bottom: 10px; flex-wrap: wrap; gap: 8px; }
     .map-title { font-family: 'Cinzel', serif; font-size: 0.9rem; color: var(--primary); font-weight: 700; letter-spacing: 0.1em; }
@@ -356,28 +275,6 @@
     </div>
   </div>
 
-  <!-- ★ 感覚的にパッと開く「症状・疾患クイック検索」（diseases.json自動連動） -->
-  <div class="quick-search-card">
-    <div class="quick-search-top">
-      <span class="quick-search-label">🔍 気になる症状・病名からすぐ調べる</span>
-      <span class="quick-search-count" id="quickDiseaseCount">疾患解説ページ連動中</span>
-    </div>
-    <div class="quick-search-input-wrap">
-      <input type="text" id="quickDiseaseInput" class="quick-search-input" placeholder="例：耳鳴り、腰痛、不眠、めまい、テニス肘..." oninput="renderQuickDiseaseResults()">
-      <a href="./disease/index.html" class="quick-search-all-btn">一覧へ →</a>
-    </div>
-    <div class="quick-chips">
-      <button type="button" class="quick-chip" onclick="setQuickSearch('耳鳴り')">耳鳴り</button>
-      <button type="button" class="quick-chip" onclick="setQuickSearch('めまい')">めまい</button>
-      <button type="button" class="quick-chip" onclick="setQuickSearch('自律神経')">自律神経</button>
-      <button type="button" class="quick-chip" onclick="setQuickSearch('腰痛')">腰痛</button>
-      <button type="button" class="quick-chip" onclick="setQuickSearch('五十肩')">五十肩</button>
-      <button type="button" class="quick-chip" onclick="setQuickSearch('不眠')">不眠</button>
-      <button type="button" class="quick-chip" onclick="setQuickSearch('鼻炎')">鼻炎</button>
-    </div>
-    <div class="quick-results" id="quickDiseaseResults"></div>
-  </div>
-
   <div id="clinicsSection">
     <div class="map-dashboard">
       <div class="map-top-bar">
@@ -534,8 +431,6 @@
         if (!Array.isArray(list) || !list.length) return;
         allDiseases = list;
         var cnt = list.length.toLocaleString();
-        var countEl = document.getElementById('quickDiseaseCount');
-        if (countEl) countEl.textContent = '全' + cnt + '疾患と自動連動';
         var navBtn = document.getElementById('navDiseaseBtn');
         if (navBtn) navBtn.textContent = '🌿 症状から探す（' + cnt + '件）';
         var bBtn = document.getElementById('bridgeDiseaseBtn');
@@ -544,42 +439,6 @@
         if (bDesc) bDesc.textContent = '全' + cnt + '疾患の解説ページから、気になる症状の原因と鍼灸アプローチを確認できます。';
       })
       .catch(function() {});
-  }
-
-  function setQuickSearch(word) {
-    var inp = document.getElementById('quickDiseaseInput');
-    if (!inp) return;
-    inp.value = word;
-    renderQuickDiseaseResults();
-    inp.focus();
-  }
-
-  function renderQuickDiseaseResults() {
-    var inp = document.getElementById('quickDiseaseInput');
-    var box = document.getElementById('quickDiseaseResults');
-    if (!inp || !box) return;
-    var q = (inp.value || '').trim().toLowerCase();
-    if (!q) {
-      box.classList.remove('open');
-      box.innerHTML = '';
-      return;
-    }
-    var hits = allDiseases.filter(function(d) {
-      var hay = ((d.name || '') + ' ' + (d.keywords || '') + ' ' + (d.category || '') + ' ' + (d.summary || '')).toLowerCase();
-      return hay.indexOf(q) !== -1;
-    }).slice(0, 8);
-
-    box.classList.add('open');
-    if (!hits.length) {
-      box.innerHTML = '<div style="font-size:0.8rem;color:#64748b;padding:4px 2px;">該当する疾患が見つかりませんでした。<a href="./disease/index.html" style="color:var(--primary);font-weight:700;">疾患一覧ページ</a>から探すこともできます。</div>';
-      return;
-    }
-    box.innerHTML = hits.map(function(d) {
-      return '<a class="quick-result-item" href="./disease/' + encodeURIComponent(d.slug) + '.html">' +
-        '<span class="quick-result-name">' + escapeHtml(d.name) + '</span>' +
-        '<span class="quick-result-cat">' + escapeHtml(d.category || '解説') + ' →</span>' +
-      '</a>';
-    }).join('');
   }
 
   function openDiagnosisModal() { dIdx = 0; dTags = []; renderDiagnosisQuestion(); document.getElementById('diagModalOverlay').classList.add('active'); }
@@ -624,6 +483,12 @@
     document.getElementById('tabCases').classList.toggle('active', t==='cases');
     document.getElementById('clinicsSection').style.display = (t==='clinics') ? 'block' : 'none';
     document.getElementById('casesSection').style.display = (t==='cases') ? 'block' : 'none';
+  }
+  function toPublicDriveImageUrl(u) {
+    if (!u) return '';
+    var m = String(u).match(/[?&]id=([a-zA-Z0-9_-]{25,})/);
+    if (m && m[1]) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w800';
+    return u;
   }
   function escapeHtml(s) { return !s ? '' : String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   function openInfoModal() { document.getElementById('infoModalOverlay').classList.add('active'); }
@@ -720,7 +585,8 @@
       var hpBtn = c.hpUrl ? '<a href="' + escapeHtml(c.hpUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-phone-action" style="margin-bottom:8px;">🌐 公式HPで詳細を見る</a>' : '';
 
       var badgeHtml = b ? '<span class="' + bc + '">' + escapeHtml(b) + '</span>' : '';
-      var photoHtml = c.imageUrl ? '<div class="clinic-photo-box"><img src="' + escapeHtml(c.imageUrl) + '" class="clinic-photo-img" loading="lazy" alt="' + escapeHtml(n) + '"></div>' : '';
+      var safeImgUrl = toPublicDriveImageUrl(c.imageUrl);
+      var photoHtml = safeImgUrl ? '<div class="clinic-photo-box"><img src="' + escapeHtml(safeImgUrl) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(c.imageUrl) + '\';" class="clinic-photo-img" loading="lazy" alt="' + escapeHtml(n) + '"></div>' : '';
       var accessHtml = c.access ? '<div class="detail-line">📍 <a href="https://maps.google.com/?q=' + encodeURIComponent(n + ' ' + c.access) + '" target="_blank" rel="noopener noreferrer" class="map-direct-link">' + escapeHtml(c.access) + '</a></div>' : '';
       var hoursHtml = c.hours ? '<div class="detail-line">🕒 ' + escapeHtml(c.hours) + '</div>' : '';
 
