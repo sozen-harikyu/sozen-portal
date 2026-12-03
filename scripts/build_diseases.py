@@ -2820,13 +2820,16 @@ def render_detail_html(d: dict, by_category: dict[str, list[dict]]) -> str:
         content_cards = (
             f'{visual_hero_card}'
             f'{yt_card_html}'
-            f'<details id="sec-acupoints" class="bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden" open>'
+            f'<div class="space-y-2.5">'
+            f'<details class="scroll-mt-6 bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden" open>'
             f'<summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#faf8f4] transition-colors">'
-            f'<div><p class="text-[11px] font-bold text-[#b68d40]">詳細解説</p>'
+            f'<div><p class="text-[11px] font-bold text-[#b68d40]">詳細解説・作用機序</p>'
             f'<h2 class="font-mincho text-sm sm:text-base font-bold text-[#16284c]">{e(d["name"])}の詳しい医学解説・施術方針</h2></div>'
             f'<span class="chev text-slate-400 shrink-0">▼</span></summary>'
             f'<div class="px-5 sm:px-7 pb-6 pt-4 border-t border-[#ece6da] rich-article">{rich_with_mech}</div>'
             f'</details>'
+            + render_category_cards(d)
+            + '</div>'
         )
     else:
         src_link = (
@@ -2841,15 +2844,16 @@ def render_detail_html(d: dict, by_category: dict[str, list[dict]]) -> str:
             f'<div class="rounded-2xl bg-[#faf8f4] border border-[#ece6da] p-4 text-sm text-slate-700 leading-relaxed">{e(a)}</div>'
             for a in approaches
         )
+        mech_block_inner = mech_block_html.replace('id="sec-mechanism"', '', 1)
         acc_mech = (
-            f'<details id="sec-mechanism" class="bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">'
+            f'<details id="sec-mechanism" class="scroll-mt-6 bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">'
             f'<summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#faf8f4] transition-colors">'
             f'<div><p class="text-[11px] font-bold text-[#b68d40]">01. 原因とメカニズム</p>'
             f'<h2 class="font-mincho text-sm sm:text-base font-bold text-[#16284c]">なぜ症状が起きるのか・鍼灸の作用機序を読む</h2></div>'
             f'<span class="chev text-slate-400 shrink-0">▼</span></summary>'
             f'<div class="px-5 pb-5 pt-4 border-t border-[#ece6da] space-y-4">'
             f'<p class="text-sm sm:text-[15px] text-slate-700 leading-[1.85]">{e(d["mechanism"])}{src_link}</p>'
-            f'{mech_block_html}'
+            f'{mech_block_inner}'
             f'</div></details>'
         )
         acc_sym = (
