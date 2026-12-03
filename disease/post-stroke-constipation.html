@@ -112,7 +112,7 @@
 ・下剤に頼る量が増えてしまい、お腹の張りや不快感がつらい
 ・排便時の強いいきみによる血圧上昇が心配で、スムーズに排便したい
 ・リハビリや食事管理に加えて、安全に併用できる排便サポートを探している</span></li></ul></div></details><details class="bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden"><summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#faf8f4] transition-colors"><div><p class="text-[11px] font-bold text-[#b68d40]">03. 当院の施術アプローチ</p><h2 class="font-mincho text-sm sm:text-base font-bold text-[#16284c]">施術の進め方・改善のポイントを見る</h2></div><span class="chev text-slate-400 shrink-0">▼</span></summary><div class="px-5 pb-5 pt-4 border-t border-[#ece6da] space-y-2.5"><div class="rounded-2xl bg-[#faf8f4] border border-[#ece6da] p-4 text-sm text-slate-700 leading-relaxed">主治医による排便管理・水分栄養指導を前提とし、天枢・大横・足三里・支溝・上巨虚など腸管の迷走神経反射を促す経穴を中心に穏やかな鍼灸・温灸を行います。排便時の過度ないきみ（血圧急上昇リスク）を減らし、リハビリに取り組みやすい体調づくりを支えます。※激しい腹痛、嘔吐、発熱、血便、排ガス・排便が完全に止まった状態（腸閉塞の疑い）がある場合は直ちに医療機関を受診してください。</div></div></details>
-    <details id="sec-acupoints" class="bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">
+    <details id="sec-acupoints" class="scroll-mt-6 bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">
       <summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#faf8f4] transition-colors">
         <div>
           <p class="text-[11px] font-bold text-[#b68d40]">04. ツボ詳細・セルフケア一覧</p>
@@ -135,7 +135,7 @@
       </div>
     </details>
 
-    <details id="sec-evidence" class="bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">
+    <details id="sec-evidence" class="scroll-mt-6 bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">
       <summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#faf8f4] transition-colors">
         <div>
           <p class="text-[11px] font-bold text-[#b68d40]">05. 医学的根拠・国際査読論文（PubMed / Cochrane）</p>
@@ -202,12 +202,35 @@ A. はい。お薬の調整は必ず主治医と相談しながら行い、鍼�
     </div>
   </div>
   <script>
-    document.querySelectorAll('a[href^="#sec-"]').forEach(function(a){
-      a.addEventListener('click', function(){
-        var target = document.querySelector(a.getAttribute('href'));
-        if (target && target.tagName === 'DETAILS') target.open = true;
+    (function(){
+      function jumpToSection(hash, smooth){
+        if (!hash || hash.indexOf('#sec-') !== 0) return;
+        var target = document.querySelector(hash);
+        if (!target) return;
+        var detailsEl = target.tagName === 'DETAILS' ? target : target.closest('details');
+        if (detailsEl) detailsEl.open = true;
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){
+            var rect = target.getBoundingClientRect();
+            var top = window.pageYOffset + rect.top - 16;
+            window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
+          });
+        });
+      }
+      document.querySelectorAll('a[href^="#sec-"]').forEach(function(a){
+        a.addEventListener('click', function(e){
+          var hash = a.getAttribute('href');
+          var target = document.querySelector(hash);
+          if (!target) return;
+          e.preventDefault();
+          if (history.replaceState) history.replaceState(null, '', hash);
+          jumpToSection(hash, true);
+        });
       });
-    });
+      if (window.location.hash && window.location.hash.indexOf('#sec-') === 0) {
+        window.addEventListener('load', function(){ jumpToSection(window.location.hash, false); });
+      }
+    })();
   </script>
 </body>
 </html>

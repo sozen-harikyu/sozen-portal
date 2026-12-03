@@ -112,7 +112,7 @@
 ・骨盤底筋体操を続けているが、なかなかスッキリ改善しない
 ・授乳中で薬を使いにくく、身体に優しい方法でケアしたい
 ・産後の腰痛や骨盤周囲の違和感・疲労感もあわせて整えたい</span></li></ul></div></details><details class="bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden"><summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#faf8f4] transition-colors"><div><p class="text-[11px] font-bold text-[#b68d40]">03. 当院の施術アプローチ</p><h2 class="font-mincho text-sm sm:text-base font-bold text-[#16284c]">施術の進め方・改善のポイントを見る</h2></div><span class="chev text-slate-400 shrink-0">▼</span></summary><div class="px-5 pb-5 pt-4 border-t border-[#ece6da] space-y-2.5"><div class="rounded-2xl bg-[#faf8f4] border border-[#ece6da] p-4 text-sm text-slate-700 leading-relaxed">産婦人科の1か月健診等で産褥経過に問題がないことを確認したうえで、自宅での骨盤底筋訓練（PFMT）と併用して施術します。仙骨部（次髎・中髎など）や下腹部・下肢の関連経穴（三陰交・陰陵泉・足三里など）へ穏やかな鍼・温灸を行い、骨盤底の神経支配と血流・筋回復を支えます。※排尿痛・血尿・発熱（尿路感染の疑い）、強い下腹部痛、腟からの臓器脱感がある場合は速やかに産婦人科・泌尿器科を受診してください。</div></div></details>
-    <details id="sec-acupoints" class="bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">
+    <details id="sec-acupoints" class="scroll-mt-6 bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">
       <summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#faf8f4] transition-colors">
         <div>
           <p class="text-[11px] font-bold text-[#b68d40]">04. ツボ詳細・セルフケア一覧</p>
@@ -135,7 +135,7 @@
       </div>
     </details>
 
-    <details id="sec-evidence" class="bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">
+    <details id="sec-evidence" class="scroll-mt-6 bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">
       <summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#faf8f4] transition-colors">
         <div>
           <p class="text-[11px] font-bold text-[#b68d40]">05. 医学的根拠・国際査読論文（PubMed / Cochrane）</p>
@@ -202,12 +202,35 @@ A. はい。国際メタ解析でも骨盤底筋訓練（PFMT）との併用で�
     </div>
   </div>
   <script>
-    document.querySelectorAll('a[href^="#sec-"]').forEach(function(a){
-      a.addEventListener('click', function(){
-        var target = document.querySelector(a.getAttribute('href'));
-        if (target && target.tagName === 'DETAILS') target.open = true;
+    (function(){
+      function jumpToSection(hash, smooth){
+        if (!hash || hash.indexOf('#sec-') !== 0) return;
+        var target = document.querySelector(hash);
+        if (!target) return;
+        var detailsEl = target.tagName === 'DETAILS' ? target : target.closest('details');
+        if (detailsEl) detailsEl.open = true;
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){
+            var rect = target.getBoundingClientRect();
+            var top = window.pageYOffset + rect.top - 16;
+            window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
+          });
+        });
+      }
+      document.querySelectorAll('a[href^="#sec-"]').forEach(function(a){
+        a.addEventListener('click', function(e){
+          var hash = a.getAttribute('href');
+          var target = document.querySelector(hash);
+          if (!target) return;
+          e.preventDefault();
+          if (history.replaceState) history.replaceState(null, '', hash);
+          jumpToSection(hash, true);
+        });
       });
-    });
+      if (window.location.hash && window.location.hash.indexOf('#sec-') === 0) {
+        window.addEventListener('load', function(){ jumpToSection(window.location.hash, false); });
+      }
+    })();
   </script>
 </body>
 </html>

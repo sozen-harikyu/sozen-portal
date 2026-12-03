@@ -216,12 +216,35 @@
     </div>
   </div>
   <script>
-    document.querySelectorAll('a[href^="#sec-"]').forEach(function(a){
-      a.addEventListener('click', function(){
-        var target = document.querySelector(a.getAttribute('href'));
-        if (target && target.tagName === 'DETAILS') target.open = true;
+    (function(){
+      function jumpToSection(hash, smooth){
+        if (!hash || hash.indexOf('#sec-') !== 0) return;
+        var target = document.querySelector(hash);
+        if (!target) return;
+        var detailsEl = target.tagName === 'DETAILS' ? target : target.closest('details');
+        if (detailsEl) detailsEl.open = true;
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){
+            var rect = target.getBoundingClientRect();
+            var top = window.pageYOffset + rect.top - 16;
+            window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
+          });
+        });
+      }
+      document.querySelectorAll('a[href^="#sec-"]').forEach(function(a){
+        a.addEventListener('click', function(e){
+          var hash = a.getAttribute('href');
+          var target = document.querySelector(hash);
+          if (!target) return;
+          e.preventDefault();
+          if (history.replaceState) history.replaceState(null, '', hash);
+          jumpToSection(hash, true);
+        });
       });
-    });
+      if (window.location.hash && window.location.hash.indexOf('#sec-') === 0) {
+        window.addEventListener('load', function(){ jumpToSection(window.location.hash, false); });
+      }
+    })();
   </script>
 </body>
 </html>
