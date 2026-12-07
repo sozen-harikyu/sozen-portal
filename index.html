@@ -1,750 +1,1499 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>そうぜん鍼灸院グループ｜全国総合予約・疾患解説ポータル</title>
-  <meta name="description" content="銀座そうぜん鍼灸院グループの全国6院（銀座本院・川口・大宮・横浜・博多・田無）公式予約ポータル。全1,200疾患の症状解説・ツボ図解・臨床改善事例・採用情報をご覧いただけます。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
-  <style>
+&lt;!DOCTYPE html&gt;
+
+&lt;html lang=&quot;ja&quot;&gt;
+
+&lt;head&gt;
+
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+  &lt;title&gt;そうぜん鍼灸院グループ｜全国総合予約・疾患解説ポータル&lt;/title&gt;
+
+  &lt;meta name=&quot;description&quot; content=&quot;銀座そうぜん鍼灸院グループの全国6院（銀座本院・川口・大宮・横浜・博多・田無）公式予約ポータル。全1,200疾患の症状解説・ツボ図解・臨床改善事例・採用情報をご覧いただけます。&quot;&gt;
+
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Noto+Sans+JP:wght@400;500;600;700;900&amp;family=Noto+Serif+JP:wght@700;900&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+  &lt;style&gt;
+
     :root { --bg: #f6f4ef; --surface: #ffffff; --primary: #16284c; --color-honiin: #b68d40; --color-honkyoten: #eab308; --color-chokkei: #65a30d; --text-dark: #1e293b; --text-muted: #64748b; --border: #e8e3d9; --radius: 14px; --radius-sm: 8px; --shadow-sm: 0 4px 14px rgba(15,44,77,0.05); }
+
     * { box-sizing: border-box; }
-    body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text-dark); margin: 0; padding: 20px 12px 48px; line-height: 1.6; }
+
+    body { font-family: &#39;Noto Sans JP&#39;, sans-serif; background: var(--bg); color: var(--text-dark); margin: 0; padding: 20px 12px 48px; line-height: 1.6; }
+
     .portal-wrap { max-width: 860px; margin: 0 auto; overflow-x: hidden; }
+
     .brand-header { text-align: center; margin-bottom: 18px; }
-    .brand-en { font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.3em; color: #9a733e; text-transform: uppercase; font-weight: 700; }
-    .brand-title { font-family: 'Noto Serif JP', serif; font-size: 2.2rem; font-weight: 900; color: var(--primary); margin: 4px 0; }
+
+    .brand-en { font-family: &#39;Cinzel&#39;, serif; font-size: 0.85rem; letter-spacing: 0.3em; color: #9a733e; text-transform: uppercase; font-weight: 700; }
+
+    .brand-title { font-family: &#39;Noto Serif JP&#39;, serif; font-size: 2.2rem; font-weight: 900; color: var(--primary); margin: 4px 0; }
+
     .brand-desc { font-size: 0.9rem; color: var(--text-muted); }
+
     @media (max-width:600px){ .brand-title{ font-size:1.6rem; } }
 
+
+
     /* ★ 4つ並び共通メニュー */
+
     .main-tabs { text-align: center; margin-bottom: 20px; }
+
     .main-tabs-capsule {
+
       display: inline-flex;
+
       flex-wrap: wrap;
+
       justify-content: center;
+
       align-items: center;
+
       gap: 6px;
+
       background: #ffffff;
+
       padding: 6px;
+
       border-radius: 9999px;
+
       border: 1px solid #e8e3d9;
+
       box-shadow: 0 3px 12px rgba(22,40,76,0.06);
+
     }
+
     .tab-btn {
+
       padding: 9px 16px;
+
       background: transparent;
+
       border: none;
+
       border-radius: 9999px;
+
       font-family: 'Noto Sans JP', sans-serif;
+
       font-size: 0.85rem;
+
       font-weight: 700;
+
       color: #475569;
+
       cursor: pointer;
+
       transition: 0.18s;
+
       text-decoration: none;
+
       display: inline-flex;
+
       align-items: center;
+
       justify-content: center;
+
       gap: 4px;
+
       white-space: nowrap;
+
     }
+
     .tab-btn:hover { background: #faf5eb; color: var(--primary); }
+
     .tab-btn.tab-recruit { color: #8c6239; }
+
     .tab-btn.active { background: var(--primary); color: #ffffff; box-shadow: 0 2px 8px rgba(22,40,76,0.2); }
+
     @media (max-width:600px){
+
       .main-tabs-capsule { border-radius: 20px; width: 100%; }
+
       .tab-btn { flex: 1 1 44%; font-size: 0.8rem; padding: 8px 10px; }
+
     }
+
+
 
     .map-dashboard { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 16px; margin-bottom: 24px; box-shadow: var(--shadow-sm); }
+
     .map-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px dashed var(--border); padding-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+
     .map-title { font-family: 'Cinzel', serif; font-size: 0.9rem; color: var(--primary); font-weight: 700; letter-spacing: 0.1em; }
+
     .map-indicator { display: flex; gap: 12px; font-size: 0.75rem; font-weight: 700; }
+
     .dot-gold, .dot-yellow, .dot-green { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; }
+
     .dot-gold { background: var(--color-honiin); } .dot-yellow { background: var(--color-honkyoten); } .dot-green { background: var(--color-chokkei); }
 
+
+
     .map-hint-text { font-size: 0.84rem; color: var(--text-muted); text-align: center; margin-bottom: 10px; }
+
     .map-container-relative { position: relative; max-width: 580px; margin: 0 auto 16px; }
+
     .svg-map-stage { width: 100%; height: auto; display: block; }
 
+
+
     /* ★ キャラ＋「初めての方へ」のみスッキリ配置 */
+
     .mascot-combo-wrapper {
+
       position: absolute;
+
       top: 0%;
+
       left: 0%;
+
       display: flex;
+
       align-items: center;
+
       justify-content: flex-start;
+
       gap: 12px;
+
       z-index: 10;
+
     }
+
     .central-mascot-img {
+
       width: 106px;
+
       height: auto;
+
       object-fit: contain;
+
       mix-blend-mode: multiply;
+
       filter: drop-shadow(0 4px 6px rgba(15,44,77,0.1));
+
       animation: bounce 3s infinite ease-in-out;
+
       z-index: 2;
+
     }
+
     @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 
+
+
     .guide-bubble-card {
+
       background: #fff;
+
       padding: 12px 12px;
+
       border-radius: 16px;
+
       border: 2px solid var(--color-honiin);
+
       box-shadow: 0 4px 10px rgba(15,44,77,0.08);
+
       text-align: center;
+
       width: 152px;
+
       cursor: pointer;
+
       transition: 0.2s;
+
       position: relative;
+
     }
+
     .guide-bubble-card:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(15,44,77,0.12); }
+
     .guide-bubble-title { font-weight: 800; color: var(--primary); font-size: 0.82rem; margin-bottom: 6px; line-height: 1.25; }
+
     .guide-bubble-desc { font-size: 0.75rem; color: #713f12; font-weight: 700; background: #fef08a; border-radius: 8px; padding: 4px 6px; margin: 0 2px; }
 
+
+
     .right-bubble::after { content:''; position:absolute; top:50%; left:-7px; transform:translateY(-50%); border-width:7px 7px 7px 0; border-style:solid; border-color:transparent var(--color-honiin) transparent transparent; }
+
     .right-bubble::before { content:''; position:absolute; top:50%; left:-4px; transform:translateY(-50%); border-width:6px 6px 6px 0; border-style:solid; border-color:transparent #fff transparent transparent; z-index:1; }
 
+
+
     @media (max-width: 600px) {
+
       .map-container-relative { display: flex; flex-direction: column; }
+
       .mascot-combo-wrapper {
+
         position: relative;
+
         top: auto; left: auto;
+
         order: 2;
+
         margin: 14px auto 0;
+
         width: 100%;
+
         gap: 12px;
+
         justify-content: center;
+
       }
+
       .svg-map-stage { order: 1; width: 100%; }
+
       .guide-bubble-card { width: 160px; padding: 10px 10px; }
+
       .central-mascot-img { width: 90px; }
+
     }
+
+
 
     .tile-pref { stroke: #fff; stroke-width: 1.5px; cursor: pointer; transition: 0.2s; }
+
     .tile-pref:hover { fill: #fef08a !important; stroke: #ca8a04 !important; stroke-width: 2.5px; }
+
     .tile-pref.active { fill: #0f2c4d !important; stroke: #b38e5d !important; stroke-width: 3px; }
+
     .t-label { font-size: 13px; font-weight: 700; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+
     .t-small { font-size: 11px; } .t-vsmall { font-size: 9.5px; }
 
+
+
     .area-tags-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+
     .area-pill { padding: 6px 16px; background: #fff; border: 1px solid var(--border); border-radius: 30px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+
     .area-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+
+
     .filter-panel { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 24px; box-shadow: var(--shadow-sm); }
+
     .filter-title { font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+
     .filter-tags-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+
     .filter-tag-btn { padding: 4px 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 20px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+
     .filter-tag-btn.active { background: var(--color-honiin); color: #fff; border-color: var(--color-honiin); }
 
+
+
     .list-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; border-bottom: 1.5px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+
     .list-heading { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; font-weight: 700; color: var(--primary); margin: 0; }
+
     .count-tag { font-family: 'Cinzel', serif; font-size: 0.75rem; color: var(--color-honiin); background: #faf5ed; border: 1px solid rgba(179,142,93,0.3); padding: 2px 10px; border-radius: 12px; font-weight: 700; }
 
+
+
     .cases-header-wrap { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1.5px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+
     .cases-header-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
     .symptom-select-box { padding: 6px 12px; border-radius: 8px; border: 2px solid var(--color-honiin); font-weight: 700; color: var(--primary); font-size: 0.85rem; outline: none; cursor: pointer; background: #fff; }
+
     .disease-bridge-banner {
+
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+
       background: #faf5eb; border: 1px solid #e5d5b5; border-radius: 14px; padding: 12px 16px; margin-bottom: 16px;
+
     }
+
     .disease-bridge-btn {
+
       display: inline-block; padding: 8px 16px; border-radius: 9999px; background: var(--primary); color: #fff;
+
       font-size: 0.8rem; font-weight: 700; text-decoration: none;
+
     }
+
+
 
     .clinic-cards { display: flex; flex-direction: column; gap: 20px; }
+
     .clinic-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); }
+
     .clinic-card.theme-honiin { border-left: 5px solid var(--color-honiin); }
+
     .clinic-card.theme-honkyoten { border-left: 5px solid var(--color-honkyoten); }
+
     .clinic-card.theme-chokkei { border-left: 5px solid var(--color-chokkei); }
 
+
+
     .card-layout-wrapper { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 12px; }
+
     .card-left-col { flex-grow: 1; display: flex; flex-direction: column; gap: 12px; }
+
     .card-right-col { display: flex; flex-direction: column; gap: 8px; width: 224px; flex-shrink: 0; }
+
     @media (max-width: 600px) { .card-layout-wrapper { flex-direction: column; } .card-right-col { width: 100%; } }
 
+
+
     .badge-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+
     .badge-tag-honiin, .badge-tag-honkyoten, .badge-tag-chokkei, .badge-tag-branch { font-size: 0.7rem; font-weight: 700; padding: 2px 10px; border-radius: 4px; }
+
     .badge-tag-honiin { color: #fff; background: var(--color-honiin); } .badge-tag-honkyoten { color: #713f12; background: #fef08a; } .badge-tag-chokkei { color: #fff; background: var(--color-chokkei); } .badge-tag-branch { color: #0369a1; background: #e0f2fe; }
 
+
+
     .card-clinic-name { font-family: 'Noto Serif JP', serif; font-size: 1.3rem; font-weight: 700; color: var(--primary); margin: 0; }
+
     .btn-reserve-action { background: var(--primary); color: #fff; text-decoration: none; padding: 10px 16px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 700; text-align: center; cursor: pointer; border: none; display: block; width: 100%; font-family: inherit; }
+
     .btn-detail-modal { background: #faf5eb; color: var(--primary); text-decoration: none; padding: 9px 14px; border-radius: var(--radius-sm); font-size: 0.84rem; font-weight: 700; text-align: center; border: 1.5px solid var(--color-honiin); display: block; width: 100%; cursor: pointer; font-family: inherit; transition: 0.16s; }
+
     .btn-detail-modal:hover { background: var(--color-honiin); color: #fff; }
+
     .btn-phone-action { background: #fff; color: var(--primary); text-decoration: none; padding: 8px 16px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 700; text-align: center; border: 1.5px solid #cbd5e1; display: block; width: 100%; }
 
+
+
     .card-main-content { display: flex; gap: 16px; }
+
     .clinic-photo-box { width: 140px; height: 100px; flex-shrink: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #f3efe6; }
+
     .clinic-photo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
     .card-details-box { font-size: 0.85rem; color: #334155; }
+
     @media (max-width: 600px) { .card-main-content { flex-direction: column; } .clinic-photo-box { width: 100%; height: 160px; } }
 
+
+
     .detail-line { display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px; }
+
     .map-direct-link { color: #0369a1; text-decoration: underline; font-weight: 600; }
+
     .btn-video-watch { display: inline-flex; align-items: center; padding: 4px 12px; background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; border-radius: 20px; font-size: 0.75rem; font-weight: 700; cursor: pointer; margin-top: 4px; font-family: inherit; }
 
+
+
     /* ★ 全スマホ対応SNSピル型ボタン */
+
     .sns-links-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
     .sns-pill-btn {
+
       display: inline-flex; align-items: center; gap: 5px;
+
       padding: 5px 10px; border-radius: 9999px; font-size: 0.72rem; font-weight: 700;
+
       color: #ffffff; text-decoration: none; line-height: 1; transition: opacity 0.15s;
+
     }
+
     .sns-pill-btn:hover { opacity: 0.88; }
+
     .sns-pill-btn svg { width: 14px; height: 14px; flex-shrink: 0; display: block; }
+
     .sns-pill-btn.insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+
     .sns-pill-btn.yt { background: #dc2626; }
+
     .sns-pill-btn.x { background: #0f172a; }
+
     .sns-pill-btn.tiktok { background: #111827; }
 
+
+
     .card-tags-area { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
     .clinic-feature-tag { font-size: 0.7rem; background: #f8fafc; border: 1px solid #e2e8f0; padding: 2px 8px; border-radius: 4px; }
 
+
+
     .case-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+
     .case-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; cursor: pointer; box-shadow: var(--shadow-sm); transition: 0.2s; }
+
     .case-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(15,44,77,0.1); border-color: var(--color-honiin); }
+
     .case-title { font-weight: 800; color: var(--primary); font-size: 1rem; margin-bottom: 8px; line-height: 1.5; }
+
     .symptom-badge { display: inline-block; background: var(--color-honiin); color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 700; margin-right: 6px; vertical-align: middle; }
+
     .complaint-highlight { background: linear-gradient(transparent 65%, #fef08a 65%); padding: 0 2px; vertical-align: middle; }
+
     .case-meta { font-size: 0.75rem; color: #64748b; font-weight: 700; margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
     .clinic-name-badge { background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; }
+
     .motive-badge { background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 12px; font-size: 0.7rem; border: 1px solid #fde68a; }
+
     .case-problem { font-size: 0.8rem; color: #475569; margin-bottom: 10px; line-height: 1.5; }
+
     .case-duration { font-size: 0.75rem; font-weight: 700; color: #fff; background: #94a3b8; padding: 3px 10px; border-radius: 4px; display: inline-block; }
 
+
+
     /* モーダル共通 */
+
     .info-modal-overlay, .video-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15,23,42,0.78); z-index: 10000; justify-content: center; align-items: center; padding: 12px; }
+
     .info-modal-overlay.active, .video-modal-overlay.active { display: flex; }
+
     .info-modal-content { background: #fff; border-radius: var(--radius); width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; padding: 24px; position: relative; }
+
     .info-modal-close { position: absolute; top: 10px; right: 16px; font-size: 24px; cursor: pointer; }
 
+
+
     /* ★ 6院詳細・マガジン風モーダル */
+
     .clinic-modal-shell {
+
       background: #faf8f4;
+
       border-radius: 22px;
+
       width: 100%;
+
       max-width: 640px;
+
       max-height: 92vh;
+
       display: flex;
+
       flex-direction: column;
+
       overflow: hidden;
+
       border: 1px solid #e5dfd2;
+
       box-shadow: 0 20px 50px rgba(15,23,42,0.35);
+
     }
+
     .clinic-modal-scroll { overflow-y: auto; flex: 1; }
+
     .cm-hero { position: relative; height: 210px; background: linear-gradient(135deg, #16284c, #243b6b); overflow: hidden; }
+
     .cm-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
     .cm-hero-grad { position: absolute; inset: 0; background: linear-gradient(to top, rgba(22,40,76,0.92) 0%, rgba(22,40,76,0.28) 55%, rgba(22,40,76,0.12) 100%); }
+
     .cm-close-btn {
+
       position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%;
+
       background: rgba(0,0,0,0.52); color: #fff; border: none; font-size: 18px; font-weight: 700;
+
       cursor: pointer; display: flex; align-items: center; justify-content: center;
+
     }
+
     .cm-hero-text { position: absolute; left: 18px; right: 18px; bottom: 14px; color: #fff; }
+
     .cm-hero-title { font-family: 'Noto Serif JP', serif; font-size: 1.35rem; font-weight: 800; margin: 4px 0 0; line-height: 1.3; }
+
     .cm-body { padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+
     .cm-spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
     @media (max-width: 560px) { .cm-spec-grid { grid-template-columns: 1fr; } }
+
     .cm-spec-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; display: flex; gap: 8px; align-items: flex-start; }
+
     .cm-spec-k { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); }
+
     .cm-spec-v { font-size: 0.8rem; font-weight: 700; color: var(--primary); line-height: 1.45; }
+
     .cm-director-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+
     .cm-kicker { font-family: 'Cinzel', serif; font-size: 0.68rem; font-weight: 700; color: var(--color-honiin); letter-spacing: 0.1em; margin-bottom: 8px; }
+
     .cm-director-row { display: flex; gap: 14px; align-items: flex-start; }
+
     .cm-avatar {
+
       width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid var(--color-honiin);
+
       overflow: hidden; flex-shrink: 0; background: linear-gradient(135deg, #16284c, #2b4578);
+
       display: flex; align-items: center; justify-content: center; color: #f3dfb1; font-size: 1.5rem;
+
     }
+
     .cm-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
     .cm-bubble {
+
       background: #faf5eb; border: 1px solid #e8d9bd; border-radius: 4px 16px 16px 16px;
+
       padding: 10px 14px; font-size: 0.84rem; font-weight: 600; color: var(--primary); margin-top: 6px; line-height: 1.6; white-space: pre-line;
+
     }
+
     .cm-story-list { display: flex; flex-direction: column; gap: 10px; }
+
     .cm-story-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; display: flex; gap: 12px; align-items: flex-start; }
+
     .cm-story-num {
+
       width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #f3dfb1;
+
       font-family: 'Cinzel', serif; font-size: 0.78rem; font-weight: 700; flex-shrink: 0;
+
       display: flex; align-items: center; justify-content: center; margin-top: 2px;
+
     }
+
     .cm-story-label { font-size: 0.76rem; font-weight: 800; color: var(--color-honiin); margin-bottom: 3px; }
+
     .cm-story-text { font-size: 0.83rem; color: #334155; line-height: 1.65; white-space: pre-line; }
+
     .cm-fee-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+
     .cm-fee-text { font-size: 0.82rem; color: #334155; background: #faf8f4; border: 1px solid #ece6da; border-radius: 10px; padding: 10px 12px; margin-top: 8px; white-space: pre-line; line-height: 1.6; }
+
     .cm-footer { background: #fff; border-top: 1px solid var(--border); padding: 12px 16px; display: flex; gap: 10px; }
+
     .cm-footer a { flex: 1; }
 
+
+
     .step-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
     .step-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-sm); padding: 16px; }
+
     .step-num { font-family: 'Cinzel', serif; font-weight: 700; color: var(--color-honiin); font-size: 0.85rem; margin-bottom: 4px; }
+
     .step-title { font-weight: 700; color: var(--primary); font-size: 1rem; margin-bottom: 6px; }
+
     .step-desc { font-size: 0.85rem; color: #64748b; white-space: pre-line; line-height: 1.5; }
+
     .faq-item { background: #f8fafc; border-radius: 10px; padding: 14px; margin-bottom: 12px; border: 1px solid #e2e8f0; }
+
     .faq-q { font-weight: 700; color: var(--primary); font-size: 0.95rem; margin-bottom: 6px; }
+
     .faq-a { font-size: 0.85rem; color: #475569; line-height: 1.6; white-space: pre-line; }
 
+
+
     .video-modal-box { background: #000; width: 100%; max-width: 680px; position: relative; }
+
     .video-aspect-wrap { position: relative; padding-bottom: 56.25%; }
+
     .video-aspect-wrap iframe { position: absolute; width: 100%; height: 100%; border: none; }
-  </style>
-</head>
-<body>
 
-<div class="portal-wrap">
-  <div class="brand-header">
-    <div class="brand-text-group">
-      <span class="brand-en">Sozen Acupuncture Group</span>
-      <h1 class="brand-title">そうぜん鍼灸院グループ</h1>
-      <div class="brand-desc">全国各院 公式ご予約・症状解説 総合ポータル</div>
-    </div>
-  </div>
+  &lt;/style&gt;
 
-  <!-- ★ 4つ並び共通メニュー（採用情報・仲間募集へ変更） -->
-  <div class="main-tabs">
-    <div class="main-tabs-capsule">
-      <button type="button" class="tab-btn active" id="tabClinics" onclick="switchTab('clinics')">🏥 鍼灸院から探す</button>
-      <button type="button" class="tab-btn" id="tabCases" onclick="switchTab('cases')">✨ 臨床改善事例</button>
-      <a class="tab-btn" id="navDiseaseBtn" href="./disease/index.html">🌿 症状から探す</a>
-      <a class="tab-btn tab-recruit" href="./recruit.html">🤝 採用情報・仲間募集</a>
-    </div>
-  </div>
+&lt;/head&gt;
 
-  <div id="clinicsSection">
-    <div class="map-dashboard">
-      <div class="map-top-bar">
-        <div class="map-title">JAPAN ACUPUNCTURE CLINIC NAVIGATOR</div>
-        <div class="map-indicator">
-          <span class="indicator-item"><span class="dot-gold"></span>総本院</span>
-          <span class="indicator-item"><span class="dot-yellow"></span>本拠点</span>
-          <span class="indicator-item"><span class="dot-green"></span>直系院</span>
-        </div>
-      </div>
+&lt;body&gt;
+
+
+
+&lt;div class=&quot;portal-wrap&quot;&gt;
+
+  &lt;div class=&quot;brand-header&quot;&gt;
+
+    &lt;div class=&quot;brand-text-group&quot;&gt;
+
+      &lt;span class=&quot;brand-en&quot;&gt;Sozen Acupuncture Group&lt;/span&gt;
+
+      &lt;h1 class=&quot;brand-title&quot;&gt;そうぜん鍼灸院グループ&lt;/h1&gt;
+
+      &lt;div class=&quot;brand-desc&quot;&gt;全国各院 公式ご予約・症状解説 総合ポータル&lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;!-- ★ 4つ並び共通メニュー（採用情報・仲間募集へ変更） --&gt;
+
+  &lt;div class=&quot;main-tabs&quot;&gt;
+
+    &lt;div class=&quot;main-tabs-capsule&quot;&gt;
+
+      &lt;button type=&quot;button&quot; class=&quot;tab-btn active&quot; id=&quot;tabClinics&quot; onclick=&quot;switchTab(&#39;clinics&#39;)&quot;&gt;🏥 鍼灸院から探す&lt;/button&gt;
+
+      &lt;button type=&quot;button&quot; class=&quot;tab-btn&quot; id=&quot;tabCases&quot; onclick=&quot;switchTab(&#39;cases&#39;)&quot;&gt;✨ 臨床改善事例&lt;/button&gt;
+
+      &lt;a class=&quot;tab-btn&quot; id=&quot;navDiseaseBtn&quot; href=&quot;./disease/index.html&quot;&gt;🌿 症状から探す&lt;/a&gt;
+
+      &lt;a class=&quot;tab-btn tab-recruit&quot; href=&quot;./recruit.html&quot;&gt;🤝 採用情報・仲間募集&lt;/a&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;div id=&quot;clinicsSection&quot;&gt;
+
+    &lt;div class=&quot;map-dashboard&quot;&gt;
+
+      &lt;div class=&quot;map-top-bar&quot;&gt;
+
+        &lt;div class=&quot;map-title&quot;&gt;JAPAN ACUPUNCTURE CLINIC NAVIGATOR&lt;/div&gt;
+
+        &lt;div class=&quot;map-indicator&quot;&gt;
+
+          &lt;span class=&quot;indicator-item&quot;&gt;&lt;span class=&quot;dot-gold&quot;&gt;&lt;/span&gt;総本院&lt;/span&gt;
+
+          &lt;span class=&quot;indicator-item&quot;&gt;&lt;span class=&quot;dot-yellow&quot;&gt;&lt;/span&gt;本拠点&lt;/span&gt;
+
+          &lt;span class=&quot;indicator-item&quot;&gt;&lt;span class=&quot;dot-green&quot;&gt;&lt;/span&gt;直系院&lt;/span&gt;
+
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+
 
       <div class="map-hint-text">日本地図の各地域、または下の地域ボタンをタップして選択できます</div>
+
       <div class="map-container-relative">
+
         <!-- ★ セルフ問診を削除し「キャラ＋初めての方へ安心ガイド」のみスッキリ配置 -->
+
         <div class="mascot-combo-wrapper">
+
           <img src="https://lh3.googleusercontent.com/d/11aegic8ZRXYrZ5yOYRdeEqJn291jz41-=w800" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=11aegic8ZRXYrZ5yOYRdeEqJn291jz41-&sz=w800';" alt="案内キャラクター" class="central-mascot-img">
+
           <div class="guide-bubble-card right-bubble" onclick="openInfoModal()">
+
             <div class="guide-bubble-title">初めての方へ🔰</div>
+
             <div class="guide-bubble-desc">安心ガイドを見る 👆</div>
+
           </div>
+
         </div>
 
+
+
         <svg class="svg-map-stage" viewBox="0 0 540 460">
+
           <rect id="map_北海道" class="tile-pref" onclick="filterClinics('北海道')" x="380" y="10" width="130" height="110" rx="3" fill="#468c32"/><text x="445" y="65" class="t-label" font-size="16">北海道</text><rect id="map_青森" class="tile-pref" onclick="filterClinics('青森')" x="380" y="130" width="80" height="34" rx="2" fill="#2563eb"/><text x="420" y="147" class="t-label">青森</text><rect id="map_秋田" class="tile-pref" onclick="filterClinics('秋田')" x="380" y="166" width="40" height="42" rx="2" fill="#2563eb"/><text x="400" y="187" class="t-label">秋田</text><rect id="map_岩手" class="tile-pref" onclick="filterClinics('岩手')" x="422" y="166" width="38" height="42" rx="2" fill="#2563eb"/><text x="441" y="187" class="t-label">岩手</text><rect id="map_山形" class="tile-pref" onclick="filterClinics('山形')" x="380" y="210" width="40" height="40" rx="2" fill="#2563eb"/><text x="400" y="230" class="t-label">山形</text><rect id="map_宮城" class="tile-pref" onclick="filterClinics('宮城')" x="422" y="210" width="38" height="40" rx="2" fill="#2563eb"/><text x="441" y="230" class="t-label">宮城</text><rect id="map_福島" class="tile-pref" onclick="filterClinics('福島')" x="380" y="252" width="80" height="36" rx="2" fill="#2563eb"/><text x="420" y="270" class="t-label">福島</text><rect id="map_新潟" class="tile-pref" onclick="filterClinics('新潟')" x="316" y="232" width="60" height="40" rx="2" fill="#68bb44"/><text x="346" y="252" class="t-label">新潟</text><rect id="map_富山" class="tile-pref" onclick="filterClinics('富山')" x="286" y="274" width="28" height="26" rx="2" fill="#68bb44"/><text x="300" y="287" class="t-label t-small">富山</text><rect id="map_石川" class="tile-pref" onclick="filterClinics('石川')" x="256" y="274" width="28" height="26" rx="2" fill="#68bb44"/><text x="270" y="287" class="t-label t-small">石川</text><rect id="map_福井" class="tile-pref" onclick="filterClinics('福井')" x="240" y="302" width="44" height="30" rx="2" fill="#68bb44"/><text x="262" y="317" class="t-label">福井</text><rect id="map_長野" class="tile-pref" onclick="filterClinics('長野')" x="316" y="274" width="30" height="74" rx="2" fill="#68bb44"/><text x="331" y="300" class="t-label">長</text><text x="331" y="322" class="t-label">野</text><rect id="map_岐阜" class="tile-pref" onclick="filterClinics('岐阜')" x="286" y="302" width="28" height="46" rx="2" fill="#68bb44"/><text x="300" y="315" class="t-label t-small">岐</text><text x="300" y="333" class="t-label t-small">阜</text><rect id="map_静岡" class="tile-pref" onclick="filterClinics('静岡')" x="316" y="350" width="60" height="26" rx="2" fill="#68bb44"/><text x="346" y="363" class="t-label">静岡</text><rect id="map_愛知" class="tile-pref" onclick="filterClinics('愛知')" x="286" y="350" width="28" height="40" rx="2" fill="#68bb44"/><text x="300" y="370" class="t-label t-small">愛知</text><rect id="map_群馬" class="tile-pref" onclick="filterClinics('群馬')" x="348" y="260" width="28" height="42" rx="2" fill="#38bdf8"/><text x="362" y="273" class="t-label t-small">群</text><text x="362" y="289" class="t-label t-small">馬</text><rect id="map_栃木" class="tile-pref" onclick="filterClinics('栃木')" x="380" y="290" width="40" height="26" rx="2" fill="#38bdf8"/><text x="400" y="303" class="t-label t-small">栃木</text><rect id="map_茨城" class="tile-pref" onclick="filterClinics('茨城')" x="422" y="290" width="38" height="48" rx="2" fill="#38bdf8"/><text x="441" y="314" class="t-label">茨城</text><rect id="map_山梨" class="tile-pref" onclick="filterClinics('山梨')" x="348" y="304" width="28" height="44" rx="2" fill="#38bdf8"/><text x="362" y="318" class="t-label t-small">山</text><text x="362" y="334" class="t-label t-small">梨</text><rect id="map_埼玉" class="tile-pref" onclick="filterClinics('埼玉')" x="380" y="318" width="40" height="20" rx="2" fill="#38bdf8"/><text x="400" y="328" class="t-label t-small">埼玉</text><rect id="map_東京" class="tile-pref" onclick="filterClinics('東京')" x="380" y="340" width="40" height="24" rx="2" fill="#38bdf8"/><text x="400" y="352" class="t-label t-small">東京都</text><rect id="map_神奈川" class="tile-pref" onclick="filterClinics('神奈川')" x="380" y="366" width="40" height="20" rx="2" fill="#38bdf8"/><text x="400" y="376" class="t-label t-vsmall">神奈川</text><rect id="map_千葉" class="tile-pref" onclick="filterClinics('千葉')" x="422" y="340" width="38" height="46" rx="2" fill="#38bdf8"/><text x="441" y="363" class="t-label">千葉</text><rect id="map_滋賀" class="tile-pref" onclick="filterClinics('滋賀')" x="230" y="325" width="54" height="24" rx="2" fill="#a855f7"/><text x="257" y="337" class="t-label">滋賀</text><rect id="map_京都" class="tile-pref" onclick="filterClinics('京都')" x="214" y="292" width="24" height="57" rx="2" fill="#a855f7"/><text x="226" y="310" class="t-label t-small">京</text><text x="226" y="328" class="t-label t-small">都</text><rect id="map_兵庫" class="tile-pref" onclick="filterClinics('兵庫')" x="188" y="292" width="24" height="57" rx="2" fill="#a855f7"/><text x="200" y="310" class="t-label t-small">兵</text><text x="200" y="328" class="t-label t-small">庫</text><rect id="map_大阪" class="tile-pref" onclick="filterClinics('大阪')" x="214" y="351" width="24" height="24" rx="2" fill="#a855f7"/><text x="226" y="363" class="t-label t-small">大阪</text><rect id="map_奈良" class="tile-pref" onclick="filterClinics('奈良')" x="240" y="351" width="20" height="48" rx="2" fill="#a855f7"/><text x="250" y="365" class="t-label t-vsmall">奈</text><text x="250" y="383" class="t-label t-vsmall">良</text><rect id="map_三重" class="tile-pref" onclick="filterClinics('三重')" x="262" y="351" width="22" height="48" rx="2" fill="#68bb44"/><text x="273" y="365" class="t-label t-vsmall">三</text><text x="273" y="383" class="t-label t-vsmall">重</text><rect id="map_和歌山" class="tile-pref" onclick="filterClinics('和歌山')" x="214" y="377" width="24" height="50" rx="2" fill="#a855f7"/><text x="226" y="392" class="t-label t-vsmall">和歌</text><text x="226" y="410" class="t-label t-vsmall">山</text><rect id="map_鳥取" class="tile-pref" onclick="filterClinics('鳥取')" x="140" y="292" width="46" height="28" rx="2" fill="#f97316"/><text x="163" y="306" class="t-label">鳥取</text><rect id="map_島根" class="tile-pref" onclick="filterClinics('島根')" x="92" y="292" width="46" height="28" rx="2" fill="#f97316"/><text x="115" y="306" class="t-label">島根</text><rect id="map_岡山" class="tile-pref" onclick="filterClinics('岡山')" x="140" y="322" width="46" height="28" rx="2" fill="#f97316"/><text x="163" y="336" class="t-label">岡山</text><rect id="map_広島" class="tile-pref" onclick="filterClinics('広島')" x="92" y="322" width="46" height="28" rx="2" fill="#f97316"/><text x="115" y="336" class="t-label">広島</text><rect id="map_山口" class="tile-pref" onclick="filterClinics('山口')" x="72" y="292" width="18" height="58" rx="2" fill="#f97316"/><text x="81" y="311" class="t-label t-vsmall">山</text><text x="81" y="331" class="t-label t-vsmall">口</text><rect id="map_香川" class="tile-pref" onclick="filterClinics('香川')" x="140" y="360" width="46" height="24" rx="2" fill="#fb923c"/><text x="163" y="372" class="t-label">香川</text><rect id="map_愛媛" class="tile-pref" onclick="filterClinics('愛媛')" x="92" y="360" width="46" height="24" rx="2" fill="#fb923c"/><text x="115" y="372" class="t-label">愛媛</text><rect id="map_徳島" class="tile-pref" onclick="filterClinics('徳島')" x="140" y="386" width="46" height="24" rx="2" fill="#fb923c"/><text x="163" y="398" class="t-label">徳島</text><rect id="map_高知" class="tile-pref" onclick="filterClinics('高知')" x="92" y="386" width="46" height="24" rx="2" fill="#fb923c"/><text x="115" y="398" class="t-label">高知</text><rect id="map_福岡" class="tile-pref" onclick="filterClinics('福岡')" x="44" y="292" width="26" height="30" rx="2" fill="#fb7185"/><text x="57" y="307" class="t-label t-small">福岡</text><rect id="map_佐賀" class="tile-pref" onclick="filterClinics('佐賀')" x="28" y="292" width="14" height="42" rx="2" fill="#fb7185"/><text x="35" y="304" class="t-label t-vsmall">佐</text><text x="35" y="322" class="t-label t-vsmall">賀</text><rect id="map_長崎" class="tile-pref" onclick="filterClinics('長崎')" x="12" y="292" width="14" height="42" rx="2" fill="#fb7185"/><text x="19" y="304" class="t-label t-vsmall">長</text><text x="19" y="322" class="t-label t-vsmall">崎</text><rect id="map_大分" class="tile-pref" onclick="filterClinics('大分')" x="44" y="324" width="26" height="42" rx="2" fill="#fb7185"/><text x="57" y="345" class="t-label t-small">大分</text><rect id="map_熊本" class="tile-pref" onclick="filterClinics('熊本')" x="22" y="336" width="20" height="42" rx="2" fill="#fb7185"/><text x="32" y="348" class="t-label t-vsmall">熊</text><text x="32" y="366" class="t-label t-vsmall">本</text><rect id="map_宮崎" class="tile-pref" onclick="filterClinics('宮崎')" x="44" y="368" width="26" height="48" rx="2" fill="#fb7185"/><text x="57" y="392" class="t-label t-small">宮崎</text><rect id="map_鹿児島" class="tile-pref" onclick="filterClinics('鹿児島')" x="22" y="380" width="20" height="48" rx="2" fill="#fb7185"/><text x="32" y="396" class="t-label t-vsmall">鹿児</text><text x="32" y="414" class="t-label t-vsmall">島</text><rect id="map_沖縄" class="tile-pref" onclick="filterClinics('沖縄')" x="2" y="420" width="18" height="34" rx="2" fill="#e11d48"/><text x="11" y="430" class="t-label t-vsmall">沖</text><text x="11" y="444" class="t-label t-vsmall">縄</text>
+
         </svg>
+
       </div>
+
       <div class="area-tags-bar" id="areaNav"><button type="button" class="area-pill active" onclick="filterClinics('ALL')">全国すべて</button></div>
+
     </div>
+
+
 
     <div class="filter-panel">
+
       <div class="filter-title">🌿 お悩み・特徴から探す</div>
+
       <div class="filter-tags-wrap" id="featureFilterTags"></div>
+
     </div>
+
+
 
     <div class="list-header">
-      <h2 class="list-heading">開院中の鍼灸院一覧</h2>
-      <span class="count-tag" id="clinicCountBadge">0 CLINICS</span>
-    </div>
-    <div class="clinic-cards" id="clinicListContainer"><div style="text-align:center; padding:20px;">各院情報を読み込み中...</div></div>
-  </div>
 
-  <div id="casesSection" style="display:none;">
-    <div class="cases-header-wrap">
-      <div class="cases-header-left">
-        <h2 class="list-heading">臨床改善事例</h2>
-        <select class="symptom-select-box" id="symptomSelect" onchange="filterCases()">
-          <option value="ALL">症状で絞り込む</option>
-        </select>
-      </div>
-      <span class="count-tag" id="caseCountBadge">0 CASES</span>
+      <h2 class="list-heading">開院中の鍼灸院一覧</h2>
+
+      <span class="count-tag" id="clinicCountBadge">0 CLINICS</span>
+
     </div>
+
+    <div class="clinic-cards" id="clinicListContainer"><div style="text-align:center; padding:20px;">各院情報を読み込み中...</div></div>
+
+  &lt;/div&gt;
+
+
+
+  &lt;div id=&quot;casesSection&quot; style=&quot;display:none;&quot;&gt;
+
+    &lt;div class=&quot;cases-header-wrap&quot;&gt;
+
+      &lt;div class=&quot;cases-header-left&quot;&gt;
+
+        &lt;h2 class=&quot;list-heading&quot;&gt;臨床改善事例&lt;/h2&gt;
+
+        &lt;select class=&quot;symptom-select-box&quot; id=&quot;symptomSelect&quot; onchange=&quot;filterCases()&quot;&gt;
+
+          &lt;option value=&quot;ALL&quot;&gt;症状で絞り込む&lt;/option&gt;
+
+        &lt;/select&gt;
+
+      &lt;/div&gt;
+
+      &lt;span class=&quot;count-tag&quot; id=&quot;caseCountBadge&quot;&gt;0 CASES&lt;/span&gt;
+
+    &lt;/div&gt;
+
+
 
     <div class="disease-bridge-banner">
+
       <div style="font-size:0.84rem; color:#1e293b;">
+
         <strong style="color:var(--primary);">🌿 詳しい症状解説・ツボ図解・作用機序を見る</strong><br>
+
         <span style="font-size:0.76rem; color:#64748b;" id="bridgeDiseaseDesc">全1,200疾患の解説ページから、気になる症状の原因と鍼灸アプローチを確認できます。</span>
+
       </div>
+
       <a href="./disease/index.html" id="bridgeDiseaseBtn" class="disease-bridge-btn">症状・疾患一覧へ →</a>
+
     </div>
+
+
 
     <div class="case-cards" id="caseListContainer"></div>
-  </div>
-</div>
 
-<!-- ★ 6院詳細・院長ストーリーモーダル（スプレッドシートS〜X列連動） -->
-<div class="info-modal-overlay" id="clinicDetailOverlay" onclick="closeClinicDetailModal()">
-  <div class="clinic-modal-shell" onclick="event.stopPropagation()">
-    <div class="clinic-modal-scroll" id="clinicDetailScroll">
-      <div class="cm-hero" id="cmHero"></div>
-      <div class="cm-body" id="cmBody"></div>
-    </div>
-    <div class="cm-footer" id="cmFooter"></div>
-  </div>
-</div>
+  &lt;/div&gt;
 
-<!-- はじめての方へ 安心ガイドモーダル -->
-<div class="info-modal-overlay" id="infoModalOverlay" onclick="closeInfoModal()">
-  <div class="info-modal-content" onclick="event.stopPropagation()">
-    <span class="info-modal-close" onclick="closeInfoModal()">&times;</span>
-    <h3 style="color:var(--primary); margin-top:0;">🌿 はじめての方へ</h3>
-    <div style="margin-bottom: 24px;">
-      <h4 style="color:var(--color-honiin); font-size:1.05rem; margin-bottom:10px;">【施術の流れ】</h4>
-      <div id="modalStepListContainer"></div>
-    </div>
-    <div>
-      <h4 style="color:var(--color-honiin); font-size:1.05rem; margin-bottom:10px;">【よくあるご質問】</h4>
-      <div id="modalFaqListContainer"></div>
-    </div>
-  </div>
-</div>
+&lt;/div&gt;
 
-<!-- 臨床改善事例 詳細モーダル -->
-<div class="info-modal-overlay" id="caseModalOverlay" onclick="closeCaseModal()">
-  <div class="info-modal-content" onclick="event.stopPropagation()">
-    <span class="info-modal-close" onclick="closeCaseModal()">&times;</span>
-    <div id="caseModalBody"></div>
-  </div>
-</div>
 
-<!-- 施術動画モーダル -->
-<div class="video-modal-overlay" id="videoModalOverlay" onclick="closeVideoModal()">
-  <div class="video-modal-box" onclick="event.stopPropagation()">
-    <span style="position:absolute; top:5px; right:10px; color:#fff; font-size:24px; cursor:pointer; z-index:10;" onclick="closeVideoModal()">&times;</span>
-    <div class="video-aspect-wrap"><iframe id="videoPlayerFrame"></iframe></div>
-  </div>
-</div>
 
-<script>
+&lt;!-- ★ 6院詳細・院長ストーリーモーダル（スプレッドシートS〜X列連動） --&gt;
+
+&lt;div class=&quot;info-modal-overlay&quot; id=&quot;clinicDetailOverlay&quot; onclick=&quot;closeClinicDetailModal()&quot;&gt;
+
+  &lt;div class=&quot;clinic-modal-shell&quot; onclick=&quot;event.stopPropagation()&quot;&gt;
+
+    &lt;div class=&quot;clinic-modal-scroll&quot; id=&quot;clinicDetailScroll&quot;&gt;
+
+      &lt;div class=&quot;cm-hero&quot; id=&quot;cmHero&quot;&gt;&lt;/div&gt;
+
+      &lt;div class=&quot;cm-body&quot; id=&quot;cmBody&quot;&gt;&lt;/div&gt;
+
+    &lt;/div&gt;
+
+    &lt;div class=&quot;cm-footer&quot; id=&quot;cmFooter&quot;&gt;&lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;
+
+
+
+&lt;!-- はじめての方へ 安心ガイドモーダル --&gt;
+
+&lt;div class=&quot;info-modal-overlay&quot; id=&quot;infoModalOverlay&quot; onclick=&quot;closeInfoModal()&quot;&gt;
+
+  &lt;div class=&quot;info-modal-content&quot; onclick=&quot;event.stopPropagation()&quot;&gt;
+
+    &lt;span class=&quot;info-modal-close&quot; onclick=&quot;closeInfoModal()&quot;&gt;&amp;times;&lt;/span&gt;
+
+    &lt;h3 style=&quot;color:var(--primary); margin-top:0;&quot;&gt;🌿 はじめての方へ&lt;/h3&gt;
+
+    &lt;div style=&quot;margin-bottom: 24px;&quot;&gt;
+
+      &lt;h4 style=&quot;color:var(--color-honiin); font-size:1.05rem; margin-bottom:10px;&quot;&gt;【施術の流れ】&lt;/h4&gt;
+
+      &lt;div id=&quot;modalStepListContainer&quot;&gt;&lt;/div&gt;
+
+    &lt;/div&gt;
+
+    &lt;div&gt;
+
+      &lt;h4 style=&quot;color:var(--color-honiin); font-size:1.05rem; margin-bottom:10px;&quot;&gt;【よくあるご質問】&lt;/h4&gt;
+
+      &lt;div id=&quot;modalFaqListContainer&quot;&gt;&lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;
+
+
+
+&lt;!-- 臨床改善事例 詳細モーダル --&gt;
+
+&lt;div class=&quot;info-modal-overlay&quot; id=&quot;caseModalOverlay&quot; onclick=&quot;closeCaseModal()&quot;&gt;
+
+  &lt;div class=&quot;info-modal-content&quot; onclick=&quot;event.stopPropagation()&quot;&gt;
+
+    &lt;span class=&quot;info-modal-close&quot; onclick=&quot;closeCaseModal()&quot;&gt;&amp;times;&lt;/span&gt;
+
+    &lt;div id=&quot;caseModalBody&quot;&gt;&lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;
+
+
+
+&lt;!-- 施術動画モーダル --&gt;
+
+&lt;div class=&quot;video-modal-overlay&quot; id=&quot;videoModalOverlay&quot; onclick=&quot;closeVideoModal()&quot;&gt;
+
+  &lt;div class=&quot;video-modal-box&quot; onclick=&quot;event.stopPropagation()&quot;&gt;
+
+    &lt;span style=&quot;position:absolute; top:5px; right:10px; color:#fff; font-size:24px; cursor:pointer; z-index:10;&quot; onclick=&quot;closeVideoModal()&quot;&gt;&amp;times;&lt;/span&gt;
+
+    &lt;div class=&quot;video-aspect-wrap&quot;&gt;&lt;iframe id=&quot;videoPlayerFrame&quot;&gt;&lt;/iframe&gt;&lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;
+
+
+
+&lt;script&gt;
+
   // ★ グループ院ポータル管理GASのJSON API URL
-  var PORTAL_API_URL = 'https://script.google.com/macros/s/AKfycbzC0GNYQv17835U9S73zAp0sRkoP3KP9xGQg65IB0U6GJcwOCfuyv9asgyOKQuxrck5BA/exec?api=portal';
+
+  var PORTAL_API_URL = &#39;\[suspicious link removed\]&#39;;
+
+
 
   var allClinics = [];
-  var allFaqs = [];
-  var allCases = [];
-  var curPref = 'ALL';
-  var curTag = 'ALL';
-  var curSymp = 'ALL';
 
-  window.addEventListener('DOMContentLoaded', function() {
-    if (location.search.indexOf('tab=cases') !== -1 || location.hash === '#cases') {
-      switchTab('cases');
+  var allFaqs = [];
+
+  var allCases = [];
+
+  var curPref = &#39;ALL&#39;;
+
+  var curTag = &#39;ALL&#39;;
+
+  var curSymp = &#39;ALL&#39;;
+
+
+
+  window.addEventListener(&#39;DOMContentLoaded&#39;, function() {
+
+    if (location.search.indexOf(&#39;tab=cases&#39;) !== -1 || location.hash === &#39;#cases&#39;) {
+
+      switchTab(&#39;cases&#39;);
+
     }
+
     loadPortalData();
+
     loadDiseasesIndex();
+
   });
 
+
+
   function loadPortalData() {
+
     fetch(PORTAL_API_URL)
+
       .then(function(res) { return res.json(); })
+
       .then(function(data) {
+
         allClinics = data.clinics || [];
+
         allFaqs = data.faqs || [];
+
         allCases = data.cases || [];
 
+
+
         buildAreaButtons();
+
         buildFeatureTagButtons(data.featureTags || []);
+
         renderSteps(data.steps || []);
+
         renderFaqs(allFaqs);
+
         applyFilters();
+
         buildSymptomSelect(data.symptoms || []);
+
         filterCases();
 
+
+
         // URLパラメータ ?clinic=銀座 等で直接モーダルを開く対応
+
         var params = new URLSearchParams(window.location.search);
-        var clinicParam = params.get('clinic');
-        if (clinicParam && allClinics.length) {
-          var hitIdx = allClinics.findIndex(function(c) { return (c.name || '').indexOf(clinicParam) !== -1; });
-          if (hitIdx >= 0) openClinicDetailModal(hitIdx);
+
+        var clinicParam = params.get(&#39;clinic&#39;);
+
+        if (clinicParam &amp;&amp; allClinics.length) {
+
+          var hitIdx = allClinics.findIndex(function(c) { return (c.name || &#39;&#39;).indexOf(clinicParam) !== -1; });
+
+          if (hitIdx &gt;= 0) openClinicDetailModal(hitIdx);
+
         }
+
       })
+
       .catch(function() {
-        document.getElementById('clinicListContainer').innerHTML =
-          '<div style="color:#b91c1c; padding:20px; text-align:center;">データの読み込みに失敗しました。GASを新バージョンで再デプロイしたかご確認ください。</div>';
+
+        document.getElementById(&#39;clinicListContainer&#39;).innerHTML =
+
+          &#39;&lt;div style=&quot;color:#b91c1c; padding:20px; text-align:center;&quot;&gt;データの読み込みに失敗しました。GASを新バージョンで再デプロイしたかご確認ください。&lt;/div&gt;&#39;;
+
       });
+
   }
+
+
 
   function loadDiseasesIndex() {
-    fetch('./disease/diseases.json')
+
+    fetch(&#39;./disease/diseases.json&#39;)
+
       .then(function(res) { return res.ok ? res.json() : []; })
+
       .then(function(list) {
+
         if (!Array.isArray(list) || !list.length) return;
+
         var cnt = list.length.toLocaleString();
-        var navBtn = document.getElementById('navDiseaseBtn');
-        if (navBtn) navBtn.textContent = '🌿 症状から探す（' + cnt + '件）';
-        var bBtn = document.getElementById('bridgeDiseaseBtn');
-        if (bBtn) bBtn.textContent = '症状・疾患一覧（' + cnt + '件）へ →';
-        var bDesc = document.getElementById('bridgeDiseaseDesc');
-        if (bDesc) bDesc.textContent = '全' + cnt + '疾患の解説ページから、気になる症状の原因と鍼灸アプローチを確認できます。';
+
+        var navBtn = document.getElementById(&#39;navDiseaseBtn&#39;);
+
+        if (navBtn) navBtn.textContent = &#39;🌿 症状から探す（&#39; + cnt + &#39;件）&#39;;
+
+        var bBtn = document.getElementById(&#39;bridgeDiseaseBtn&#39;);
+
+        if (bBtn) bBtn.textContent = &#39;症状・疾患一覧（&#39; + cnt + &#39;件）へ →&#39;;
+
+        var bDesc = document.getElementById(&#39;bridgeDiseaseDesc&#39;);
+
+        if (bDesc) bDesc.textContent = &#39;全&#39; + cnt + &#39;疾患の解説ページから、気になる症状の原因と鍼灸アプローチを確認できます。&#39;;
+
       })
+
       .catch(function() {});
+
   }
+
+
 
   function switchTab(t) {
-    document.getElementById('tabClinics').classList.toggle('active', t==='clinics');
-    document.getElementById('tabCases').classList.toggle('active', t==='cases');
-    document.getElementById('clinicsSection').style.display = (t==='clinics') ? 'block' : 'none';
-    document.getElementById('casesSection').style.display = (t==='cases') ? 'block' : 'none';
+
+    document.getElementById(&#39;tabClinics&#39;).classList.toggle(&#39;active&#39;, t===&#39;clinics&#39;);
+
+    document.getElementById(&#39;tabCases&#39;).classList.toggle(&#39;active&#39;, t===&#39;cases&#39;);
+
+    document.getElementById(&#39;clinicsSection&#39;).style.display = (t===&#39;clinics&#39;) ? &#39;block&#39; : &#39;none&#39;;
+
+    document.getElementById(&#39;casesSection&#39;).style.display = (t===&#39;cases&#39;) ? &#39;block&#39; : &#39;none&#39;;
+
   }
+
+
 
   function toPublicDriveImageUrl(u) {
-    if (!u) return '';
-    var m = String(u).match(/[?&]id=([a-zA-Z0-9_-]{25,})/);
-    if (m && m[1]) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w800';
+
+    if (!u) return &#39;&#39;;
+
+    var m = String(u).match(/[?&amp;]id=([a-zA-Z0-9_-]{25,})/);
+
+    if (m &amp;&amp; m[1]) return &#39;https://lh3.googleusercontent.com/d/&#39; + m[1] + &#39;=w800&#39;;
+
     return u;
+
   }
+
+
 
   function escapeHtml(s) {
-    return !s ? '' : String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+    return !s ? &#39;&#39; : String(s).replace(/&amp;/g,&#39;&amp;amp;&#39;).replace(/&lt;/g,&#39;&amp;lt;&#39;).replace(/&gt;/g,&#39;&amp;gt;&#39;).replace(/&quot;/g,&#39;&amp;quot;&#39;).replace(/&#39;/g,&#39;&amp;#39;&#39;);
+
   }
 
-  function openInfoModal() { document.getElementById('infoModalOverlay').classList.add('active'); }
-  function closeInfoModal() { document.getElementById('infoModalOverlay').classList.remove('active'); }
+
+
+  function openInfoModal() { document.getElementById(&#39;infoModalOverlay&#39;).classList.add(&#39;active&#39;); }
+
+  function closeInfoModal() { document.getElementById(&#39;infoModalOverlay&#39;).classList.remove(&#39;active&#39;); }
+
+
 
   /* ★ 6院詳細・院長ストーリーモーダルを開く */
+
   function openClinicDetailModal(idx) {
+
     var c = allClinics[idx];
+
     if (!c) return;
 
-    var heroImgUrl = toPublicDriveImageUrl(c.imageUrl);
-    var heroImgTag = heroImgUrl
-      ? '<img src="' + escapeHtml(heroImgUrl) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(c.imageUrl) + '\';" alt="' + escapeHtml(c.name) + '">'
-      : '';
 
-    document.getElementById('cmHero').innerHTML =
+
+    var heroImgUrl = toPublicDriveImageUrl(c.imageUrl);
+
+    var heroImgTag = heroImgUrl
+
+      ? &#39;&lt;img src=&quot;&#39; + escapeHtml(heroImgUrl) + &#39;&quot; onerror=&quot;this.onerror=null;this.src=\&#39;&#39; + escapeHtml(c.imageUrl) + &#39;\&#39;;&quot; alt=&quot;&#39; + escapeHtml(c.name) + &#39;&quot;&gt;&#39;
+
+      : &#39;&#39;;
+
+
+
+    document.getElementById(&#39;cmHero&#39;).innerHTML =
+
       heroImgTag +
-      '<div class="cm-hero-grad"></div>' +
-      '<button type="button" class="cm-close-btn" aria-label="閉じる" onclick="closeClinicDetailModal()">✕</button>' +
-      '<div class="cm-hero-text">' +
-        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-          (c.badge ? '<span class="badge-tag-honiin">' + escapeHtml(c.badge) + '</span>' : '') +
-          '<span style="font-size:0.75rem;color:#e2e8f0;font-weight:600;">📍 ' + escapeHtml(c.pref || '') + '</span>' +
-        '</div>' +
-        '<h2 class="cm-hero-title">' + escapeHtml(c.name) + '</h2>' +
-      '</div>';
+
+      &#39;&lt;div class=&quot;cm-hero-grad&quot;&gt;&lt;/div&gt;&#39; +
+
+      &#39;&lt;button type=&quot;button&quot; class=&quot;cm-close-btn&quot; aria-label=&quot;閉じる&quot; onclick=&quot;closeClinicDetailModal()&quot;&gt;✕&lt;/button&gt;&#39; +
+
+      &#39;&lt;div class=&quot;cm-hero-text&quot;&gt;&#39; +
+
+        &#39;&lt;div style=&quot;display:flex;align-items:center;gap:8px;flex-wrap:wrap;&quot;&gt;&#39; +
+
+          (c.badge ? &#39;&lt;span class=&quot;badge-tag-honiin&quot;&gt;&#39; + escapeHtml(c.badge) + &#39;&lt;/span&gt;&#39; : &#39;&#39;) +
+
+          &#39;&lt;span style=&quot;font-size:0.75rem;color:#e2e8f0;font-weight:600;&quot;&gt;📍 &#39; + escapeHtml(c.pref || &#39;&#39;) + &#39;&lt;/span&gt;&#39; +
+
+        &#39;&lt;/div&gt;&#39; +
+
+        &#39;&lt;h2 class=&quot;cm-hero-title&quot;&gt;&#39; + escapeHtml(c.name) + &#39;&lt;/h2&gt;&#39; +
+
+      &#39;&lt;/div&gt;&#39;;
+
+
 
     var specHtml =
-      '<div class="cm-spec-grid">' +
-        '<div class="cm-spec-card"><span>📍</span><div><div class="cm-spec-k">アクセス</div><div class="cm-spec-v">' +
-          (c.access ? '<a href="https://maps.google.com/?q=' + encodeURIComponent(c.name + ' ' + c.access) + '" target="_blank" rel="noopener noreferrer" class="map-direct-link">' + escapeHtml(c.access) + '</a>' : '各院予約ページをご確認ください') +
-        '</div></div></div>' +
-        '<div class="cm-spec-card"><span>🕒</span><div><div class="cm-spec-k">営業時間</div><div class="cm-spec-v">' + escapeHtml(c.hours || '完全予約制') + '</div></div></div>' +
-      '</div>';
+
+      &#39;&lt;div class=&quot;cm-spec-grid&quot;&gt;&#39; +
+
+        &#39;&lt;div class=&quot;cm-spec-card&quot;&gt;&lt;span&gt;📍&lt;/span&gt;&lt;div&gt;&lt;div class=&quot;cm-spec-k&quot;&gt;アクセス&lt;/div&gt;&lt;div class=&quot;cm-spec-v&quot;&gt;&#39; +
+
+          (c.access ? &#39;&lt;a href=&quot;https://maps.google.com/?q=&#39; + encodeURIComponent(c.name + &#39; &#39; + c.access) + &#39;&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;map-direct-link&quot;&gt;&#39; + escapeHtml(c.access) + &#39;&lt;/a&gt;&#39; : &#39;各院予約ページをご確認ください&#39;) +
+
+        &#39;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&#39; +
+
+        &#39;&lt;div class=&quot;cm-spec-card&quot;&gt;&lt;span&gt;🕒&lt;/span&gt;&lt;div&gt;&lt;div class=&quot;cm-spec-k&quot;&gt;営業時間&lt;/div&gt;&lt;div class=&quot;cm-spec-v&quot;&gt;&#39; + escapeHtml(c.hours || &#39;完全予約制&#39;) + &#39;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&#39; +
+
+      &#39;&lt;/div&gt;&#39;;
+
+
 
     var dirImgUrl = toPublicDriveImageUrl(c.directorImageUrl);
+
     var avatarInner = dirImgUrl
-      ? '<img src="' + escapeHtml(dirImgUrl) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(c.directorImageUrl) + '\';" alt="' + escapeHtml(c.staff || '担当院長') + '">'
-      : '🩺';
-    var quoteText = c.directorQuote || 'お一人おひとりの症状と体質に丁寧に寄り添い、根本からの改善を目指して施術いたします。';
+
+      ? &#39;&lt;img src=&quot;&#39; + escapeHtml(dirImgUrl) + &#39;&quot; onerror=&quot;this.onerror=null;this.src=\&#39;&#39; + escapeHtml(c.directorImageUrl) + &#39;\&#39;;&quot; alt=&quot;&#39; + escapeHtml(c.staff || &#39;担当院長&#39;) + &#39;&quot;&gt;&#39;
+
+      : &#39;🩺&#39;;
+
+    var quoteText = c.directorQuote || &#39;お一人おひとりの症状と体質に丁寧に寄り添い、根本からの改善を目指して施術いたします。&#39;;
+
+
 
     var directorHtml =
-      '<div class="cm-director-box">' +
-        '<div class="cm-kicker">DIRECTOR MESSAGE｜担当院長</div>' +
-        '<div class="cm-director-row">' +
-          '<div class="cm-avatar">' + avatarInner + '</div>' +
-          '<div style="flex:1;">' +
-            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
-              '<span style="font-family:\'Noto Serif JP\',serif;font-weight:800;font-size:1rem;color:var(--primary);">' + escapeHtml(c.staff || '担当院長') + '</span>' +
-              '<span style="font-size:0.68rem;font-weight:700;color:#8c6239;background:#faf5eb;border:1px solid #e5d5b5;padding:1px 8px;border-radius:9999px;">国家資格 鍼灸師</span>' +
-            '</div>' +
-            '<div class="cm-bubble">' + escapeHtml(quoteText) + '</div>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
+
+      &#39;&lt;div class=&quot;cm-director-box&quot;&gt;&#39; +
+
+        &#39;&lt;div class=&quot;cm-kicker&quot;&gt;DIRECTOR MESSAGE｜担当院長&lt;/div&gt;&#39; +
+
+        &#39;&lt;div class=&quot;cm-director-row&quot;&gt;&#39; +
+
+          &#39;&lt;div class=&quot;cm-avatar&quot;&gt;&#39; + avatarInner + &#39;&lt;/div&gt;&#39; +
+
+          &#39;&lt;div style=&quot;flex:1;&quot;&gt;&#39; +
+
+            &#39;&lt;div style=&quot;display:flex;align-items:center;gap:8px;flex-wrap:wrap;&quot;&gt;&#39; +
+
+              &#39;&lt;span style=&quot;font-family:\&#39;Noto Serif JP\&#39;,serif;font-weight:800;font-size:1rem;color:var(--primary);&quot;&gt;&#39; + escapeHtml(c.staff || &#39;担当院長&#39;) + &#39;&lt;/span&gt;&#39; +
+
+              &#39;&lt;span style=&quot;font-size:0.68rem;font-weight:700;color:#8c6239;background:#faf5eb;border:1px solid #e5d5b5;padding:1px 8px;border-radius:9999px;&quot;&gt;国家資格 鍼灸師&lt;/span&gt;&#39; +
+
+            &#39;&lt;/div&gt;&#39; +
+
+            &#39;&lt;div class=&quot;cm-bubble&quot;&gt;&#39; + escapeHtml(quoteText) + &#39;&lt;/div&gt;&#39; +
+
+          &#39;&lt;/div&gt;&#39; +
+
+        &#39;&lt;/div&gt;&#39; +
+
+      &#39;&lt;/div&gt;&#39;;
+
+
 
     var stories = [];
-    if (c.storyStep1) stories.push({ label: '01｜鍼灸師を目指した原体験', text: c.storyStep1 });
-    if (c.storyStep2) stories.push({ label: '02｜そうぜん式鍼灸との出会い', text: c.storyStep2 });
-    if (c.storyStep3) stories.push({ label: '03｜患者様への想い', text: c.storyStep3 });
 
-    var storyHtml = '';
-    if (stories.length > 0) {
+    if (c.storyStep1) stories.push({ label: &#39;01｜鍼灸師を目指した原体験&#39;, text: c.storyStep1 });
+
+    if (c.storyStep2) stories.push({ label: &#39;02｜そうぜん式鍼灸との出会い&#39;, text: c.storyStep2 });
+
+    if (c.storyStep3) stories.push({ label: &#39;03｜患者様への想い&#39;, text: c.storyStep3 });
+
+
+
+    var storyHtml = &#39;&#39;;
+
+    if (stories.length &gt; 0) {
+
       storyHtml =
-        '<div>' +
-          '<div class="cm-kicker">STORY｜院長の経緯・想い</div>' +
-          '<h3 style="font-family:\'Noto Serif JP\',serif;font-size:1.02rem;color:var(--primary);margin:0 0 10px;">鍼灸師を目指したきっかけと施術への想い</h3>' +
-          '<div class="cm-story-list">' +
+
+        &#39;&lt;div&gt;&#39; +
+
+          &#39;&lt;div class=&quot;cm-kicker&quot;&gt;STORY｜院長の経緯・想い&lt;/div&gt;&#39; +
+
+          &#39;&lt;h3 style=&quot;font-family:\&#39;Noto Serif JP\&#39;,serif;font-size:1.02rem;color:var(--primary);margin:0 0 10px;&quot;&gt;鍼灸師を目指したきっかけと施術への想い&lt;/h3&gt;&#39; +
+
+          &#39;&lt;div class=&quot;cm-story-list&quot;&gt;&#39; +
+
             stories.map(function(s, i) {
-              return '<div class="cm-story-card">' +
-                '<div class="cm-story-num">' + (i + 1) + '</div>' +
-                '<div><div class="cm-story-label">' + escapeHtml(s.label) + '</div><div class="cm-story-text">' + escapeHtml(s.text) + '</div></div>' +
-              '</div>';
-            }).join('') +
-          '</div>' +
-        '</div>';
+
+              return &#39;&lt;div class=&quot;cm-story-card&quot;&gt;&#39; +
+
+                &#39;&lt;div class=&quot;cm-story-num&quot;&gt;&#39; + (i + 1) + &#39;&lt;/div&gt;&#39; +
+
+                &#39;&lt;div&gt;&lt;div class=&quot;cm-story-label&quot;&gt;&#39; + escapeHtml(s.label) + &#39;&lt;/div&gt;&lt;div class=&quot;cm-story-text&quot;&gt;&#39; + escapeHtml(s.text) + &#39;&lt;/div&gt;&lt;/div&gt;&#39; +
+
+              &#39;&lt;/div&gt;&#39;;
+
+            }).join(&#39;&#39;) +
+
+          &#39;&lt;/div&gt;&#39; +
+
+        &#39;&lt;/div&gt;&#39;;
+
     }
+
+
 
     var tagsInner = (c.tags || []).map(function(t) {
-      return '<span style="font-size:0.72rem;font-weight:600;color:var(--primary);background:#faf5eb;border:1px solid #e5d5b5;padding:3px 10px;border-radius:9999px;">✓ ' + escapeHtml(t) + '</span>';
-    }).join('');
+
+      return &#39;&lt;span style=&quot;font-size:0.72rem;font-weight:600;color:var(--primary);background:#faf5eb;border:1px solid #e5d5b5;padding:3px 10px;border-radius:9999px;&quot;&gt;✓ &#39; + escapeHtml(t) + &#39;&lt;/span&gt;&#39;;
+
+    }).join(&#39;&#39;);
+
     var feeHtml =
-      '<div class="cm-fee-box">' +
-        '<div class="cm-kicker">CLINIC FEATURES｜特徴・料金案内</div>' +
-        (tagsInner ? '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + tagsInner + '</div>' : '') +
-        (c.feeInfo ? '<div class="cm-fee-text">' + escapeHtml(c.feeInfo) + '</div>' : '') +
-      '</div>';
 
-    document.getElementById('cmBody').innerHTML = specHtml + directorHtml + storyHtml + feeHtml;
+      &#39;&lt;div class=&quot;cm-fee-box&quot;&gt;&#39; +
 
-    var footerHtml = '<a href="' + escapeHtml(c.url || '#') + '" target="_blank" rel="noopener noreferrer" class="btn-reserve-action">📅 ご予約へ進む →</a>';
+        &#39;&lt;div class=&quot;cm-kicker&quot;&gt;CLINIC FEATURES｜特徴・料金案内&lt;/div&gt;&#39; +
+
+        (tagsInner ? &#39;&lt;div style=&quot;display:flex;flex-wrap:wrap;gap:6px;&quot;&gt;&#39; + tagsInner + &#39;&lt;/div&gt;&#39; : &#39;&#39;) +
+
+        (c.feeInfo ? &#39;&lt;div class=&quot;cm-fee-text&quot;&gt;&#39; + escapeHtml(c.feeInfo) + &#39;&lt;/div&gt;&#39; : &#39;&#39;) +
+
+      &#39;&lt;/div&gt;&#39;;
+
+
+
+    document.getElementById(&#39;cmBody&#39;).innerHTML = specHtml + directorHtml + storyHtml + feeHtml;
+
+
+
+    var footerHtml = &#39;&lt;a href=&quot;&#39; + escapeHtml(c.url || &#39;#&#39;) + &#39;&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;btn-reserve-action&quot;&gt;📅 ご予約へ進む →&lt;/a&gt;&#39;;
+
     if (c.phone) {
-      footerHtml = '<a href="tel:' + c.phone.replace(/[^0-9]/g, '') + '" class="btn-phone-action">📲 ' + escapeHtml(c.phone) + '</a>' + footerHtml;
-    }
-    document.getElementById('cmFooter').innerHTML = footerHtml;
 
-    document.getElementById('clinicDetailScroll').scrollTop = 0;
-    document.getElementById('clinicDetailOverlay').classList.add('active');
+      footerHtml = &#39;&lt;a href=&quot;tel:&#39; + c.phone.replace(/[^0-9]/g, &#39;&#39;) + &#39;&quot; class=&quot;btn-phone-action&quot;&gt;📲 &#39; + escapeHtml(c.phone) + &#39;&lt;/a&gt;&#39; + footerHtml;
+
+    }
+
+    document.getElementById(&#39;cmFooter&#39;).innerHTML = footerHtml;
+
+
+
+    document.getElementById(&#39;clinicDetailScroll&#39;).scrollTop = 0;
+
+    document.getElementById(&#39;clinicDetailOverlay&#39;).classList.add(&#39;active&#39;);
+
   }
+
+
 
   function closeClinicDetailModal() {
-    document.getElementById('clinicDetailOverlay').classList.remove('active');
+
+    document.getElementById(&#39;clinicDetailOverlay&#39;).classList.remove(&#39;active&#39;);
+
   }
+
+
 
   function buildSymptomSelect(sys) {
-    var sel = document.getElementById('symptomSelect');
-    sys.forEach(function(s) { var o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
+
+    var sel = document.getElementById(&#39;symptomSelect&#39;);
+
+    sys.forEach(function(s) { var o = document.createElement(&#39;option&#39;); o.value = s; o.textContent = s; sel.appendChild(o); });
+
   }
+
+
 
   function filterCases() {
-    curSymp = document.getElementById('symptomSelect').value;
-    var box = document.getElementById('caseListContainer'); box.innerHTML = '';
-    var ls = (curSymp === 'ALL') ? allCases : allCases.filter(function(c) { return c.symptom && c.symptom.indexOf(curSymp) !== -1; });
-    document.getElementById('caseCountBadge').textContent = ls.length + ' CASES';
-    ls.forEach(function(c) {
-      var d = document.createElement('div'); d.className = 'case-card'; d.onclick = function() { openCaseModal(c); };
-      var shortP = c.problem.length > 40 ? c.problem.substring(0, 40) + '...' : c.problem;
-      var mb = c.motive ? '<span class="motive-badge">💡 ' + escapeHtml(c.motive) + '</span>' : '';
-      var reportTitle = c.complaint ? escapeHtml(c.complaint) : '改善レポート';
 
-      d.innerHTML = '<div class="case-title"><span class="symptom-badge">【' + escapeHtml(c.symptom) + '】</span><span class="complaint-highlight">' + reportTitle + '</span></div><div class="case-meta">👤 ' + escapeHtml(c.demographic) + ' <span class="clinic-name-badge">📍 ' + escapeHtml(c.clinic) + '</span> ' + mb + '</div><div class="case-problem">💬 ' + escapeHtml(shortP) + '</div><div style="font-size:0.75rem; color:var(--color-honiin); text-align:right; margin-top:8px;">詳細を読む →</div>';
+    curSymp = document.getElementById(&#39;symptomSelect&#39;).value;
+
+    var box = document.getElementById(&#39;caseListContainer&#39;); box.innerHTML = &#39;&#39;;
+
+    var ls = (curSymp === &#39;ALL&#39;) ? allCases : allCases.filter(function(c) { return c.symptom &amp;&amp; c.symptom.indexOf(curSymp) !== -1; });
+
+    document.getElementById(&#39;caseCountBadge&#39;).textContent = ls.length + &#39; CASES&#39;;
+
+    ls.forEach(function(c) {
+
+      var d = document.createElement(&#39;div&#39;); d.className = &#39;case-card&#39;; d.onclick = function() { openCaseModal(c); };
+
+      var shortP = c.problem.length &gt; 40 ? c.problem.substring(0, 40) + &#39;...&#39; : c.problem;
+
+      var mb = c.motive ? &#39;&lt;span class=&quot;motive-badge&quot;&gt;💡 &#39; + escapeHtml(c.motive) + &#39;&lt;/span&gt;&#39; : &#39;&#39;;
+
+      var reportTitle = c.complaint ? escapeHtml(c.complaint) : &#39;改善レポート&#39;;
+
+
+
+      d.innerHTML = &#39;&lt;div class=&quot;case-title&quot;&gt;&lt;span class=&quot;symptom-badge&quot;&gt;【&#39; + escapeHtml(c.symptom) + &#39;】&lt;/span&gt;&lt;span class=&quot;complaint-highlight&quot;&gt;&#39; + reportTitle + &#39;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;case-meta&quot;&gt;👤 &#39; + escapeHtml(c.demographic) + &#39; &lt;span class=&quot;clinic-name-badge&quot;&gt;📍 &#39; + escapeHtml(c.clinic) + &#39;&lt;/span&gt; &#39; + mb + &#39;&lt;/div&gt;&lt;div class=&quot;case-problem&quot;&gt;💬 &#39; + escapeHtml(shortP) + &#39;&lt;/div&gt;&lt;div style=&quot;font-size:0.75rem; color:var(--color-honiin); text-align:right; margin-top:8px;&quot;&gt;詳細を読む →&lt;/div&gt;&#39;;
+
       box.appendChild(d);
+
     });
+
   }
+
+
 
   function openCaseModal(c) {
-    var btn = '';
-    var target = c.clinic.replace(/院$/, '');
+
+    var btn = &#39;&#39;;
+
+    var target = c.clinic.replace(/院$/, &#39;&#39;);
+
     var match = allClinics.find(function(cl) { return cl.name.indexOf(target) !== -1 || c.clinic.indexOf(cl.name) !== -1; });
 
-    if (match && match.url) {
-      btn = '<a href="' + escapeHtml(match.url) + '" target="_blank" rel="noopener noreferrer" class="btn-reserve-action" style="margin-top:16px;">📍 ' + escapeHtml(c.clinic) + 'をご予約（空き枠確認）</a>';
+
+
+    if (match &amp;&amp; match.url) {
+
+      btn = &#39;&lt;a href=&quot;&#39; + escapeHtml(match.url) + &#39;&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;btn-reserve-action&quot; style=&quot;margin-top:16px;&quot;&gt;📍 &#39; + escapeHtml(c.clinic) + &#39;をご予約（空き枠確認）&lt;/a&gt;&#39;;
+
     } else {
-      btn = '<button type="button" onclick="closeCaseModal();switchTab(\'clinics\');" class="btn-reserve-action" style="margin-top:16px;">🏥 各院の予約ページ一覧へ</button>';
+
+      btn = &#39;&lt;button type=&quot;button&quot; onclick=&quot;closeCaseModal();switchTab(\&#39;clinics\&#39;);&quot; class=&quot;btn-reserve-action&quot; style=&quot;margin-top:16px;&quot;&gt;🏥 各院の予約ページ一覧へ&lt;/button&gt;&#39;;
+
     }
-    var diseaseBtn = '<a href="./disease/index.html" class="btn-phone-action" style="margin-top:8px;">🌿 症状・疾患の詳しい解説を見る</a>';
+
+    var diseaseBtn = &#39;&lt;a href=&quot;./disease/index.html&quot; class=&quot;btn-phone-action&quot; style=&quot;margin-top:8px;&quot;&gt;🌿 症状・疾患の詳しい解説を見る&lt;/a&gt;&#39;;
+
+
 
     var safeCaseImg = toPublicDriveImageUrl(c.imageUrl);
-    var imgHtml = safeCaseImg ? '<img src="' + escapeHtml(safeCaseImg) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(c.imageUrl) + '\';" style="max-width:100%;max-height:180px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e2e8f0;">' : '';
-    var reportTitle = c.complaint ? escapeHtml(c.complaint) : '改善レポート';
 
-    document.getElementById('caseModalBody').innerHTML =
-      '<h3 style="color:var(--primary);margin-top:0;line-height:1.5;"><span class="symptom-badge">【' + escapeHtml(c.symptom) + '】</span><span class="complaint-highlight">' + reportTitle + '</span></h3>' +
-      '<div class="case-meta" style="border-bottom:1px dashed #e2e8f0; padding-bottom:8px;">👤 ' + escapeHtml(c.demographic) + ' <span class="clinic-name-badge">📍 ' + escapeHtml(c.clinic) + '</span> ' + (c.motive ? '<span class="motive-badge">💡 ' + escapeHtml(c.motive) + '</span>' : '') + '</div>' +
+    var imgHtml = safeCaseImg ? &#39;&lt;img src=&quot;&#39; + escapeHtml(safeCaseImg) + &#39;&quot; onerror=&quot;this.onerror=null;this.src=\&#39;&#39; + escapeHtml(c.imageUrl) + &#39;\&#39;;&quot; style=&quot;max-width:100%;max-height:180px;border-radius:8px;margin:10px auto;display:block;border:1px solid #e2e8f0;&quot;&gt;&#39; : &#39;&#39;;
+
+    var reportTitle = c.complaint ? escapeHtml(c.complaint) : &#39;改善レポート&#39;;
+
+
+
+    document.getElementById(&#39;caseModalBody&#39;).innerHTML =
+
+      &#39;&lt;h3 style=&quot;color:var(--primary);margin-top:0;line-height:1.5;&quot;&gt;&lt;span class=&quot;symptom-badge&quot;&gt;【&#39; + escapeHtml(c.symptom) + &#39;】&lt;/span&gt;&lt;span class=&quot;complaint-highlight&quot;&gt;&#39; + reportTitle + &#39;&lt;/span&gt;&lt;/h3&gt;&#39; +
+
+      &#39;&lt;div class=&quot;case-meta&quot; style=&quot;border-bottom:1px dashed #e2e8f0; padding-bottom:8px;&quot;&gt;👤 &#39; + escapeHtml(c.demographic) + &#39; &lt;span class=&quot;clinic-name-badge&quot;&gt;📍 &#39; + escapeHtml(c.clinic) + &#39;&lt;/span&gt; &#39; + (c.motive ? &#39;&lt;span class=&quot;motive-badge&quot;&gt;💡 &#39; + escapeHtml(c.motive) + &#39;&lt;/span&gt;&#39; : &#39;&#39;) + &#39;&lt;/div&gt;&#39; +
+
       imgHtml +
-      '<div style="font-weight:700;color:var(--color-honiin);margin-top:12px;font-size:0.85rem;">💬 具体的なお悩み</div>' +
-      '<div style="font-size:0.85rem;background:#f8fafc;padding:10px;border-radius:8px;white-space:pre-line;line-height:1.5;">' + escapeHtml(c.problem) + '</div>' +
-      (c.duration ? '<div style="font-weight:700;color:var(--color-honiin);margin-top:12px;font-size:0.85rem;">🗓️ 期間・回数</div><div class="case-duration">' + escapeHtml(c.duration) + '</div>' : '') +
+
+      &#39;&lt;div style=&quot;font-weight:700;color:var(--color-honiin);margin-top:12px;font-size:0.85rem;&quot;&gt;💬 具体的なお悩み&lt;/div&gt;&#39; +
+
+      &#39;&lt;div style=&quot;font-size:0.85rem;background:#f8fafc;padding:10px;border-radius:8px;white-space:pre-line;line-height:1.5;&quot;&gt;&#39; + escapeHtml(c.problem) + &#39;&lt;/div&gt;&#39; +
+
+      (c.duration ? &#39;&lt;div style=&quot;font-weight:700;color:var(--color-honiin);margin-top:12px;font-size:0.85rem;&quot;&gt;🗓️ 期間・回数&lt;/div&gt;&lt;div class=&quot;case-duration&quot;&gt;&#39; + escapeHtml(c.duration) + &#39;&lt;/div&gt;&#39; : &#39;&#39;) +
+
       btn + diseaseBtn;
 
-    document.getElementById('caseModalOverlay').classList.add('active');
+
+
+    document.getElementById(&#39;caseModalOverlay&#39;).classList.add(&#39;active&#39;);
+
   }
 
-  function closeCaseModal() { document.getElementById('caseModalOverlay').classList.remove('active'); }
-  function openVideoModal(t, id) { var f = document.getElementById('videoPlayerFrame'); if (t === 'youtube') f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1'; else f.src = 'https://drive.google.com/file/d/' + id + '/preview'; document.getElementById('videoModalOverlay').classList.add('active'); }
-  function closeVideoModal() { document.getElementById('videoPlayerFrame').src = ''; document.getElementById('videoModalOverlay').classList.remove('active'); }
-  function buildFeatureTagButtons(ts) { var b = document.getElementById('featureFilterTags'); b.innerHTML = '<button type="button" class="filter-tag-btn active" onclick="filterByTag(\'ALL\')">すべて</button>'; ts.forEach(function(t) { var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'filter-tag-btn'; bt.textContent = t; bt.onclick = function(){ filterByTag(t); }; b.appendChild(bt); }); }
+
+
+  function closeCaseModal() { document.getElementById(&#39;caseModalOverlay&#39;).classList.remove(&#39;active&#39;); }
+
+  function openVideoModal(t, id) { var f = document.getElementById(&#39;videoPlayerFrame&#39;); if (t === &#39;youtube&#39;) f.src = &#39;https://www.youtube-nocookie.com/embed/&#39; + id + &#39;?autoplay=1&#39;; else f.src = &#39;https://drive.google.com/file/d/&#39; + id + &#39;/preview&#39;; document.getElementById(&#39;videoModalOverlay&#39;).classList.add(&#39;active&#39;); }
+
+  function closeVideoModal() { document.getElementById(&#39;videoPlayerFrame&#39;).src = &#39;&#39;; document.getElementById(&#39;videoModalOverlay&#39;).classList.remove(&#39;active&#39;); }
+
+  function buildFeatureTagButtons(ts) { var b = document.getElementById(&#39;featureFilterTags&#39;); b.innerHTML = &#39;&lt;button type=&quot;button&quot; class=&quot;filter-tag-btn active&quot; onclick=&quot;filterByTag(\&#39;ALL\&#39;)&quot;&gt;すべて&lt;/button&gt;&#39;; ts.forEach(function(t) { var bt = document.createElement(&#39;button&#39;); bt.type = &#39;button&#39;; bt.className = &#39;filter-tag-btn&#39;; bt.textContent = t; bt.onclick = function(){ filterByTag(t); }; b.appendChild(bt); }); }
+
+
 
   function renderSteps(st) {
-    var b = document.getElementById('modalStepListContainer'); var html = '';
-    var list = (st.length > 0) ? st : [{title:'問診', desc:'丁寧に行います'}];
-    list.forEach(function(s, i) { var numStr = String(i + 1).padStart(2, '0'); html += '<div class="step-box"><div class="step-num">STEP ' + numStr + '</div><div class="step-title">' + escapeHtml(s.title) + '</div><div class="step-desc">' + escapeHtml(s.desc) + '</div></div>'; });
-    b.innerHTML = '<div class="step-boxes">' + html + '</div>';
+
+    var b = document.getElementById(&#39;modalStepListContainer&#39;); var html = &#39;&#39;;
+
+    var list = (st.length &gt; 0) ? st : [{title:&#39;問診&#39;, desc:&#39;丁寧に行います&#39;}];
+
+    list.forEach(function(s, i) { var numStr = String(i + 1).padStart(2, &#39;0&#39;); html += &#39;&lt;div class=&quot;step-box&quot;&gt;&lt;div class=&quot;step-num&quot;&gt;STEP &#39; + numStr + &#39;&lt;/div&gt;&lt;div class=&quot;step-title&quot;&gt;&#39; + escapeHtml(s.title) + &#39;&lt;/div&gt;&lt;div class=&quot;step-desc&quot;&gt;&#39; + escapeHtml(s.desc) + &#39;&lt;/div&gt;&lt;/div&gt;&#39;; });
+
+    b.innerHTML = &#39;&lt;div class=&quot;step-boxes&quot;&gt;&#39; + html + &#39;&lt;/div&gt;&#39;;
+
   }
+
   function renderFaqs(fq) {
-    var b = document.getElementById('modalFaqListContainer'); var html = '';
-    fq.forEach(function(f) { html += '<div class="faq-item"><div class="faq-q">Q. ' + escapeHtml(f.q) + '</div><div class="faq-a">' + escapeHtml(f.a) + '</div></div>'; });
+
+    var b = document.getElementById(&#39;modalFaqListContainer&#39;); var html = &#39;&#39;;
+
+    fq.forEach(function(f) { html += &#39;&lt;div class=&quot;faq-item&quot;&gt;&lt;div class=&quot;faq-q&quot;&gt;Q. &#39; + escapeHtml(f.q) + &#39;&lt;/div&gt;&lt;div class=&quot;faq-a&quot;&gt;&#39; + escapeHtml(f.a) + &#39;&lt;/div&gt;&lt;/div&gt;&#39;; });
+
     b.innerHTML = html;
+
   }
+
+
 
   function buildAreaButtons() {
-    var b = document.getElementById('areaNav'); var ps = [];
-    allClinics.forEach(function(c) { if (c.pref && ps.indexOf(c.pref) === -1) ps.push(c.pref); });
-    var sn = {}; ps.forEach(function(p) { var s = p.replace(/(都|府|県)$/,''); if(!sn[s]){ sn[s] = 1; var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'area-pill'; bt.textContent = s; bt.onclick = function(){ filterClinics(s); }; b.appendChild(bt); } });
+
+    var b = document.getElementById(&#39;areaNav&#39;); var ps = [];
+
+    allClinics.forEach(function(c) { if (c.pref &amp;&amp; ps.indexOf(c.pref) === -1) ps.push(c.pref); });
+
+    var sn = {}; ps.forEach(function(p) { var s = p.replace(/(都|府|県)$/,&#39;&#39;); if(!sn[s]){ sn[s] = 1; var bt = document.createElement(&#39;button&#39;); bt.type = &#39;button&#39;; bt.className = &#39;area-pill&#39;; bt.textContent = s; bt.onclick = function(){ filterClinics(s); }; b.appendChild(bt); } });
+
   }
+
   function filterClinics(p) {
-    curPref = p; document.querySelectorAll('.area-pill').forEach(function(b) { if(b.textContent === p || (p === 'ALL' && b.textContent === '全国すべて')) b.classList.add('active'); else b.classList.remove('active'); });
-    document.querySelectorAll('.tile-pref').forEach(function(t){ t.classList.remove('active'); }); var mt = document.getElementById('map_' + p); if(mt) mt.classList.add('active'); applyFilters();
+
+    curPref = p; document.querySelectorAll(&#39;.area-pill&#39;).forEach(function(b) { if(b.textContent === p || (p === &#39;ALL&#39; &amp;&amp; b.textContent === &#39;全国すべて&#39;)) b.classList.add(&#39;active&#39;); else b.classList.remove(&#39;active&#39;); });
+
+    document.querySelectorAll(&#39;.tile-pref&#39;).forEach(function(t){ t.classList.remove(&#39;active&#39;); }); var mt = document.getElementById(&#39;map_&#39; + p); if(mt) mt.classList.add(&#39;active&#39;); applyFilters();
+
   }
-  function filterByTag(t) { curTag = t; document.querySelectorAll('.filter-tag-btn').forEach(function(b) { if(b.textContent === t || (t === 'ALL' && b.textContent === 'すべて')) b.classList.add('active'); else b.classList.remove('active'); }); applyFilters(); }
+
+  function filterByTag(t) { curTag = t; document.querySelectorAll(&#39;.filter-tag-btn&#39;).forEach(function(b) { if(b.textContent === t || (t === &#39;ALL&#39; &amp;&amp; b.textContent === &#39;すべて&#39;)) b.classList.add(&#39;active&#39;); else b.classList.remove(&#39;active&#39;); }); applyFilters(); }
+
+
 
   function applyFilters() {
+
     var ls = allClinics.map(function(c, origIdx) { return { c: c, idx: origIdx }; })
+
       .filter(function(item) {
+
         var c = item.c;
-        return (curPref === 'ALL' || (c.pref && c.pref.indexOf(curPref) !== -1)) && (curTag === 'ALL' || (c.tags && c.tags.indexOf(curTag) !== -1));
+
+        return (curPref === &#39;ALL&#39; || (c.pref &amp;&amp; c.pref.indexOf(curPref) !== -1)) &amp;&amp; (curTag === &#39;ALL&#39; || (c.tags &amp;&amp; c.tags.indexOf(curTag) !== -1));
+
       });
-    document.getElementById('clinicCountBadge').textContent = ls.length + ' CLINICS';
-    var box = document.getElementById('clinicListContainer'); box.innerHTML = '';
+
+    document.getElementById(&#39;clinicCountBadge&#39;).textContent = ls.length + &#39; CLINICS&#39;;
+
+    var box = document.getElementById(&#39;clinicListContainer&#39;); box.innerHTML = &#39;&#39;;
+
+
 
     ls.forEach(function(item) {
+
       var c = item.c;
+
       var origIdx = item.idx;
-      var d = document.createElement('div'); var tc = '', bc = 'badge-tag-branch', b = c.badge || '', n = c.name || '';
-      if (b.indexOf('総本院') !== -1 || b.indexOf('本院') !== -1) { tc = 'theme-honiin'; bc = 'badge-tag-honiin'; } else if (b.indexOf('本拠点') !== -1) { tc = 'theme-honkyoten'; bc = 'badge-tag-honkyoten'; } else if (b.indexOf('直系') !== -1) { tc = 'theme-chokkei'; bc = 'badge-tag-chokkei'; }
-      d.className = 'clinic-card ' + tc;
 
-      var vBtn = (c.videoInfo && c.videoInfo.id) ? '<button type="button" class="btn-video-watch" onclick="openVideoModal(\'' + escapeHtml(c.videoInfo.type) + '\', \'' + escapeHtml(c.videoInfo.id) + '\')">▶ 施術動画</button>' : '';
-      var pBtn = c.phone ? '<a href="tel:' + c.phone.replace(/[^0-9]/g,'') + '" class="btn-phone-action">📲 ' + escapeHtml(c.phone) + '</a>' : '';
-      var detailBtn = '<button type="button" class="btn-detail-modal" onclick="openClinicDetailModal(' + origIdx + ')">🌐 詳細・院長ストーリーを見る</button>';
+      var d = document.createElement(&#39;div&#39;); var tc = &#39;&#39;, bc = &#39;badge-tag-branch&#39;, b = c.badge || &#39;&#39;, n = c.name || &#39;&#39;;
 
-      var badgeHtml = b ? '<span class="' + bc + '">' + escapeHtml(b) + '</span>' : '';
+      if (b.indexOf(&#39;総本院&#39;) !== -1 || b.indexOf(&#39;本院&#39;) !== -1) { tc = &#39;theme-honiin&#39;; bc = &#39;badge-tag-honiin&#39;; } else if (b.indexOf(&#39;本拠点&#39;) !== -1) { tc = &#39;theme-honkyoten&#39;; bc = &#39;badge-tag-honkyoten&#39;; } else if (b.indexOf(&#39;直系&#39;) !== -1) { tc = &#39;theme-chokkei&#39;; bc = &#39;badge-tag-chokkei&#39;; }
+
+      d.className = &#39;clinic-card &#39; + tc;
+
+
+
+      var vBtn = (c.videoInfo &amp;&amp; c.videoInfo.id) ? &#39;&lt;button type=&quot;button&quot; class=&quot;btn-video-watch&quot; onclick=&quot;openVideoModal(\&#39;&#39; + escapeHtml(c.videoInfo.type) + &#39;\&#39;, \&#39;&#39; + escapeHtml(c.videoInfo.id) + &#39;\&#39;)&quot;&gt;▶ 施術動画&lt;/button&gt;&#39; : &#39;&#39;;
+
+      var pBtn = c.phone ? &#39;&lt;a href=&quot;tel:&#39; + c.phone.replace(/[^0-9]/g,&#39;&#39;) + &#39;&quot; class=&quot;btn-phone-action&quot;&gt;📲 &#39; + escapeHtml(c.phone) + &#39;&lt;/a&gt;&#39; : &#39;&#39;;
+
+      var detailBtn = &#39;&lt;button type=&quot;button&quot; class=&quot;btn-detail-modal&quot; onclick=&quot;openClinicDetailModal(&#39; + origIdx + &#39;)&quot;&gt;🌐 詳細・院長ストーリーを見る&lt;/button&gt;&#39;;
+
+
+
+      var badgeHtml = b ? &#39;&lt;span class=&quot;&#39; + bc + &#39;&quot;&gt;&#39; + escapeHtml(b) + &#39;&lt;/span&gt;&#39; : &#39;&#39;;
+
       var safeImgUrl = toPublicDriveImageUrl(c.imageUrl);
-      var photoHtml = safeImgUrl ? '<div class="clinic-photo-box"><img src="' + escapeHtml(safeImgUrl) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(c.imageUrl) + '\';" class="clinic-photo-img" loading="lazy" alt="' + escapeHtml(n) + '"></div>' : '';
-      var accessHtml = c.access ? '<div class="detail-line">📍 <a href="https://maps.google.com/?q=' + encodeURIComponent(n + ' ' + c.access) + '" target="_blank" rel="noopener noreferrer" class="map-direct-link">' + escapeHtml(c.access) + '</a></div>' : '';
-      var hoursHtml = c.hours ? '<div class="detail-line">🕒 ' + escapeHtml(c.hours) + '</div>' : '';
 
-      var tagsHtml = '';
-      if (c.tags && c.tags.length > 0) {
-        var tagsInner = ''; c.tags.forEach(function(t) { tagsInner += '<span class="clinic-feature-tag">' + escapeHtml(t) + '</span>'; }); tagsHtml = '<div class="card-tags-area">' + tagsInner + '</div>';
+      var photoHtml = safeImgUrl ? &#39;&lt;div class=&quot;clinic-photo-box&quot;&gt;&lt;img src=&quot;&#39; + escapeHtml(safeImgUrl) + &#39;&quot; onerror=&quot;this.onerror=null;this.src=\&#39;&#39; + escapeHtml(c.imageUrl) + &#39;\&#39;;&quot; class=&quot;clinic-photo-img&quot; loading=&quot;lazy&quot; alt=&quot;&#39; + escapeHtml(n) + &#39;&quot;&gt;&lt;/div&gt;&#39; : &#39;&#39;;
+
+      var accessHtml = c.access ? &#39;&lt;div class=&quot;detail-line&quot;&gt;📍 &lt;a href=&quot;https://maps.google.com/?q=&#39; + encodeURIComponent(n + &#39; &#39; + c.access) + &#39;&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;map-direct-link&quot;&gt;&#39; + escapeHtml(c.access) + &#39;&lt;/a&gt;&lt;/div&gt;&#39; : &#39;&#39;;
+
+      var hoursHtml = c.hours ? &#39;&lt;div class=&quot;detail-line&quot;&gt;🕒 &#39; + escapeHtml(c.hours) + &#39;&lt;/div&gt;&#39; : &#39;&#39;;
+
+
+
+      var tagsHtml = &#39;&#39;;
+
+      if (c.tags &amp;&amp; c.tags.length &gt; 0) {
+
+        var tagsInner = &#39;&#39;; c.tags.forEach(function(t) { tagsInner += &#39;&lt;span class=&quot;clinic-feature-tag&quot;&gt;&#39; + escapeHtml(t) + &#39;&lt;/span&gt;&#39;; }); tagsHtml = &#39;&lt;div class=&quot;card-tags-area&quot;&gt;&#39; + tagsInner + &#39;&lt;/div&gt;&#39;;
+
       }
 
+
+
       var snsList = [];
-      if (c.instaUrl) snsList.push('<a href="' + escapeHtml(c.instaUrl) + '" target="_blank" rel="noopener noreferrer" class="sns-pill-btn insta"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span>Instagram</span></a>');
-      if (c.ytUrl) snsList.push('<a href="' + escapeHtml(c.ytUrl) + '" target="_blank" rel="noopener noreferrer" class="sns-pill-btn yt"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg><span>YouTube</span></a>');
-      if (c.xUrl) snsList.push('<a href="' + escapeHtml(c.xUrl) + '" target="_blank" rel="noopener noreferrer" class="sns-pill-btn x"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a>');
-      if (c.tiktokUrl) snsList.push('<a href="' + escapeHtml(c.tiktokUrl) + '" target="_blank" rel="noopener noreferrer" class="sns-pill-btn tiktok"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .591.044.87.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.49 6.28 6.28 0 0 0 1.87-4.48V8.78a8.28 8.28 0 0 0 4.9 1.58V6.91a4.83 4.83 0 0 1-1-.22z"/></svg><span>TikTok</span></a>');
-      var snsHtml = (snsList.length > 0) ? '<div class="sns-links-row">' + snsList.join('') + '</div>' : '';
+
+      if (c.instaUrl) snsList.push(&#39;&lt;a href=&quot;&#39; + escapeHtml(c.instaUrl) + &#39;&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;sns-pill-btn insta&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Instagram&lt;/span&gt;&lt;/a&gt;&#39;);
+
+      if (c.ytUrl) snsList.push(&#39;&lt;a href=&quot;&#39; + escapeHtml(c.ytUrl) + &#39;&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;sns-pill-btn yt&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z&quot;/&gt;&lt;/svg&gt;&lt;span&gt;YouTube&lt;/span&gt;&lt;/a&gt;&#39;);
+
+      if (c.xUrl) snsList.push(&#39;&lt;a href=&quot;&#39; + escapeHtml(c.xUrl) + &#39;&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;sns-pill-btn x&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z&quot;/&gt;&lt;/svg&gt;&lt;span&gt;X&lt;/span&gt;&lt;/a&gt;&#39;);
+
+      if (c.tiktokUrl) snsList.push(&#39;&lt;a href=&quot;&#39; + escapeHtml(c.tiktokUrl) + &#39;&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;sns-pill-btn tiktok&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .591.044.87.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.49 6.28 6.28 0 0 0 1.87-4.48V8.78a8.28 8.28 0 0 0 4.9 1.58V6.91a4.83 4.83 0 0 1-1-.22z&quot;/&gt;&lt;/svg&gt;&lt;span&gt;TikTok&lt;/span&gt;&lt;/a&gt;&#39;);
+
+      var snsHtml = (snsList.length &gt; 0) ? &#39;&lt;div class=&quot;sns-links-row&quot;&gt;&#39; + snsList.join(&#39;&#39;) + &#39;&lt;/div&gt;&#39; : &#39;&#39;;
+
+
 
       d.innerHTML =
-        '<div class="card-layout-wrapper">' +
-          '<div class="card-left-col">' +
-            '<div class="badge-row">' + badgeHtml + '<span style="font-size:0.75rem;color:#64748b;">📍 ' + escapeHtml(c.pref||'') + '</span></div>' +
-            '<h3 class="card-clinic-name">' + escapeHtml(n) + '</h3>' +
-            '<div class="card-main-content">' +
+
+        &#39;&lt;div class=&quot;card-layout-wrapper&quot;&gt;&#39; +
+
+          &#39;&lt;div class=&quot;card-left-col&quot;&gt;&#39; +
+
+            &#39;&lt;div class=&quot;badge-row&quot;&gt;&#39; + badgeHtml + &#39;&lt;span style=&quot;font-size:0.75rem;color:#64748b;&quot;&gt;📍 &#39; + escapeHtml(c.pref||&#39;&#39;) + &#39;&lt;/span&gt;&lt;/div&gt;&#39; +
+
+            &#39;&lt;h3 class=&quot;card-clinic-name&quot;&gt;&#39; + escapeHtml(n) + &#39;&lt;/h3&gt;&#39; +
+
+            &#39;&lt;div class=&quot;card-main-content&quot;&gt;&#39; +
+
               photoHtml +
-              '<div class="card-details-box">' +
+
+              &#39;&lt;div class=&quot;card-details-box&quot;&gt;&#39; +
+
                 accessHtml + hoursHtml + vBtn + snsHtml +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="card-right-col">' +
-            '<a href="' + escapeHtml(c.url||'#') + '" target="_blank" rel="noopener noreferrer" class="btn-reserve-action">ご予約へ進む</a>' +
+
+              &#39;&lt;/div&gt;&#39; +
+
+            &#39;&lt;/div&gt;&#39; +
+
+          &#39;&lt;/div&gt;&#39; +
+
+          &#39;&lt;div class=&quot;card-right-col&quot;&gt;&#39; +
+
+            &#39;&lt;a href=&quot;&#39; + escapeHtml(c.url||&#39;#&#39;) + &#39;&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;btn-reserve-action&quot;&gt;ご予約へ進む&lt;/a&gt;&#39; +
+
             detailBtn + pBtn +
-          '</div>' +
-        '</div>' + tagsHtml;
+
+          &#39;&lt;/div&gt;&#39; +
+
+        &#39;&lt;/div&gt;&#39; + tagsHtml;
+
+
 
       box.appendChild(d);
+
     });
+
   }
-</script>
-</body>
-</html>
+
+&lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
