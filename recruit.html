@@ -1,26 +1,19 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>採用情報・仲間募集｜そうぜん鍼灸院グループ</title>
-  <meta name="description" content="銀座そうぜん鍼灸院グループの鍼灸師・鍼灸学生 採用情報・仲間募集ページ。独自カリキュラムで最短2ヶ月で施術デビュー、週3日モデル・院内見学・カジュアル面談も随時受付中です。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <meta name="description" content="銀座そうぜん鍼灸院グループの鍼灸師・鍼灸学生 採用情報。独自カリキュラムで最短2ヶ月デビュー、技術習得後は施術歩合給70%（平均70万・最高182万円）、週1日〜・ダブルワーク推奨。院内見学・カジュアル面談も1分で応募できます。" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
-    :root { --bg: #f6f4ef; --surface: #ffffff; --primary: #16284c; --gold: #b68d40; --text-dark: #1e293b; --text-muted: #64748b; --border: #e8e3d9; --radius: 16px; --shadow-sm: 0 4px 14px rgba(15,44,77,0.06); }
-    * { box-sizing: border-box; }
-    body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text-dark); margin: 0; padding: 20px 12px 64px; line-height: 1.7; }
-    .wrap { max-width: 860px; margin: 0 auto; }
-
-    .brand-header { text-align: center; margin-bottom: 18px; }
-    .brand-en { font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.3em; color: #9a733e; text-transform: uppercase; font-weight: 700; }
-    .brand-title { font-family: 'Noto Serif JP', serif; font-size: 2.1rem; font-weight: 900; color: var(--primary); margin: 4px 0; }
-    .brand-desc { font-size: 0.9rem; color: var(--text-muted); }
-    @media (max-width:600px){ .brand-title{ font-size:1.55rem; } }
-
-    .main-tabs { text-align: center; margin-bottom: 22px; }
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap');
+    body { font-family: 'Inter', 'Noto Sans JP', sans-serif; background: #f6f4ef; color: #1e293b; }
+    .font-serif-jp { font-family: 'Noto Serif JP', serif; }
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(180deg); }
+    .chev { transition: transform 0.2s ease; }
     .main-tabs-capsule {
       display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;
       background: #ffffff; padding: 6px; border-radius: 9999px; border: 1px solid #e8e3d9;
@@ -28,170 +21,468 @@
     }
     .tab-btn {
       padding: 9px 16px; background: transparent; border: none; border-radius: 9999px;
-      font-family: inherit; font-size: 0.85rem; font-weight: 700; color: #475569;
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; transition: 0.18s;
+      font-size: 0.85rem; font-weight: 700; color: #475569; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; transition: 0.18s;
     }
-    .tab-btn:hover { background: #faf5eb; color: var(--primary); }
-    .tab-btn.active { background: var(--primary); color: #ffffff; box-shadow: 0 2px 8px rgba(22,40,76,0.2); }
+    .tab-btn:hover { background: #faf5eb; color: #16284c; }
+    .tab-btn.active { background: #16284c; color: #ffffff; box-shadow: 0 2px 8px rgba(22,40,76,0.2); }
     @media (max-width:600px){
       .main-tabs-capsule { border-radius: 20px; width: 100%; }
       .tab-btn { flex: 1 1 44%; font-size: 0.8rem; padding: 8px 10px; }
     }
-
-    .hero {
-      background: linear-gradient(135deg, #16284c 0%, #1e3768 60%, #132240 100%);
-      color: #fff; border-radius: 24px; padding: 32px 24px; margin-bottom: 22px;
-      box-shadow: 0 10px 28px rgba(22,40,76,0.16);
-    }
-    .hero-kicker { font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 0.2em; color: #e5c98b; font-weight: 700; }
-    .hero h2 { font-family: 'Noto Serif JP', serif; font-size: 1.75rem; line-height: 1.4; margin: 8px 0 12px; }
-    .hero p { font-size: 0.9rem; color: #e2e8f0; margin: 0; max-width: 660px; }
-    @media (max-width:600px){ .hero { padding: 24px 18px; } .hero h2 { font-size: 1.35rem; } }
-
-    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
-    @media (max-width:640px){ .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
-    .metric-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 12px; text-align: center; box-shadow: var(--shadow-sm); }
-    .metric-num { font-family: 'Noto Serif JP', serif; font-size: 1.45rem; font-weight: 900; color: var(--primary); line-height: 1.2; }
-    .metric-num span { color: var(--gold); font-size: 0.95rem; }
-    .metric-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 700; margin-top: 4px; }
-
-    .section-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 24px 20px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
-    .sec-kicker { font-family: 'Cinzel', serif; font-size: 0.72rem; font-weight: 700; color: var(--gold); letter-spacing: 0.14em; }
-    .sec-title { font-family: 'Noto Serif JP', serif; font-size: 1.25rem; font-weight: 800; color: var(--primary); margin: 4px 0 14px; }
-
-    .roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    @media (max-width:680px){ .roadmap { grid-template-columns: 1fr; } }
-    .step-box { background: #faf8f4; border: 1px solid #e8e3d9; border-radius: 14px; padding: 16px; }
-    .step-badge { display: inline-block; background: var(--primary); color: #f3dfb1; font-size: 0.72rem; font-weight: 700; padding: 2px 10px; border-radius: 9999px; margin-bottom: 8px; }
-    .step-box h4 { margin: 0 0 6px; font-size: 0.98rem; color: var(--primary); }
-    .step-box p { margin: 0; font-size: 0.82rem; color: #475569; }
-
-    .req-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    .req-table th, .req-table td { padding: 12px 10px; border-bottom: 1px solid #ece6da; text-align: left; vertical-align: top; }
-    .req-table th { width: 28%; color: var(--primary); font-weight: 700; background: #faf8f4; }
-    @media (max-width:560px){ .req-table th { width: 34%; font-size: 0.8rem; } .req-table td { font-size: 0.82rem; } }
-
-    .cta-box {
-      background: #faf5eb; border: 2px solid #d4b886; border-radius: 20px; padding: 26px 20px; text-align: center;
-    }
-    .cta-box h3 { font-family: 'Noto Serif JP', serif; font-size: 1.25rem; color: var(--primary); margin: 0 0 8px; }
-    .cta-box p { font-size: 0.86rem; color: #475569; margin: 0 0 18px; }
-    .cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .btn-main {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 13px 26px; border-radius: 9999px; background: var(--primary); color: #fff;
-      font-size: 0.92rem; font-weight: 700; text-decoration: none; box-shadow: 0 4px 12px rgba(22,40,76,0.2);
-    }
-    .btn-sub {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 13px 22px; border-radius: 9999px; background: #fff; color: var(--primary);
-      border: 1.5px solid var(--primary); font-size: 0.88rem; font-weight: 700; text-decoration: none;
-    }
-    footer { text-align: center; margin-top: 28px; font-size: 0.75rem; color: var(--text-muted); }
   </style>
 </head>
-<body>
-<div class="wrap">
-  <div class="brand-header">
-    <span class="brand-en">Sozen Acupuncture Group</span>
-    <h1 class="brand-title">そうぜん鍼灸院グループ</h1>
-    <div class="brand-desc">採用情報・仲間募集（鍼灸師・鍼灸学生）</div>
+<body class="antialiased pb-24 sm:pb-12">
+
+  <!-- Brand Header + 4-Tab Unified Portal Navigation -->
+  <div class="max-w-5xl mx-auto px-4 pt-5 text-center">
+    <p class="font-cinzel text-xs tracking-[0.28em] text-[#9a733e] font-bold uppercase">Sozen Acupuncture Group</p>
+    <h1 class="font-serif-jp text-2xl sm:text-3xl font-black text-[#16284c] mt-1">そうぜん鍼灸院グループ</h1>
+    <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">採用情報・仲間募集（鍼灸師・鍼灸学生）</p>
+
+    <div class="mb-6">
+      <div class="main-tabs-capsule">
+        <a class="tab-btn" href="./index.html">🏥 鍼灸院から探す</a>
+        <a class="tab-btn" href="./index.html?tab=cases">✨ 臨床改善事例</a>
+        <a class="tab-btn" id="navDiseaseBtn" href="./disease/index.html">🌿 症状から探す</a>
+        <a class="tab-btn active" href="./recruit.html">🤝 採用情報・仲間募集</a>
+      </div>
+    </div>
   </div>
 
-  <div class="main-tabs">
-    <div class="main-tabs-capsule">
-      <a class="tab-btn" href="./index.html">🏥 鍼灸院から探す</a>
-      <a class="tab-btn" href="./index.html?tab=cases">✨ 臨床改善事例</a>
-      <a class="tab-btn" id="navDiseaseBtn" href="./disease/index.html">🌿 症状から探す</a>
-      <a class="tab-btn active" href="./recruit.html">🤝 採用情報・仲間募集</a>
+  <main class="max-w-5xl mx-auto px-4 space-y-8">
+
+    <!-- 1. Hero Visual -->
+    <section class="relative rounded-3xl overflow-hidden shadow-lg bg-[#16284c] text-white">
+      <img src="./images/recruit_hero.jpg" alt="そうぜん鍼灸院 施術空間" class="absolute inset-0 w-full h-full object-cover opacity-30" />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#111f3b]/95 via-[#16284c]/85 to-[#16284c]/55"></div>
+      <div class="relative p-6 sm:p-10 space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-[#b68d40] text-[#111f3b] text-xs font-extrabold">鍼灸師・鍼灸学生 募集</span>
+          <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">週1日〜・ダブルワーク推奨</span>
+        </div>
+        <h2 class="font-serif-jp text-2xl sm:text-4xl font-black leading-snug">
+          「本気の鍼灸」にこだわる。<br />
+          鍼灸師として能力を上げる<span class="text-[#f3dfb1]">1番の職場</span>。
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed">
+          「ただの作業員」で終わりたくない、本気で人の人生を救える「選ばれる鍼灸師」になりたいあなたへ。10万人以上の臨床で培った深層筋鍼灸・DX環境・経営マーケティングまで、すべてを手渡します。
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button type="button" class="nav-jump px-6 py-3 rounded-full bg-[#b68d40] text-[#111f3b] text-xs sm:text-sm font-extrabold shadow hover:opacity-95 transition" data-target="sec-entry">
+            🤝 1分で完了｜見学・面談に申し込む →
+          </button>
+          <button id="btn-open-video" type="button" class="px-5 py-3 rounded-full bg-white/15 border border-white/30 text-white text-xs sm:text-sm font-bold hover:bg-white/25 transition">
+            ▶ 代表・職場の紹介動画を見る
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Impact Numbers (4-Card Strip) -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-white rounded-2xl border border-[#e8e3d9] p-4 text-center shadow-xs">
+        <p class="text-[11px] font-bold text-[#9a733e]">臨床実績</p>
+        <p class="font-serif-jp text-2xl sm:text-3xl font-black text-[#16284c] mt-1">10<span class="text-base text-[#b68d40]">万人超</span></p>
+        <p class="text-[11px] text-slate-500 mt-1">2026年10月期 864名施術</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-[#e8e3d9] p-4 text-center shadow-xs">
+        <p class="text-[11px] font-bold text-[#9a733e]">施術歩合給</p>
+        <p class="font-serif-jp text-2xl sm:text-3xl font-black text-[#16284c] mt-1">70<span class="text-base text-[#b68d40]">%</span></p>
+        <p class="text-[11px] text-slate-500 mt-1">平均70万／最高182万円</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-[#e8e3d9] p-4 text-center shadow-xs">
+        <p class="text-[11px] font-bold text-[#9a733e]">独自カリキュラム</p>
+        <p class="font-serif-jp text-2xl sm:text-3xl font-black text-[#16284c] mt-1">最短2<span class="text-base text-[#b68d40]">ヶ月</span></p>
+        <p class="text-[11px] text-slate-500 mt-1">未経験・学生からデビュー</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-[#e8e3d9] p-4 text-center shadow-xs">
+        <p class="text-[11px] font-bold text-[#9a733e]">患者様のリピート率</p>
+        <p class="font-serif-jp text-2xl sm:text-3xl font-black text-[#16284c] mt-1">80<span class="text-base text-[#b68d40]">%超</span></p>
+        <p class="text-[11px] text-slate-500 mt-1">担当制で回復まで伴走</p>
+      </div>
+    </section>
+
+    <!-- 3. Industry Reality vs Sozen -->
+    <section id="sec-compare" class="bg-white rounded-3xl border border-[#e8e3d9] p-5 sm:p-7 shadow-xs space-y-5">
+      <div>
+        <p class="font-cinzel text-[11px] font-bold text-[#b68d40] tracking-widest">WHY SOZEN?</p>
+        <h2 class="font-serif-jp text-xl sm:text-2xl font-bold text-[#16284c] mt-0.5">鍼灸業界のリアルな悩みと、そうぜん鍼灸院の解決策</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold">よくある鍼灸院の悩み</span>
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+            <div class="bg-white rounded-xl p-3 border border-slate-200">
+              <p class="font-bold text-slate-800">× マッサージばかりで鍼灸ができない</p>
+              <p class="text-xs mt-1">数年の下積みや院長の補助ばかりで、なかなか自分の手で鍼を打てない。</p>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-slate-200">
+              <p class="font-bold text-slate-800">× 施術が流れ作業になっている</p>
+              <p class="text-xs mt-1">肩こり・腰痛の決まったパターンだけで、難治性症状に向き合う機会が少ない。</p>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-slate-200">
+              <p class="font-bold text-slate-800">× 頑張っても収入やキャリアが見えない</p>
+              <p class="text-xs mt-1">技術が伸びても待遇に反映されにくく、将来の独立や集客力も身につかない。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border-2 border-[#b68d40]/60 bg-[#faf5eb] p-4 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#16284c] text-[#f3dfb1] text-[11px] font-bold">そうぜん鍼灸院グループの取り組み</span>
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-800">
+            <div class="bg-white rounded-xl p-3 border border-[#e8d9bd]">
+              <p class="font-bold text-[#16284c]">◎ 最短2ヶ月で本気の鍼灸デビュー</p>
+              <p class="text-xs text-slate-600 mt-1">独自カリキュラムで技術を習得。マッサージはヘッドのみで指の負担もありません。</p>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-[#e8d9bd]">
+              <p class="font-bold text-[#16284c]">◎ 難治性症状を「担当制」で回復まで伴走</p>
+              <p class="text-xs text-slate-600 mt-1">耳鳴り・脳過敏・深層筋疾患・難病まで幅広く来院。一人ひとりに最適な施術を設計します。</p>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-[#e8d9bd]">
+              <p class="font-bold text-[#16284c]">◎ 歩合70%＆DX・マーケティングまで公開</p>
+              <p class="text-xs text-slate-600 mt-1">技術習得後は施術歩合70%。ダブルワーク推奨で、多角的な経験と独立力も育てます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Income Simulator -->
+    <section id="sec-sim" class="bg-white rounded-3xl border border-[#e8e3d9] p-5 sm:p-7 shadow-xs space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p class="font-cinzel text-[11px] font-bold text-[#b68d40] tracking-widest">REWARD SIMULATOR</p>
+          <h2 class="font-serif-jp text-xl sm:text-2xl font-bold text-[#16284c] mt-0.5">働き方・月間報酬イメージ（歩合給70%）</h2>
+        </div>
+        <span class="text-xs font-bold text-[#8c6239] bg-[#faf5eb] border border-[#e5d5b5] px-3 py-1 rounded-full">実績：平均70万円／最高182万円</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-5 items-center">
+        <div class="md:col-span-3 space-y-4 bg-[#faf8f4] rounded-2xl p-4 border border-[#ece6da]">
+          <div>
+            <div class="flex justify-between text-xs font-bold text-[#16284c] mb-1">
+              <span>週の勤務日数（週1日〜OK）</span>
+              <span id="sim-days-val" class="text-[#b68d40]">週 3 日</span>
+            </div>
+            <input id="sim-days" type="range" min="1" max="6" value="3" class="w-full accent-[#16284c]" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-[#16284c] mb-1">
+              <span>1日あたりの担当人数</span>
+              <span id="sim-patients-val" class="text-[#b68d40]">5 名 / 日</span>
+            </div>
+            <input id="sim-patients" type="range" min="2" max="10" value="5" class="w-full accent-[#16284c]" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-[#16284c] mb-1">
+              <span>施術単価の目安</span>
+              <span id="sim-price-val" class="text-[#b68d40]">10,000 円</span>
+            </div>
+            <input id="sim-price" type="range" min="6000" max="18000" step="1000" value="10000" class="w-full accent-[#16284c]" />
+          </div>
+        </div>
+
+        <div class="md:col-span-2 bg-gradient-to-br from-[#16284c] to-[#233d70] text-white rounded-2xl p-5 text-center space-y-2">
+          <p class="text-xs text-[#e5c98b] font-bold">月間報酬の目安（月4.2週・歩合70%）</p>
+          <p class="font-serif-jp text-3xl sm:text-4xl font-black text-[#f3dfb1]"><span id="sim-total">44.1</span><span class="text-lg text-white"> 万円</span></p>
+          <p id="sim-sub" class="text-[11px] text-slate-300">月間担当 約63名（バランス稼働モデル）</p>
+          <p class="text-[10px] text-slate-300/80 pt-1">※技術習得後の施術スタッフモデルです。研修期間中は時給制＋ヘッド歩合60%となります。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Director Message -->
+    <section class="bg-white rounded-3xl border border-[#e8e3d9] p-5 sm:p-7 shadow-xs">
+      <div class="flex items-start gap-4">
+        <div class="w-16 h-16 rounded-full bg-[#16284c] border-2 border-[#b68d40] text-[#f3dfb1] shrink-0 flex flex-col items-center justify-center text-center overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/d/11aegic8ZRXYrZ5yOYRdeEqJn291jz41-=w400" onerror="this.style.display='none';" alt="代表そうぜん" class="w-full h-full object-contain bg-[#faf5eb]" />
+        </div>
+        <div class="flex-1 space-y-2">
+          <p class="font-cinzel text-[11px] font-bold text-[#b68d40]">MESSAGE FROM FOUNDER</p>
+          <h2 class="font-serif-jp text-lg sm:text-xl font-bold text-[#16284c]">「今の技術は未熟でも構いません。あなたの情熱をここで開花させてください」</h2>
+          <p class="text-xs text-slate-500 font-semibold">銀座そうぜん鍼灸院グループ 代表 そうぜん</p>
+          <details class="pt-1">
+            <summary class="inline-flex items-center gap-1.5 text-xs font-bold text-[#16284c] bg-[#faf5eb] border border-[#e5d5b5] px-3.5 py-1.5 rounded-full cursor-pointer hover:bg-[#f3e6cc]">
+              <span>代表メッセージ全文を読む</span><span class="chev">▼</span>
+            </summary>
+            <div class="mt-3 p-4 rounded-2xl bg-[#faf8f4] border border-[#ece6da] text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2.5">
+              <p>私たちの仲間になってくれたスタッフたちには、「本気の鍼灸」を通じて、利用者様から心の底からの「ありがとう」を受け取る喜びをたくさん経験してほしいと思っています。</p>
+              <p>当院のリピート率が8割を超えているように、利用者様との一生モノの信頼関係を築ける鍼灸師に、あなたを育て上げる自信が私にはあります。東京・埼玉・福岡・横浜に、お互いを支え合い常に技術を高め合える最高の仲間たちが揃っています。</p>
+              <p>鍼灸技術、最先端のDX環境、そして経営マーケティングの視点まで、10万人以上の臨床で培ってきたノウハウはすべて手渡します。私たちと共に、鍼灸の未来と多くの利用者様の未来を切り拓いていきましょう。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Requirements Table -->
+    <section id="sec-req" class="bg-white rounded-3xl border border-[#e8e3d9] p-5 sm:p-7 shadow-xs space-y-5">
+      <div>
+        <p class="font-cinzel text-[11px] font-bold text-[#b68d40] tracking-widest">REQUIREMENTS</p>
+        <h2 class="font-serif-jp text-xl sm:text-2xl font-bold text-[#16284c] mt-0.5">募集要項・求める人物像</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-[#faf5eb] border border-[#e5d5b5] p-3.5 text-center">
+          <p class="text-xs font-bold text-[#b68d40]">求める人物像 01</p>
+          <p class="font-bold text-sm text-[#16284c] mt-1">嘘をつかない方</p>
+        </div>
+        <div class="rounded-2xl bg-[#faf5eb] border border-[#e5d5b5] p-3.5 text-center">
+          <p class="text-xs font-bold text-[#b68d40]">求める人物像 02</p>
+          <p class="font-bold text-sm text-[#16284c] mt-1">報告・連絡・相談ができる方</p>
+        </div>
+        <div class="rounded-2xl bg-[#faf5eb] border border-[#e5d5b5] p-3.5 text-center">
+          <p class="text-xs font-bold text-[#b68d40]">求める人物像 03</p>
+          <p class="font-bold text-sm text-[#16284c] mt-1">違いを認め、修正できる方</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-[#e8e3d9]">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+          <tbody class="divide-y divide-[#ece6da]">
+            <tr>
+              <th class="p-3.5 bg-[#faf8f4] text-[#16284c] font-bold w-1/3">求める職種</th>
+              <td class="p-3.5">鍼灸師（国家資格保持者）・鍼灸学生</td>
+            </tr>
+            <tr>
+              <th class="p-3.5 bg-[#faf8f4] text-[#16284c] font-bold">募集勤務地</th>
+              <td class="p-3.5">
+                <span class="inline-block px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold text-xs mr-1">募集中</span>
+                さいたま川口院・福岡博多院・神奈川関内院（その他直系院も相談可）<br />
+                <span class="text-xs text-slate-500">※東京銀座院は現在満席</span>
+              </td>
+            </tr>
+            <tr>
+              <th class="p-3.5 bg-[#faf8f4] text-[#16284c] font-bold">給与・待遇<br /><span class="text-[11px] font-normal text-slate-500">（研修・技術習得期間）</span></th>
+              <td class="p-3.5">
+                アルバイト雇用：時給1,400円（研修期間1,200円）<br />
+                <span class="text-xs text-slate-600">※川口院・博多院・関内院は時給1,200円（研修期間1,100円）</span><br />
+                ヘッドマッサージ歩合給 60% ／ 交通費上限 1,000円支給
+              </td>
+            </tr>
+            <tr>
+              <th class="p-3.5 bg-[#faf8f4] text-[#16284c] font-bold">給与・待遇<br /><span class="text-[11px] font-normal text-slate-500">（技術習得後）</span></th>
+              <td class="p-3.5 font-bold text-[#16284c]">
+                施術歩合給 70%（平均月報酬 70万円 ／ 最高月報酬 182万円）
+              </td>
+            </tr>
+            <tr>
+              <th class="p-3.5 bg-[#faf8f4] text-[#16284c] font-bold">勤務条件</th>
+              <td class="p-3.5">週1日〜OK・1日5時間〜OK・<strong>ダブルワーク推奨</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. 1-Minute Entry Form (GAS自動記録＆メール通知連携) -->
+    <section id="sec-entry" class="bg-white rounded-3xl border-2 border-[#b68d40]/60 p-5 sm:p-8 shadow-sm space-y-5">
+      <div class="text-center space-y-1">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-[#16284c] text-[#f3dfb1] text-xs font-bold">1分で完了</span>
+        <h2 class="font-serif-jp text-xl sm:text-2xl font-bold text-[#16284c]">見学・面談・研修エントリー</h2>
+        <p class="text-xs sm:text-sm text-slate-600">ご希望の院の代表が責任をもってご返信いたします。まずは見学・相談だけでも大歓迎です。</p>
+      </div>
+
+      <form id="entry-form" class="space-y-4 max-w-xl mx-auto">
+        <div>
+          <p class="text-xs font-bold text-[#16284c] mb-2">1. 希望するアクション <span class="text-rose-600">*</span></p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" class="choice-act py-2.5 px-2 rounded-xl border-2 border-[#16284c] bg-[#16284c] text-white text-xs font-bold" data-val="院内見学">👀 院内見学</button>
+            <button type="button" class="choice-act py-2.5 px-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold" data-val="研修">🎓 研修希望</button>
+            <button type="button" class="choice-act py-2.5 px-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold" data-val="質問・相談">💬 質問・相談</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-xs font-bold text-[#16284c] mb-2">2. 希望する勤務地・見学地 <span class="text-rose-600">*</span></p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button type="button" class="choice-loc py-2.5 px-2 rounded-xl border-2 border-[#b68d40] bg-[#faf5eb] text-[#16284c] text-xs font-bold" data-val="川口院">さいたま川口院</button>
+            <button type="button" class="choice-loc py-2.5 px-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold" data-val="博多院">福岡博多院</button>
+            <button type="button" class="choice-loc py-2.5 px-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold" data-val="関内院">神奈川関内院</button>
+            <button type="button" class="choice-loc py-2.5 px-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold" data-val="その他・相談したい">その他・相談</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-xs font-bold text-[#16284c]">
+            3. お名前 <span class="text-rose-600">*</span>
+            <input id="f-name" type="text" required placeholder="例：山田 太郎" class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-normal focus:border-[#16284c] outline-none" />
+          </label>
+          <label class="block text-xs font-bold text-[#16284c]">
+            4. 保有資格 <span class="text-rose-600">*</span>
+            <select id="f-qual" class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-normal bg-white focus:border-[#16284c] outline-none">
+              <option value="鍼灸師（免許保持）">鍼灸師（免許保持）</option>
+              <option value="鍼灸学生（卒業見込・在学中）">鍼灸学生（卒業見込・在学中）</option>
+              <option value="その他（柔整・あん摩等）">その他（柔整・あん摩等）</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="block text-xs font-bold text-[#16284c]">
+          5. 返信先メールアドレス <span class="text-rose-600">*</span>
+          <input id="f-email" type="email" required placeholder="example@gmail.com" class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-normal focus:border-[#16284c] outline-none" />
+        </label>
+
+        <label class="block text-xs font-bold text-[#16284c]">
+          6. ひとこと・質問など（任意）
+          <textarea id="f-note" rows="3" placeholder="ご希望の見学日程や気になることがあればご記入ください" class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-normal focus:border-[#16284c] outline-none"></textarea>
+        </label>
+
+        <button id="entry-submit-btn" type="submit" class="w-full py-3.5 rounded-2xl bg-[#16284c] text-white text-sm font-extrabold shadow hover:opacity-95 transition">
+          この内容でエントリーを送信する
+        </button>
+      </form>
+      <div id="entry-result" class="hidden max-w-xl mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-900 text-center font-semibold"></div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-500 pt-2">&copy; そうぜん鍼灸院グループ All Rights Reserved.</footer>
+  </main>
+
+  <!-- Mobile Sticky Bottom CTA -->
+  <div class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-[#e8e3d9] p-3">
+    <button type="button" class="nav-jump w-full py-3 rounded-full bg-[#16284c] text-white text-xs font-extrabold shadow" data-target="sec-entry">
+      🤝 1分で完了｜院内見学・採用エントリーへ
+    </button>
+  </div>
+
+  <!-- YouTube Video Modal -->
+  <div id="video-modal" class="hidden fixed inset-0 z-50 bg-black/80 items-center justify-center p-4">
+    <div class="bg-black rounded-2xl overflow-hidden w-full max-w-2xl relative">
+      <button id="btn-close-video" type="button" class="absolute top-2 right-3 z-10 text-white text-2xl font-bold">✕</button>
+      <div class="relative pb-[56.25%]">
+        <iframe id="yt-frame" class="absolute inset-0 w-full h-full border-0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
     </div>
   </div>
 
-  <section class="hero">
-    <div class="hero-kicker">RECRUIT &amp; CLINICAL TRAINING</div>
-    <h2>難治性症状に向き合う「そうぜん式鍼灸」を学び、<br>一生モノの臨床力を身につけませんか？</h2>
-    <p>深層筋トリガーポイントと東洋医学を融合した独自カリキュラムで、未経験・新卒・学生からでも最短2ヶ月で施術デビュー。現場の臨床力と集客・発信のノウハウまで一貫して学べる環境です。</p>
-  </section>
+  <script>
+    // ★ グループ院ポータル管理GASのエンドポイント（「採用応募」シート自動保存＆メール通知）
+    var RECRUIT_POST_URL = 'https://script.google.com/macros/s/AKfycbzC0GNYQv17835U9S73zAp0sRkoP3KP9xGQg65IB0U6GJcwOCfuyv9asgyOKQuxrck5BA/exec';
 
-  <section class="metrics-grid">
-    <div class="metric-card">
-      <div class="metric-num">10<span>万人超</span></div>
-      <div class="metric-label">グループ臨床実績</div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-num">最短<span>2ヶ月</span></div>
-      <div class="metric-label">独自研修でデビュー</div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-num">4.9<span>万人</span></div>
-      <div class="metric-label">公式YouTube登録者</div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-num">536<span>人</span></div>
-      <div class="metric-label">月間グループ新規来院</div>
-    </div>
-  </section>
+    // Disease count auto-sync
+    fetch('./disease/diseases.json')
+      .then(function(res) { return res.ok ? res.json() : []; })
+      .then(function(list) {
+        if (Array.isArray(list) && list.length) {
+          var btn = document.getElementById('navDiseaseBtn');
+          if (btn) btn.textContent = '🌿 症状から探す（' + list.length.toLocaleString() + '件）';
+        }
+      })
+      .catch(function() {});
 
-  <section class="section-card">
-    <div class="sec-kicker">GROWTH ROADMAP</div>
-    <h3 class="sec-title">入職・見学から臨床家としての成長ステップ</h3>
-    <div class="roadmap">
-      <div class="step-box">
-        <span class="step-badge">STEP 01｜1ヶ月目</span>
-        <h4>評価法・深層筋アプローチの基礎</h4>
-        <p>問診の組み立て方、原因筋の見極め、安全な刺鍼・東洋医学の診立てを体系的に習得します。</p>
-      </div>
-      <div class="step-box">
-        <span class="step-badge">STEP 02｜2ヶ月目〜</span>
-        <h4>施術デビュー・担当制スタート</h4>
-        <p>週3日モデルなどライフスタイルに合わせた働き方で、耳鳴り・自律神経・慢性痛など幅広い症例を担当します。</p>
-      </div>
-      <div class="step-box">
-        <span class="step-badge">STEP 03｜キャリア</span>
-        <h4>院長・直系院独立・発信力習得</h4>
-        <p>臨床技術だけでなく、YouTubeやWeb集客の仕組みまで学び、直系院の院長や独立キャリアも目指せます。</p>
-      </div>
-    </div>
-  </section>
+    // Smooth scroll nav
+    document.querySelectorAll('.nav-jump').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var el = document.getElementById(btn.dataset.target);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
 
-  <section class="section-card">
-    <div class="sec-kicker">REQUIREMENTS</div>
-    <h3 class="sec-title">募集要項・見学のご案内</h3>
-    <table class="req-table">
-      <tbody>
-        <tr><th>募集対象</th><td>鍼灸師（国家資格保持者）・鍼灸学生（見学・研修相談歓迎）</td></tr>
-        <tr><th>募集エリア</th><td>さいたま川口院・福岡博多院・神奈川関内院（YOKOHAMA優泉）ほか各直系院<br><span style="font-size:0.76rem;color:#64748b;">※東京銀座本院の募集状況は面談時にご案内いたします。</span></td></tr>
-        <tr><th>働き方モデル</th><td>週3日モデル〜応相談／担当制でしっかり臨床経験を積める環境</td></tr>
-        <tr><th>選べる入口</th><td>① 院内見学・カジュアル面談　② 研修の相談　③ 質問・お問い合わせ</td></tr>
-      </tbody>
-    </table>
-  </section>
+    // Reward simulator
+    function updateSim() {
+      var days = Number(document.getElementById('sim-days').value);
+      var pts = Number(document.getElementById('sim-patients').value);
+      var price = Number(document.getElementById('sim-price').value);
+      document.getElementById('sim-days-val').textContent = '週 ' + days + ' 日';
+      document.getElementById('sim-patients-val').textContent = pts + ' 名 / 日';
+      document.getElementById('sim-price-val').textContent = price.toLocaleString() + ' 円';
 
-  <section class="cta-box">
-    <h3>まずは気軽に「院内見学・カジュアル面談」から</h3>
-    <p>「まずは施術現場を見てみたい」「学生のうちに話を聞いてみたい」という方も大歓迎です。</p>
-    <div class="cta-btns">
-      <a id="recruitApplyBtn" href="https://www.s-treatment.com/17814116852542" target="_blank" rel="noopener noreferrer" class="btn-main">🤝 見学・面談・採用応募へ進む →</a>
-      <a href="./index.html" class="btn-sub">← ポータルトップへ戻る</a>
-    </div>
-  </section>
+      var monthlyPatients = Math.round(days * pts * 4.2);
+      var rewardMan = ((monthlyPatients * price * 0.7) / 10000).toFixed(1);
+      document.getElementById('sim-total').textContent = rewardMan;
+      var mode = days <= 2 ? 'ダブルワーク・学業両立モデル' : (days <= 4 ? 'バランス稼働モデル' : 'しっかり稼ぐフル稼働モデル');
+      document.getElementById('sim-sub').textContent = '月間担当 約' + monthlyPatients + '名（' + mode + '）';
+    }
+    ['sim-days', 'sim-patients', 'sim-price'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', updateSim);
+    });
+    updateSim();
 
-  <footer>&copy; そうぜん鍼灸院グループ All Rights Reserved.</footer>
-</div>
+    // Entry form selections
+    var selAction = '院内見学';
+    var selLoc = '川口院';
+    document.querySelectorAll('.choice-act').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        selAction = btn.dataset.val;
+        document.querySelectorAll('.choice-act').forEach(function(b) {
+          var on = b.dataset.val === selAction;
+          b.className = on
+            ? 'choice-act py-2.5 px-2 rounded-xl border-2 border-[#16284c] bg-[#16284c] text-white text-xs font-bold'
+            : 'choice-act py-2.5 px-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold';
+        });
+      });
+    });
+    document.querySelectorAll('.choice-loc').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        selLoc = btn.dataset.val;
+        document.querySelectorAll('.choice-loc').forEach(function(b) {
+          var on = b.dataset.val === selLoc;
+          b.className = on
+            ? 'choice-loc py-2.5 px-2 rounded-xl border-2 border-[#b68d40] bg-[#faf5eb] text-[#16284c] text-xs font-bold'
+            : 'choice-loc py-2.5 px-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold';
+        });
+      });
+    });
 
-<script>
-  // ★ 将来GoogleフォームやLINE応募へ切り替える場合は下のURLを書き換えるだけです
-  var RECRUIT_APPLY_URL = 'https://www.s-treatment.com/17814116852542';
-  document.getElementById('recruitApplyBtn').href = RECRUIT_APPLY_URL;
+    document.getElementById('entry-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var submitBtn = document.getElementById('entry-submit-btn');
+      var name = document.getElementById('f-name').value.trim();
+      var qual = document.getElementById('f-qual').value;
+      var email = document.getElementById('f-email').value.trim();
+      var note = document.getElementById('f-note').value.trim();
+      var box = document.getElementById('entry-result');
 
-  fetch('./disease/diseases.json')
-    .then(function(res) { return res.ok ? res.json() : []; })
-    .then(function(list) {
-      if (Array.isArray(list) && list.length) {
-        document.getElementById('navDiseaseBtn').textContent = '🌿 症状から探す（' + list.length.toLocaleString() + '件）';
-      }
-    })
-    .catch(function() {});
-</script>
+      submitBtn.disabled = true;
+      submitBtn.textContent = '送信中...';
+
+      var payload = {
+        type: 'recruit',
+        action: selAction,
+        location: selLoc,
+        name: name,
+        qualification: qual,
+        email: email,
+        note: note
+      };
+
+      fetch(RECRUIT_POST_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+      .then(function() {
+        box.textContent = name + '様、エントリーありがとうございます！「' + selAction + '（' + selLoc + '）」を受け付けました。担当代表よりメール（' + email + '）へご連絡いたします。';
+        box.classList.remove('hidden');
+        document.getElementById('entry-form').reset();
+      })
+      .catch(function() {
+        box.textContent = '通信エラーが発生しました。お手数ですが時間をおいて再度お試しください。';
+        box.classList.remove('hidden');
+      })
+      .finally(function() {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'この内容でエントリーを送信する';
+      });
+    });
+
+    // Video modal
+    var vModal = document.getElementById('video-modal');
+    var ytFrame = document.getElementById('yt-frame');
+    document.getElementById('btn-open-video').addEventListener('click', function() {
+      ytFrame.src = 'https://www.youtube-nocookie.com/embed/6M34HlPQSm0?autoplay=1';
+      vModal.classList.remove('hidden');
+      vModal.classList.add('flex');
+    });
+    function closeVideo() {
+      ytFrame.src = '';
+      vModal.classList.add('hidden');
+      vModal.classList.remove('flex');
+    }
+    document.getElementById('btn-close-video').addEventListener('click', closeVideo);
+    vModal.addEventListener('click', function(e) { if (e.target === vModal) closeVideo(); });
+  </script>
 </body>
 </html>
