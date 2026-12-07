@@ -38,16 +38,19 @@
 
   <main class="max-w-5xl mx-auto px-4 space-y-8">
 
-    <!-- 1. Hero Visual -->
-    <section class="relative rounded-3xl overflow-hidden shadow-lg bg-[#16284c] text-white">
-      <img id="r-hero-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-30" />
-      <div class="absolute inset-0 bg-gradient-to-r from-[#111f3b]/95 via-[#16284c]/85 to-[#233d70]/75"></div>
-      <div class="relative p-6 sm:p-10 space-y-5">
+    <!-- 1. Hero Visual（デモと同じ2カラム構成：右側に院内写真をクリアに表示） -->
+    <section id="r-hero-sec" class="rounded-3xl overflow-hidden shadow-lg bg-gradient-to-br from-[#111f3b] via-[#16284c] to-[#1e3768] text-white grid grid-cols-1 md:grid-cols-12 items-stretch">
+      <div id="r-hero-img-col" class="hidden md:col-span-5 order-1 md:order-2 relative min-h-[240px] sm:min-h-[300px] md:min-h-full bg-[#0e1a30]">
+        <img id="r-hero-img" src="" alt="そうぜん鍼灸院グループ 施術・院内風景" class="w-full h-full object-cover object-top" />
+        <div class="hidden md:block absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#16284c] to-transparent"></div>
+        <div class="md:hidden absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#16284c] to-transparent"></div>
+      </div>
+      <div id="r-hero-text-col" class="md:col-span-12 order-2 md:order-1 p-6 sm:p-9 space-y-4 flex flex-col justify-center">
         <div class="flex flex-wrap items-center gap-2">
           <span id="r-hero-badge1" class="px-3 py-1 rounded-full bg-[#b68d40] text-[#111f3b] text-xs font-extrabold">鍼灸師・鍼灸学生 募集</span>
           <span id="r-hero-badge2" class="px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">週1日〜・ダブルワーク推奨</span>
         </div>
-        <h2 id="r-hero-title" class="font-serif-jp text-2xl sm:text-4xl font-black leading-snug whitespace-pre-line">「本気の鍼灸」にこだわる。
+        <h2 id="r-hero-title" class="font-serif-jp text-2xl sm:text-3xl lg:text-4xl font-black leading-snug whitespace-pre-line">「本気の鍼灸」にこだわる。
 鍼灸師として能力を上げる1番の職場。</h2>
         <p id="r-hero-desc" class="text-xs sm:text-sm text-slate-200 max-w-2xl leading-relaxed whitespace-pre-line">「ただの作業員」で終わりたくない、本気で人の人生を救える「選ばれる鍼灸師」になりたいあなたへ。10万人以上の臨床で培った深層筋鍼灸・DX環境・経営マーケティングまで、すべてを手渡します。</p>
         <div class="flex flex-wrap gap-3 pt-1">
@@ -334,11 +337,29 @@
     var selAction = '院内見学';
     var selLoc = 'さいたま川口院';
 
-    function toPublicDriveImageUrl(u) {
+    function extractDriveId(u) {
       if (!u) return '';
-      var m = String(u).match(/[?&]id=([a-zA-Z0-9_-]{25,})/);
-      if (m && m[1]) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=w800';
+      var s = String(u).trim();
+      var m = s.match(/\/d\/([a-zA-Z0-9_-]{25,})/) || s.match(/[?&]id=([a-zA-Z0-9_-]{25,})/);
+      return (m && m[1]) ? m[1] : '';
+    }
+
+    function toPublicDriveImageUrl(u, width) {
+      if (!u) return '';
+      var id = extractDriveId(u);
+      if (id) return 'https://lh3.googleusercontent.com/d/' + id + '=w' + (width || 1200);
       return u;
+    }
+
+    function setDriveImgWithFallback(imgEl, rawUrl, width) {
+      var id = extractDriveId(rawUrl);
+      imgEl.onerror = function() {
+        if (id && !imgEl.dataset.fbTried) {
+          imgEl.dataset.fbTried = '1';
+          imgEl.src = 'https://drive.google.com/thumbnail?id=' + id + '&sz=w' + (width || 1200);
+        }
+      };
+      imgEl.src = toPublicDriveImageUrl(rawUrl, width);
     }
 
     function setTxt(id, val) {
@@ -391,8 +412,12 @@
 
         if (d.hero_image_url) {
           var hi = document.getElementById('r-hero-img');
-          hi.src = toPublicDriveImageUrl(d.hero_image_url);
-          hi.classList.remove('hidden');
+          var col = document.getElementById('r-hero-img-col');
+          var tcol = document.getElementById('r-hero-text-col');
+          setDriveImgWithFallback(hi, d.hero_image_url, 1200);
+          col.classList.remove('hidden');
+          tcol.classList.remove('md:col-span-12');
+          tcol.classList.add('md:col-span-7');
         }
         if (d.hero_video_url === '') {
           document.getElementById('btn-open-video').classList.add('hidden');
@@ -417,8 +442,12 @@
 
         if (d.founder_photo_url) {
           var av = document.getElementById('r-founder-avatar');
-          var fUrl = toPublicDriveImageUrl(d.founder_photo_url);
-          av.innerHTML = '<img src="' + fUrl + '" alt="代表写真" class="w-full h-full object-cover" />';
+          av.innerHTML = '';
+          var fImg = document.createElement('img');
+          fImg.alt = '代表写真';
+          fImg.className = 'w-full h-full object-cover';
+          setDriveImgWithFallback(fImg, d.founder_photo_url, 600);
+          av.appendChild(fImg);
         }
         setTxt('r-founder-headline', d.founder_headline);
         setTxt('r-founder-name', d.founder_name);
