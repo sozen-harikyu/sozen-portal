@@ -186,6 +186,11 @@
             <p id="r-founder-label" class="font-cinzel text-[11px] font-bold text-[#b68d40]">MESSAGE FROM FOUNDER</p>
             <h2 id="r-founder-headline" class="font-serif-jp text-lg sm:text-xl font-bold text-[#16284c]">「今の技術は未熟でも構いません。あなたの情熱をここで開花させてください」</h2>
             <p id="r-founder-name" class="text-xs text-slate-500 font-semibold">銀座そうぜん鍼灸院グループ 代表 そうぜん</p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button id="r-founder-video-btn" type="button" class="hidden inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#16284c] px-3.5 py-1.5 rounded-full hover:opacity-90 transition">
+                <span>▶ 動画メッセージを見る</span>
+              </button>
+            </div>
             <details class="pt-1">
               <summary class="inline-flex items-center gap-1.5 text-xs font-bold text-[#16284c] bg-[#faf5eb] border border-[#e5d5b5] px-3.5 py-1.5 rounded-full cursor-pointer hover:bg-[#f3e6cc]">
                 <span>代表メッセージ全文を読む</span><span class="chev">▼</span>
@@ -208,6 +213,11 @@
             <p id="r-founder2-label" class="font-cinzel text-[11px] font-bold text-[#b68d40]">MESSAGE FROM DIRECTOR</p>
             <h2 id="r-founder2-headline" class="font-serif-jp text-lg sm:text-xl font-bold text-[#16284c]"></h2>
             <p id="r-founder2-name" class="text-xs text-slate-500 font-semibold"></p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button id="r-founder2-video-btn" type="button" class="hidden inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#16284c] px-3.5 py-1.5 rounded-full hover:opacity-90 transition">
+                <span>▶ 動画メッセージを見る</span>
+              </button>
+            </div>
             <details id="r-founder2-details" class="pt-1">
               <summary class="inline-flex items-center gap-1.5 text-xs font-bold text-[#16284c] bg-[#faf5eb] border border-[#e5d5b5] px-3.5 py-1.5 rounded-full cursor-pointer hover:bg-[#f3e6cc]">
                 <span>メッセージ全文を読む</span><span class="chev">▼</span>
@@ -226,6 +236,11 @@
             <p id="r-founder3-label" class="font-cinzel text-[11px] font-bold text-[#b68d40]">MESSAGE FROM DIRECTOR</p>
             <h2 id="r-founder3-headline" class="font-serif-jp text-lg sm:text-xl font-bold text-[#16284c]"></h2>
             <p id="r-founder3-name" class="text-xs text-slate-500 font-semibold"></p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button id="r-founder3-video-btn" type="button" class="hidden inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#16284c] px-3.5 py-1.5 rounded-full hover:opacity-90 transition">
+                <span>▶ 動画メッセージを見る</span>
+              </button>
+            </div>
             <details id="r-founder3-details" class="pt-1">
               <summary class="inline-flex items-center gap-1.5 text-xs font-bold text-[#16284c] bg-[#faf5eb] border border-[#e5d5b5] px-3.5 py-1.5 rounded-full cursor-pointer hover:bg-[#f3e6cc]">
                 <span>メッセージ全文を読む</span><span class="chev">▼</span>
@@ -400,6 +415,34 @@
       imgEl.src = toPublicDriveImageUrl(rawUrl, width);
     }
 
+    function parseVideoEmbedUrl(url) {
+      if (!url) return '';
+      var s = String(url).trim();
+      var yt = s.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([a-zA-Z0-9_-]{11})/);
+      if (yt && yt[1]) return 'https://www.youtube-nocookie.com/embed/' + yt[1] + '?autoplay=1';
+      var gd = s.match(/\/d\/([a-zA-Z0-9_-]{25,})/) || s.match(/[?&]id=([a-zA-Z0-9_-]{25,})/);
+      if (gd && gd[1]) return 'https://drive.google.com/file/d/' + gd[1] + '/preview';
+      return '';
+    }
+
+    function openVideoModalUrl(embedUrl) {
+      if (!embedUrl) return;
+      var vm = document.getElementById('video-modal');
+      var yf = document.getElementById('yt-frame');
+      yf.src = embedUrl;
+      vm.classList.remove('hidden');
+      vm.classList.add('flex');
+    }
+
+    function bindFounderVideo(btnId, rawUrl) {
+      var embed = parseVideoEmbedUrl(rawUrl);
+      if (!embed) return;
+      var btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.classList.remove('hidden');
+      btn.onclick = function() { openVideoModalUrl(embed); };
+    }
+
     function setTxt(id, val) {
       if (!val) return;
       var el = document.getElementById(id);
@@ -491,6 +534,7 @@
         setTxt('r-founder-headline', d.founder_headline);
         setTxt('r-founder-name', d.founder_name);
         setTxt('r-founder-body', d.founder_body);
+        bindFounderVideo('r-founder-video-btn', d.founder_video_url);
 
         ['2', '3'].forEach(function(n) {
           var pfx = 'founder' + n + '_';
@@ -499,7 +543,8 @@
           var body = d[pfx + 'body'];
           var photo = d[pfx + 'photo_url'];
           var label = d[pfx + 'label'];
-          if (head || name || body || photo) {
+          var video = d[pfx + 'video_url'];
+          if (head || name || body || photo || video) {
             var card = document.getElementById('r-founder' + n + '-card');
             if (card) card.classList.remove('hidden');
             setTxt('r-founder' + n + '-label', label);
@@ -522,6 +567,7 @@
                 av2.appendChild(img2);
               }
             }
+            bindFounderVideo('r-founder' + n + '-video-btn', video);
           }
         });
 
