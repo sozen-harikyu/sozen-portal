@@ -177,27 +177,65 @@
       </div>
     </section>
 
-    <!-- 5. Director Message -->
-    <section class="bg-white rounded-3xl border border-[#e8e3d9] p-5 sm:p-7 shadow-xs">
-      <div class="flex items-start gap-4">
-        <div id="r-founder-avatar" class="w-16 h-16 rounded-full bg-[#16284c] border-2 border-[#b68d40] text-[#f3dfb1] shrink-0 flex items-center justify-center overflow-hidden text-xl">🩺</div>
-        <div class="flex-1 space-y-2">
-          <p class="font-cinzel text-[11px] font-bold text-[#b68d40]">MESSAGE FROM FOUNDER</p>
-          <h2 id="r-founder-headline" class="font-serif-jp text-lg sm:text-xl font-bold text-[#16284c]">「今の技術は未熟でも構いません。あなたの情熱をここで開花させてください」</h2>
-          <p id="r-founder-name" class="text-xs text-slate-500 font-semibold">銀座そうぜん鍼灸院グループ 代表 そうぜん</p>
-          <details class="pt-1">
-            <summary class="inline-flex items-center gap-1.5 text-xs font-bold text-[#16284c] bg-[#faf5eb] border border-[#e5d5b5] px-3.5 py-1.5 rounded-full cursor-pointer hover:bg-[#f3e6cc]">
-              <span>代表メッセージ全文を読む</span><span class="chev">▼</span>
-            </summary>
-            <div id="r-founder-body" class="mt-3 p-4 rounded-2xl bg-[#faf8f4] border border-[#ece6da] text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">私たちの仲間になってくれたスタッフたちには、「本気の鍼灸」を通じて、利用者様から心の底からの「ありがとう」を受け取る喜びをたくさん経験してほしいと思っています。
+    <!-- 5. Director / Founder Messages（最大3名までスプレッドシート連動） -->
+    <div class="space-y-4">
+      <section class="bg-white rounded-3xl border border-[#e8e3d9] p-5 sm:p-7 shadow-xs">
+        <div class="flex items-start gap-4">
+          <div id="r-founder-avatar" class="w-16 h-16 rounded-full bg-[#16284c] border-2 border-[#b68d40] text-[#f3dfb1] shrink-0 flex items-center justify-center overflow-hidden text-xl">🩺</div>
+          <div class="flex-1 space-y-2">
+            <p id="r-founder-label" class="font-cinzel text-[11px] font-bold text-[#b68d40]">MESSAGE FROM FOUNDER</p>
+            <h2 id="r-founder-headline" class="font-serif-jp text-lg sm:text-xl font-bold text-[#16284c]">「今の技術は未熟でも構いません。あなたの情熱をここで開花させてください」</h2>
+            <p id="r-founder-name" class="text-xs text-slate-500 font-semibold">銀座そうぜん鍼灸院グループ 代表 そうぜん</p>
+            <details class="pt-1">
+              <summary class="inline-flex items-center gap-1.5 text-xs font-bold text-[#16284c] bg-[#faf5eb] border border-[#e5d5b5] px-3.5 py-1.5 rounded-full cursor-pointer hover:bg-[#f3e6cc]">
+                <span>代表メッセージ全文を読む</span><span class="chev">▼</span>
+              </summary>
+              <div id="r-founder-body" class="mt-3 p-4 rounded-2xl bg-[#faf8f4] border border-[#ece6da] text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">私たちの仲間になってくれたスタッフたちには、「本気の鍼灸」を通じて、利用者様から心の底からの「ありがとう」を受け取る喜びをたくさん経験してほしいと思っています。
 
 当院のリピート率が8割を超えているように、利用者様との一生モノの信頼関係を築ける鍼灸師に、あなたを育て上げる自信が私にはあります。東京・埼玉・福岡・横浜に、お互いを支え合い常に技術を高め合える最高の仲間たちが揃っています。
 
 鍼灸技術、最先端のDX環境、そして経営マーケティングの視点まで、10万人以上の臨床で培ってきたノウハウはすべて手渡します。私たちと共に、鍼灸の未来と多くの利用者様の未来を切り拓いていきましょう。</div>
-          </details>
+            </details>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- メッセージ2枠目（採用シートに founder2_* を入力すると自動表示） -->
+      <section id="r-founder2-card" class="hidden bg-white rounded-3xl border border-[#e8e3d9] p-5 sm:p-7 shadow-xs">
+        <div class="flex items-start gap-4">
+          <div id="r-founder2-avatar" class="w-16 h-16 rounded-full bg-[#16284c] border-2 border-[#b68d40] text-[#f3dfb1] shrink-0 flex items-center justify-center overflow-hidden text-xl">🩺</div>
+          <div class="flex-1 space-y-2">
+            <p id="r-founder2-label" class="font-cinzel text-[11px] font-bold text-[#b68d40]">MESSAGE FROM DIRECTOR</p>
+            <h2 id="r-founder2-headline" class="font-serif-jp text-lg sm:text-xl font-bold text-[#16284c]"></h2>
+            <p id="r-founder2-name" class="text-xs text-slate-500 font-semibold"></p>
+            <details id="r-founder2-details" class="pt-1">
+              <summary class="inline-flex items-center gap-1.5 text-xs font-bold text-[#16284c] bg-[#faf5eb] border border-[#e5d5b5] px-3.5 py-1.5 rounded-full cursor-pointer hover:bg-[#f3e6cc]">
+                <span>メッセージ全文を読む</span><span class="chev">▼</span>
+              </summary>
+              <div id="r-founder2-body" class="mt-3 p-4 rounded-2xl bg-[#faf8f4] border border-[#ece6da] text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- メッセージ3枠目（採用シートに founder3_* を入力すると自動表示） -->
+      <section id="r-founder3-card" class="hidden bg-white rounded-3xl border border-[#e8e3d9] p-5 sm:p-7 shadow-xs">
+        <div class="flex items-start gap-4">
+          <div id="r-founder3-avatar" class="w-16 h-16 rounded-full bg-[#16284c] border-2 border-[#b68d40] text-[#f3dfb1] shrink-0 flex items-center justify-center overflow-hidden text-xl">🩺</div>
+          <div class="flex-1 space-y-2">
+            <p id="r-founder3-label" class="font-cinzel text-[11px] font-bold text-[#b68d40]">MESSAGE FROM DIRECTOR</p>
+            <h2 id="r-founder3-headline" class="font-serif-jp text-lg sm:text-xl font-bold text-[#16284c]"></h2>
+            <p id="r-founder3-name" class="text-xs text-slate-500 font-semibold"></p>
+            <details id="r-founder3-details" class="pt-1">
+              <summary class="inline-flex items-center gap-1.5 text-xs font-bold text-[#16284c] bg-[#faf5eb] border border-[#e5d5b5] px-3.5 py-1.5 rounded-full cursor-pointer hover:bg-[#f3e6cc]">
+                <span>メッセージ全文を読む</span><span class="chev">▼</span>
+              </summary>
+              <div id="r-founder3-body" class="mt-3 p-4 rounded-2xl bg-[#faf8f4] border border-[#ece6da] text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <!-- 6. Requirements Table + Ideal Candidate -->
     <section id="sec-req" class="bg-white rounded-3xl border border-[#e8e3d9] p-5 sm:p-7 shadow-xs space-y-5">
@@ -449,9 +487,43 @@
           setDriveImgWithFallback(fImg, d.founder_photo_url, 600);
           av.appendChild(fImg);
         }
+        setTxt('r-founder-label', d.founder_label);
         setTxt('r-founder-headline', d.founder_headline);
         setTxt('r-founder-name', d.founder_name);
         setTxt('r-founder-body', d.founder_body);
+
+        ['2', '3'].forEach(function(n) {
+          var pfx = 'founder' + n + '_';
+          var head = d[pfx + 'headline'];
+          var name = d[pfx + 'name'];
+          var body = d[pfx + 'body'];
+          var photo = d[pfx + 'photo_url'];
+          var label = d[pfx + 'label'];
+          if (head || name || body || photo) {
+            var card = document.getElementById('r-founder' + n + '-card');
+            if (card) card.classList.remove('hidden');
+            setTxt('r-founder' + n + '-label', label);
+            setTxt('r-founder' + n + '-headline', head);
+            setTxt('r-founder' + n + '-name', name);
+            if (body) {
+              setTxt('r-founder' + n + '-body', body);
+            } else {
+              var det = document.getElementById('r-founder' + n + '-details');
+              if (det) det.classList.add('hidden');
+            }
+            if (photo) {
+              var av2 = document.getElementById('r-founder' + n + '-avatar');
+              if (av2) {
+                av2.innerHTML = '';
+                var img2 = document.createElement('img');
+                img2.alt = name || 'メッセージ写真';
+                img2.className = 'w-full h-full object-cover';
+                setDriveImgWithFallback(img2, photo, 600);
+                av2.appendChild(img2);
+              }
+            }
+          }
+        });
 
         setTxt('r-ideal1', d.ideal1); setTxt('r-ideal2', d.ideal2); setTxt('r-ideal3', d.ideal3);
         setTxt('r-req-job', d.req_job);
