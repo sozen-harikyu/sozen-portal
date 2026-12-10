@@ -2922,7 +2922,7 @@ def render_detail_html(d: dict, by_category: dict[str, list[dict]]) -> str:
         <a href="{e(PORTAL_URL)}" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-slate-600 hover:bg-[#faf5eb] hover:text-[#16284c] transition-colors">🏥 鍼灸院から探す</a>
         <a href="{e(PORTAL_URL)}?tab=cases" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold text-[#16284c] hover:bg-[#faf5eb] transition-colors">✨ 臨床改善事例</a>
         <a href="./index.html" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#16284c] text-white shadow-sm">🌿 症状から探す</a>
-        <a href="../symptom-check.html" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold text-[#8c6239] hover:bg-[#faf5eb] transition-colors">🧭 30秒ナビ</a>
+        <a href="../recruit.html" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold text-[#8c6239] hover:bg-[#faf5eb] transition-colors">🤝 採用情報・仲間募集</a>
       </div>
     </div>
     <nav class="text-xs text-slate-500 flex flex-wrap items-center gap-2">
@@ -2978,7 +2978,7 @@ def render_detail_html(d: dict, by_category: dict[str, list[dict]]) -> str:
     <div class="max-w-lg mx-auto grid grid-cols-12 gap-1.5 items-center">
       <a href="{e(PORTAL_URL)}" class="col-span-4 py-2.5 px-2 rounded-full bg-[#16284c] text-white text-[11px] font-bold text-center shadow-sm">📅 ご予約</a>
       <a href="{e(PORTAL_URL)}?tab=cases" class="col-span-3 py-2.5 px-1.5 rounded-full bg-[#faf5eb] border border-[#d4b886] text-[#16284c] text-[11px] font-bold text-center">✨ 事例</a>
-      <a href="../symptom-check.html" class="col-span-3 py-2.5 px-1.5 rounded-full bg-[#faf5eb] border border-[#e5d5b5] text-[#8c6239] text-[11px] font-bold text-center">🧭 ナビ</a>
+      <a href="../recruit.html" class="col-span-3 py-2.5 px-1.5 rounded-full bg-[#faf5eb] border border-[#e5d5b5] text-[#8c6239] text-[11px] font-bold text-center">🤝 採用</a>
       <a href="./index.html" class="col-span-2 py-2.5 px-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold text-center">🔍 一覧</a>
     </div>
   </div>
@@ -3064,7 +3064,7 @@ def render_index_html(diseases: list[dict]) -> str:
         <a href="{e(PORTAL_URL)}" class="px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-slate-600 hover:text-[#16284c]">🏥 鍼灸院から探す</a>
         <a href="{e(PORTAL_URL)}?tab=cases" class="px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#16284c] hover:bg-[#faf5eb]">✨ 臨床改善事例</a>
         <span class="px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#16284c] text-white">🌿 症状から探す</span>
-        <a href="../symptom-check.html" class="px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#8c6239] hover:bg-[#faf5eb]">🧭 30秒ナビ</a>
+        <a href="../recruit.html" class="px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-[#8c6239] hover:bg-[#faf5eb]">🤝 採用情報・仲間募集</a>
       </div>
     </header>
     <section class="bg-white rounded-3xl border border-[#e8e3d9] shadow-sm p-5 sm:p-6 space-y-4 mb-6">
@@ -3170,7 +3170,7 @@ def render_index_html(diseases: list[dict]) -> str:
 
 def render_sitemap(diseases: list[dict]) -> str:
     today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
-    urls = [f"{SITE_BASE_URL}/", f"{SITE_BASE_URL}/disease/index.html"] + [f"{SITE_BASE_URL}/disease/{d['slug']}.html" for d in diseases]
+    urls = [f"{SITE_BASE_URL}/", f"{SITE_BASE_URL}/recruit.html", f"{SITE_BASE_URL}/disease/index.html"] + [f"{SITE_BASE_URL}/disease/{d['slug']}.html" for d in diseases]
     entries = "\n".join(f"  <url>\n    <loc>{html.escape(u)}</loc>\n    <lastmod>{today}</lastmod>\n  </url>" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}\n</urlset>\n'
 
