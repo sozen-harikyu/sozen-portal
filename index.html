@@ -443,48 +443,97 @@
     loadDiseasesIndex();
   });
 
+  var PORTAL_CACHE_KEY = 'sozen_portal_cache_v1';
+  var clinicParamHandled = false;
+
+  function renderPortalPayload(data) {
+    if (!data || typeof data !== 'object') return;
+    allClinics = data.clinics || [];
+    allFaqs = data.faqs || [];
+    allCases = data.cases || [];
+
+    var areaNav = document.getElementById('areaNav');
+    if (areaNav) areaNav.innerHTML = '<button type="button" class="area-pill active" onclick="filterClinics(\'ALL\')">全国すべて</button>';
+    var sympSel = document.getElementById('symptomSelect');
+    if (sympSel) sympSel.innerHTML = '<option value="ALL">症状で絞り込む</option>';
+
+    buildAreaButtons();
+    buildFeatureTagButtons(data.featureTags || []);
+    renderSteps(data.steps || []);
+    renderFaqs(allFaqs);
+    applyFilters();
+    buildSymptomSelect(data.symptoms || []);
+    filterCases();
+
+    if (!clinicParamHandled) {
+      var params = new URLSearchParams(window.location.search);
+      var clinicParam = params.get('clinic');
+      if (clinicParam && allClinics.length) {
+        var hitIdx = allClinics.findIndex(function(c) { return (c.name || '').indexOf(clinicParam) !== -1; });
+        if (hitIdx >= 0) {
+          clinicParamHandled = true;
+          openClinicDetailModal(hitIdx);
+        }
+      }
+    }
+  }
+
   function loadPortalData() {
+    var hasCached = false;
+    try {
+      var cached = localStorage.getItem(PORTAL_CACHE_KEY);
+      if (cached) {
+        var parsed = JSON.parse(cached);
+        if (parsed && parsed.data) {
+          renderPortalPayload(parsed.data);
+          hasCached = true;
+        }
+      }
+    } catch (e) {}
+
     fetch(PORTAL_API_URL)
       .then(function(res) { return res.json(); })
       .then(function(data) {
-        allClinics = data.clinics || [];
-        allFaqs = data.faqs || [];
-        allCases = data.cases || [];
-
-        buildAreaButtons();
-        buildFeatureTagButtons(data.featureTags || []);
-        renderSteps(data.steps || []);
-        renderFaqs(allFaqs);
-        applyFilters();
-        buildSymptomSelect(data.symptoms || []);
-        filterCases();
-
-        // URLパラメータ ?clinic=銀座 等で直接モーダルを開く対応
-        var params = new URLSearchParams(window.location.search);
-        var clinicParam = params.get('clinic');
-        if (clinicParam && allClinics.length) {
-          var hitIdx = allClinics.findIndex(function(c) { return (c.name || '').indexOf(clinicParam) !== -1; });
-          if (hitIdx >= 0) openClinicDetailModal(hitIdx);
-        }
+        renderPortalPayload(data);
+        try {
+          localStorage.setItem(PORTAL_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data }));
+        } catch (e) {}
       })
       .catch(function() {
-        document.getElementById('clinicListContainer').innerHTML =
-          '<div style="color:#b91c1c; padding:20px; text-align:center;">データの読み込みに失敗しました。GASを新バージョンで再デプロイしたかご確認ください。</div>';
+        if (!hasCached) {
+          document.getElementById('clinicListContainer').innerHTML =
+            '<div style="color:#b91c1c; padding:20px; text-align:center;">データの読み込みに失敗しました。時間をおいて再読み込みしてください。</div>';
+        }
       });
   }
 
+  function applyDiseaseCount(cntNum) {
+    var cnt = Number(cntNum || 1200).toLocaleString();
+    var navBtn = document.getElementById('navDiseaseBtn');
+    if (navBtn) navBtn.textContent = '🌿 症状から探す（' + cnt + '件）';
+    var bBtn = document.getElementById('bridgeDiseaseBtn');
+    if (bBtn) bBtn.textContent = '症状・疾患一覧（' + cnt + '件）へ →';
+    var bDesc = document.getElementById('bridgeDiseaseDesc');
+    if (bDesc) bDesc.textContent = '全' + cnt + '疾患の解説ページから、気になる症状の原因と鍼灸アプローチを確認できます。';
+  }
+
   function loadDiseasesIndex() {
+    try {
+      var c = JSON.parse(localStorage.getItem('sozen_disease_cnt_v1') || 'null');
+      if (c && c.cnt) {
+        applyDiseaseCount(c.cnt);
+        if (Date.now() - c.ts < 86400000) return; // 24時間は大容量JSONの再取得をスキップ
+      } else {
+        applyDiseaseCount(1200);
+      }
+    } catch (e) { applyDiseaseCount(1200); }
+
     fetch('./disease/diseases.json')
       .then(function(res) { return res.ok ? res.json() : []; })
       .then(function(list) {
         if (!Array.isArray(list) || !list.length) return;
-        var cnt = list.length.toLocaleString();
-        var navBtn = document.getElementById('navDiseaseBtn');
-        if (navBtn) navBtn.textContent = '🌿 症状から探す（' + cnt + '件）';
-        var bBtn = document.getElementById('bridgeDiseaseBtn');
-        if (bBtn) bBtn.textContent = '症状・疾患一覧（' + cnt + '件）へ →';
-        var bDesc = document.getElementById('bridgeDiseaseDesc');
-        if (bDesc) bDesc.textContent = '全' + cnt + '疾患の解説ページから、気になる症状の原因と鍼灸アプローチを確認できます。';
+        applyDiseaseCount(list.length);
+        try { localStorage.setItem('sozen_disease_cnt_v1', JSON.stringify({ ts: Date.now(), cnt: list.length })); } catch (e) {}
       })
       .catch(function() {});
   }

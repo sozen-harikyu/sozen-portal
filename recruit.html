@@ -438,10 +438,9 @@
     renderChoiceButtons('action-choices', ['院内見学', '研修希望', '質問・相談'], true);
     renderChoiceButtons('loc-choices', ['さいたま川口院', '福岡博多院', '神奈川関内院'], false);
 
-    // スプレッドシート「採用」タブの内容を自動反映
-    fetch(RECRUIT_API_URL)
-      .then(function(res) { return res.json(); })
-      .then(function(d) {
+    // スプレッドシート「採用」タブの内容を自動反映（キャッシュ即時表示＋裏側最新化）
+    var RECRUIT_CACHE_KEY = 'sozen_recruit_cache_v1';
+    function applyRecruitData(d) {
         if (!d || typeof d !== 'object') return;
         setTxt('r-hero-badge1', d.hero_badge1);
         setTxt('r-hero-badge2', d.hero_badge2);
@@ -599,18 +598,43 @@
           document.getElementById('external-form-wrap').classList.remove('hidden');
           document.getElementById('entry-form').classList.add('hidden');
         }
+    }
+
+    try {
+      var rc = JSON.parse(localStorage.getItem(RECRUIT_CACHE_KEY) || 'null');
+      if (rc && rc.data) applyRecruitData(rc.data);
+    } catch (e) {}
+
+    fetch(RECRUIT_API_URL)
+      .then(function(res) { return res.json(); })
+      .then(function(d) {
+        applyRecruitData(d);
+        try { localStorage.setItem(RECRUIT_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: d })); } catch (e) {}
       })
       .catch(function() {});
 
-    // 疾患件数の自動連動
-    fetch('./disease/diseases.json')
-      .then(function(res) { return res.ok ? res.json() : []; })
-      .then(function(list) {
-        if (Array.isArray(list) && list.length) {
-          document.getElementById('navDiseaseBtn').textContent = '🌿 症状から探す（' + list.length.toLocaleString() + '件）';
+    // 疾患件数の自動連動（24時間キャッシュで大容量JSONの無駄DLを防止）
+    (function() {
+      var nb = document.getElementById('navDiseaseBtn');
+      try {
+        var dc = JSON.parse(localStorage.getItem('sozen_disease_cnt_v1') || 'null');
+        if (dc && dc.cnt) {
+          nb.textContent = '🌿 症状から探す（' + Number(dc.cnt).toLocaleString() + '件）';
+          if (Date.now() - dc.ts < 86400000) return;
+        } else {
+          nb.textContent = '🌿 症状から探す（1,200件）';
         }
-      })
-      .catch(function() {});
+      } catch (e) { nb.textContent = '🌿 症状から探す（1,200件）'; }
+      fetch('./disease/diseases.json')
+        .then(function(res) { return res.ok ? res.json() : []; })
+        .then(function(list) {
+          if (Array.isArray(list) && list.length) {
+            nb.textContent = '🌿 症状から探す（' + list.length.toLocaleString() + '件）';
+            try { localStorage.setItem('sozen_disease_cnt_v1', JSON.stringify({ ts: Date.now(), cnt: list.length })); } catch (e) {}
+          }
+        })
+        .catch(function() {});
+    })();
 
     // Smooth scroll
     document.querySelectorAll('.nav-jump').forEach(function(btn) {
