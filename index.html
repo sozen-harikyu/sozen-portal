@@ -750,7 +750,7 @@
 
   function renderSteps(st) {
     var b = document.getElementById('modalStepListContainer'); var html = '';
-    var list = (st.length > 0) ? st : [{title:'問診', desc:'丁寧に行います'}];
+    var list = (st.length > 0) ? st : [{title:'カウンセリング', desc:'丁寧に行います'}];
     list.forEach(function(s, i) { var numStr = String(i + 1).padStart(2, '0'); html += '<div class="step-box"><div class="step-num">STEP ' + numStr + '</div><div class="step-title">' + escapeHtml(s.title) + '</div><div class="step-desc">' + escapeHtml(s.desc) + '</div></div>'; });
     b.innerHTML = '<div class="step-boxes">' + html + '</div>';
   }
