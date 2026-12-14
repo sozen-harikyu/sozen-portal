@@ -2088,15 +2088,26 @@ def fold_tables_in_rich_html(rich_html: str) -> str:
     return rich_html
 
 
+HIGH_DEMAND_DISEASES = {
+    "頭鳴り", "耳鳴り", "脳過敏症候群", "自律神経失調症", "梨状筋症候群",
+    "子宮筋腫", "胸郭出口症候群", "頚椎椎間板ヘルニア", "腰椎椎間板ヘルニア",
+    "腰痛", "肩こり", "首こり", "聴覚過敏", "ブレインフォグ", "慢性疲労症候群",
+    "リベド血管症", "五十肩", "上腕二頭筋長頭腱炎", "糖尿病", "痛風",
+    "逆流性食道炎", "アトピー性皮膚炎", "ストレートネック", "耳管開放症",
+    "新型コロナウイルスの後遺症", "三叉神経痛", "巻き肩", "膝崩れ",
+}
+
+
 def pick_related_diseases(d: dict, by_category: dict[str, list[dict]], limit: int = 6) -> list[dict]:
     peers = [p for p in by_category.get(d["category"], []) if p["slug"] != d["slug"]]
     if not peers:
         return []
     my_kws = {k.strip() for k in d["keywords"].split(",") if k.strip()}
 
-    def score(p: dict) -> tuple[int, int, int, str]:
+    def score(p: dict) -> tuple[int, int, int, int, str]:
         p_kws = {k.strip() for k in p["keywords"].split(",") if k.strip()}
-        return (1 if p["has_rich"] else 0, 1 if p["has_youtube"] else 0, len(my_kws & p_kws), p["id"])
+        is_popular = 1 if any(h in p["name"] for h in HIGH_DEMAND_DISEASES) else 0
+        return (1 if p["has_youtube"] else 0, is_popular, 1 if p["has_rich"] else 0, len(my_kws & p_kws), p["id"])
 
     return sorted(peers, key=score, reverse=True)[:limit]
 
@@ -2108,7 +2119,10 @@ def render_related_html(related: list[dict], category: str) -> str:
     cards = "".join(
         f'<a href="./{e(r["slug"])}.html" class="group block rounded-2xl border border-slate-200 bg-[#faf8f4] hover:bg-white hover:border-[#b68d40] p-3.5 transition-all">'
         f'<div class="flex items-center justify-between gap-2">'
+        f'<div class="flex items-center gap-1.5 flex-wrap">'
         f'<span class="font-mincho font-bold text-sm text-[#16284c] group-hover:text-[#b68d40]">{e(r["name"])}</span>'
+        + (f'<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fef2f2] text-[#dc2626] border border-[#fecaca]">🎥 動画あり</span>' if r.get("has_youtube") else "")
+        + f'</div>'
         f'<span class="text-xs text-slate-400 group-hover:text-[#b68d40] shrink-0">→</span></div>'
         f'<p class="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">{e(r["summary"])}</p>'
         f'</a>'
@@ -2815,11 +2829,24 @@ def render_detail_html(d: dict, by_category: dict[str, list[dict]]) -> str:
 
     visual_hero_card = render_plan_b_visual_card(d)
     mech_block_html = render_mechanism_block(d)
+    mid_cases_bridge = (
+        f'<div class="rounded-2xl bg-[#faf5eb] border border-[#e5d5b5] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">'
+        f'<div class="text-xs sm:text-sm text-[#16284c]">'
+        f'<p class="font-bold">✨ 「同じような症状で本当に良くなるの？」という方へ</p>'
+        f'<p class="text-[11px] sm:text-xs text-slate-600 mt-0.5">当グループの実際の臨床改善事例や、お近くの院の空き枠をご確認いただけます。</p>'
+        f'</div>'
+        f'<div class="flex flex-wrap gap-2 shrink-0">'
+        f'<a href="{e(PORTAL_URL)}?tab=cases" class="px-4 py-2 rounded-full bg-white border border-[#b68d40] hover:bg-[#b68d40] hover:text-white text-[#16284c] text-xs font-bold transition-colors">✨ 改善事例を見る</a>'
+        f'<a href="{e(PORTAL_URL)}" class="px-4 py-2 rounded-full bg-[#16284c] hover:bg-[#243b6b] text-white text-xs font-bold transition-colors">🏥 最寄り院を探す →</a>'
+        f'</div>'
+        f'</div>'
+    )
     if rich_html:
         rich_with_mech = inject_mechanism_into_rich_html(rich_html, mech_block_html)
         content_cards = (
             f'{visual_hero_card}'
             f'{yt_card_html}'
+            f'{mid_cases_bridge}'
             f'<div class="space-y-2.5">'
             f'<details class="scroll-mt-6 bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden" open>'
             f'<summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#faf8f4] transition-colors">'
@@ -2846,7 +2873,7 @@ def render_detail_html(d: dict, by_category: dict[str, list[dict]]) -> str:
         )
         mech_block_inner = mech_block_html.replace('id="sec-mechanism"', '', 1)
         acc_mech = (
-            f'<details id="sec-mechanism" class="scroll-mt-6 bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden">'
+            f'<details id="sec-mechanism" class="scroll-mt-6 bg-white rounded-2xl border border-[#e8e3d9] shadow-sm overflow-hidden" open>'
             f'<summary class="px-5 py-4 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#faf8f4] transition-colors">'
             f'<div><p class="text-[11px] font-bold text-[#b68d40]">01. 原因とメカニズム</p>'
             f'<h2 class="font-mincho text-sm sm:text-base font-bold text-[#16284c]">なぜ症状が起きるのか・鍼灸の作用機序を読む</h2></div>'
@@ -2881,6 +2908,8 @@ def render_detail_html(d: dict, by_category: dict[str, list[dict]]) -> str:
             visual_hero_card
             + "\n"
             + yt_card_html
+            + "\n"
+            + mid_cases_bridge
             + "\n<div class=\"space-y-2.5\">"
             + accordion_intro
             + acc_mech
