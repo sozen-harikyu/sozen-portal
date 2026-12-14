@@ -37,6 +37,10 @@ YOUTUBE_CATALOG = (
 )
 YT_CHANNEL_URL = YOUTUBE_CATALOG.get("channel_url", "https://www.youtube.com/channel/UCY62Fl_Z19qeV4B2asWDlVg")
 YT_BY_SLUG = YOUTUBE_CATALOG.get("by_slug", {})
+# 旧サイト自動取り込み等に混入した無関係なショート動画の除外リスト
+BLOCKED_YT_IDS = {
+    "e1V3jLvL6E4",  # 【幹細胞美容鍼は肌質を変えれる】最先端の鍼灸、ぜひご覧ください#acupuncture #shorts
+}
 
 
 def fetch_csv_text(source: str) -> str:
@@ -272,7 +276,7 @@ def _render_yt_chunk(lines: list[str], slug: str) -> str:
         if yt_match:
             flush_para()
             vid = extract_youtube_id(yt_match.group(1))
-            if vid:
+            if vid and vid not in BLOCKED_YT_IDS:
                 blocks.append(
                     f'<div class="my-4 max-w-xl mx-auto rounded-2xl overflow-hidden border border-slate-200 shadow-sm" style="aspect-ratio:16/9;">'
                     f'<iframe src="https://www.youtube.com/embed/{e(vid)}" title="YouTube解説動画" '
