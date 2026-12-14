@@ -374,6 +374,7 @@ def render_youtube_section_card(d: dict) -> str:
         f'<a href="{e(search_url)}" target="_blank" rel="noopener" '
         f'class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#16284c] hover:bg-[#243b6b] text-white font-semibold transition-colors">'
         f'▶ 「{e(q_name)}」の動画をチャンネルで探す</a></div>'
+        f'<p class="text-[11px] text-slate-400 leading-relaxed pt-1">※動画で紹介している施術内容や経過には個人差があり、特定の効果や改善を保証するものではありません。医療機関での標準治療・定期受診と併用しながらご検討ください。</p>'
     )
 
     badge = "公式動画＋切り抜き" if (videos_html and clips_html) else ("公式YouTube動画" if videos_html else ("院長切り抜き解説" if clips_html else "公式チャンネル連動"))
