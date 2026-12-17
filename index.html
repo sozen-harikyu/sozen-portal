@@ -304,6 +304,8 @@
       background: #faf5eb; border: 1px solid #e8d9bd; border-radius: 4px 16px 16px 16px;
       padding: 10px 14px; font-size: 0.84rem; font-weight: 600; color: var(--primary); margin-top: 6px; line-height: 1.6; white-space: pre-line;
     }
+    .cm-story-photo { width: 100%; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #fff; }
+    .cm-story-photo img { width: 100%; max-height: 300px; object-fit: contain; display: block; margin: 0 auto; background: #faf8f4; }
     .cm-story-list { display: flex; flex-direction: column; gap: 10px; }
     .cm-story-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; display: flex; gap: 12px; align-items: flex-start; }
     .cm-story-num {
@@ -647,9 +649,9 @@
       '</div>';
 
     var stories = [];
-    if (c.storyStep1) stories.push({ label: '01｜鍼灸師を目指した原体験', text: c.storyStep1 });
-    if (c.storyStep2) stories.push({ label: '02｜そうぜん式鍼灸との出会い', text: c.storyStep2 });
-    if (c.storyStep3) stories.push({ label: '03｜患者様への想い', text: c.storyStep3 });
+    if (c.storyStep1) stories.push({ label: '01｜鍼灸師を目指した原体験', text: c.storyStep1, afterImage: c.storyImage1 || '' });
+    if (c.storyStep2) stories.push({ label: '02｜そうぜん式鍼灸との出会い', text: c.storyStep2, afterImage: c.storyImage2 || '' });
+    if (c.storyStep3) stories.push({ label: '03｜患者様への想い', text: c.storyStep3, afterImage: '' });
 
     var storyHtml = '';
     if (stories.length > 0) {
@@ -659,10 +661,15 @@
           '<h3 style="font-family:\'Noto Serif JP\',serif;font-size:1.02rem;color:var(--primary);margin:0 0 10px;">鍼灸師を目指したきっかけと施術への想い</h3>' +
           '<div class="cm-story-list">' +
             stories.map(function(s, i) {
-              return '<div class="cm-story-card">' +
+              var cardHtml = '<div class="cm-story-card">' +
                 '<div class="cm-story-num">' + (i + 1) + '</div>' +
                 '<div><div class="cm-story-label">' + escapeHtml(s.label) + '</div><div class="cm-story-text">' + escapeHtml(s.text) + '</div></div>' +
               '</div>';
+              if (s.afterImage) {
+                var imgSrc = toPublicDriveImageUrl(s.afterImage);
+                cardHtml += '<div class="cm-story-photo"><img src="' + escapeHtml(imgSrc) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(s.afterImage) + '\';" alt="' + escapeHtml(c.name) + ' 院長ストーリー写真" loading="lazy"></div>';
+              }
+              return cardHtml;
             }).join('') +
           '</div>' +
         '</div>';
