@@ -2948,6 +2948,14 @@ def render_detail_html(d: dict, by_category: dict[str, list[dict]]) -> str:
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
   <style>body {{ font-family: 'Noto Sans JP', sans-serif; background-color: #f6f4ef; color: #1e293b; }} .font-mincho {{ font-family: 'Noto Serif JP', serif; }}{RICH_ARTICLE_CSS}</style>
   {structured_ld_html}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -3047,6 +3055,22 @@ def render_detail_html(d: dict, by_category: dict[str, list[dict]]) -> str:
       }}
     }})();
   </script>
+<script>
+(function(){{
+  document.addEventListener('click', function(ev){{
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {{
+      gtag('event', 'disease_reserve_cta_click', {{ page_path: location.pathname, link_text: txt, link_url: href }});
+    }} else if (txt.indexOf('事例') !== -1) {{
+      gtag('event', 'disease_cases_cta_click', {{ page_path: location.pathname, link_text: txt, link_url: href }});
+    }}
+  }}, true);
+}})();
+</script>
 </body>
 </html>'''
 
@@ -3088,6 +3112,14 @@ def render_index_html(diseases: list[dict]) -> str:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
   <style>body {{ font-family: 'Noto Sans JP', sans-serif; background-color: #f6f4ef; color: #1e293b; }} .font-mincho {{ font-family: 'Noto Serif JP', serif; }}</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased">
   <div class="max-w-4xl mx-auto px-4 py-8 sm:py-10">
@@ -3198,6 +3230,22 @@ def render_index_html(diseases: list[dict]) -> str:
     document.getElementById("load-more-btn").addEventListener("click", () => {{ visibleLimit += 50; render(); }});
     render();
   </script>
+<script>
+(function(){{
+  document.addEventListener('click', function(ev){{
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {{
+      gtag('event', 'disease_reserve_cta_click', {{ page_path: location.pathname, link_text: txt, link_url: href }});
+    }} else if (txt.indexOf('事例') !== -1) {{
+      gtag('event', 'disease_cases_cta_click', {{ page_path: location.pathname, link_text: txt, link_url: href }});
+    }}
+  }}, true);
+}})();
+</script>
 </body>
 </html>'''
 
