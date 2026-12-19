@@ -43,17 +43,17 @@ jobs:
           TARGET_SLUGS: ${{ inputs.target_slugs }}
           OVERWRITE_EXISTING: ${{ inputs.overwrite_existing }}
           EXTRACTION_MODE: ${{ inputs.extraction_mode }}
-          SITE_BASE_URL: 'https://sozen-harikyu.github.io/sozen-portal'
+          SITE_BASE_URL: 'https://www.s-treatment.com''
         run: |
           python3 scripts/import_youtube_from_site.py
 
       - name: Rebuild all disease pages
         env:
           SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
-          ALLOW_INDEXING: 'false'
+          ALLOW_INDEXING: 'true'
           INCLUDE_DRAFTS: 'true'
-          SITE_BASE_URL: 'https://sozen-harikyu.github.io/sozen-portal'
-          PORTAL_URL: 'https://sozen-harikyu.github.io/sozen-portal/'
+          SITE_BASE_URL: 'https://www.s-treatment.com'
+          PORTAL_URL: 'https://www.s-treatment.com/'
         run: |
           python3 scripts/build_diseases.py
 
