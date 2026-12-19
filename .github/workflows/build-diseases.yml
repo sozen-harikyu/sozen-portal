@@ -25,10 +25,10 @@ jobs:
       - name: スプレッドシートCSVから疾患ページを自動生成
         env:
           SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
-          ALLOW_INDEXING: 'false'
+          ALLOW_INDEXING: 'true'
           INCLUDE_DRAFTS: 'true'
-          SITE_BASE_URL: 'https://sozen-harikyu.github.io/sozen-portal'
-          PORTAL_URL: 'https://sozen-harikyu.github.io/sozen-portal/'
+          SITE_BASE_URL: 'https://www.s-treatment.com'
+          PORTAL_URL: 'https://www.s-treatment.com/'
         run: python3 scripts/build_diseases.py
 
       - name: 変更があれば自動でコミット＆反映
