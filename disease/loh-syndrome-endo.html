@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "LOH症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "加齢やストレスでテストステロンが低下するLOH症候群（男性更年期障害）の倦怠感・ほてり・気力低下を解説。泌尿器科等の専門診察と並行した銀座そうぜん鍼灸院の自律神経ケアをご案内します。", "url": "https://www.s-treatment.com/disease/loh-syndrome-endo.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "LOH症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "LOH症候群", "item": "https://www.s-treatment.com/disease/loh-syndrome-endo.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ホルモン補充療法を受けながら鍼灸を併用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。主治医の治療を継続しながら、自律神経の乱れや不眠、肩こり・疲労感のケアとして併用いただけます。事前に主治医へ共有いただくと安心です。"}}, {"@type": "Question", "name": "気分の落ち込みが強いのですが受診先はどちらが先ですか？", "acceptedAnswer": {"@type": "Answer", "text": "強い抑うつ感や不眠が続く場合は、うつ病など他の疾患との鑑別も必要なため、まず泌尿器科・心療内科等の専門医療機関での診察をおすすめします。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -235,5 +243,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

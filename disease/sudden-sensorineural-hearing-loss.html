@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "突発性難聴の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "突発性難聴の急な聴力低下・耳鳴り・めまいでお悩みの方へ。発症早期の耳鼻科ステロイド治療を最優先に、聴宮・完骨・耳門と深層筋鍼灸で早期併用・回復期ケアを行う銀座そうぜん鍼灸院のアプローチを解説します。", "url": "https://www.s-treatment.com/disease/sudden-sensorineural-hearing-loss.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "突発性難聴"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "突発性難聴", "item": "https://www.s-treatment.com/disease/sudden-sensorineural-hearing-loss.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "昨日から急に耳が聞こえなくなりました。すぐ鍼灸を受けてよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "まずは直ちに耳鼻咽喉科を受診し、ステロイド薬などの標準治療を開始してください。治療開始と並行して、主治医の許可が得られた段階で早期併用や回復期ケアとして鍼灸をご活用いただくのが安全です。"}}, {"@type": "Question", "name": "激しいめまいや吐き気もあるのですが大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "脳血管障害や重篤な循環器疾患が隠れている場合もあるため、急な激しいめまい・頭痛・吐き気を伴う場合は速やかに医療機関で精査を受けてください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -367,5 +375,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

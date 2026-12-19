@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "ダンピング症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "胃切除後に起こるダンピング症候群（早期・後期）の原因と食事対策を解説。主治医での経過観察と食事の工夫を基本に、食後の倦怠感や自律神経の揺らぎを整える銀座そうぜん鍼灸院のサポート内容を紹介します。", "url": "https://www.s-treatment.com/disease/dumping-syndrome.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "ダンピング症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "ダンピング症候群", "item": "https://www.s-treatment.com/disease/dumping-syndrome.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "胃の手術後どのくらいから鍼灸を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "術後の回復状況には個人差があるため、傷口や体調が落ち着き主治医の許可が出てからご利用ください。腹部を圧迫しない体位で施術します。"}}, {"@type": "Question", "name": "食事の工夫と併用しても問題ありませんか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、少量ずつゆっくり食べるなどの食事対策や医師の処方が基本となります。鍼灸はそのうえでの自律神経・疲労ケアとして併用いただけます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -237,5 +245,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

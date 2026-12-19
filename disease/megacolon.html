@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "巨大結腸症の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "巨大結腸症の原因・症状と対応を解説。結腸が大きく拡張し便秘や腹部膨満を起こす疾患で、先天性や中毒性・穿孔リスク時は専門医療・手術が最優先です。安定期の便通や自律神経を天枢・大腸兪・湧泉で補完サポートします。", "url": "https://www.s-treatment.com/disease/megacolon.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "巨大結腸症"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "巨大結腸症", "item": "https://www.s-treatment.com/disease/megacolon.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "発熱や激しい腹痛、強いお腹の張りがあるときに鍼灸は受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、中毒性巨大結腸症や腸閉塞・穿孔の恐れがあるため、直ちに医療機関を受診してください。"}}, {"@type": "Question", "name": "医師のもとで慢性便秘型の管理を受けていますが併用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "病状が安定しており主治医の許可がある場合は、自律神経や腸の緊張を和らげる補完ケアとして無理のない範囲でサポートいたします。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -234,5 +242,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

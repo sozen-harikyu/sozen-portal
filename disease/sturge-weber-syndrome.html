@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "スタージウェーバー症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "スタージウェーバー症候群（GNAQ遺伝子変異）の顔面血管腫・てんかん発作・緑内障と標準治療を解説。専門医での発作・眼圧管理を絶対最優先に、安定期の穏やかな補完ケアとご家族支援を銀座そうぜん鍼灸院がご案内します。", "url": "https://www.s-treatment.com/disease/sturge-weber-syndrome.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "スタージウェーバー症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "スタージウェーバー症候群", "item": "https://www.s-treatment.com/disease/sturge-weber-syndrome.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "顔のあざ（ポートワイン母斑）や頭部に鍼を打ちますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、血管奇形部位や眼周囲・頭部への侵襲的刺激は一切行いません。顔面血管腫には皮膚科・形成外科でのレーザー治療が標準です。"}}, {"@type": "Question", "name": "てんかん発作があっても補完ケアを相談できますか？", "acceptedAnswer": {"@type": "Answer", "text": "発作がコントロールされていない時期や急性期は施術対象外です。主治医による発作・眼圧管理が安定し許可が得られた安定期に限り、極めて穏やかな範囲で対応可否を判断します。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -285,5 +293,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

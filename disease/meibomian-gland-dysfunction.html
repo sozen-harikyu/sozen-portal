@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "マイボーム腺機能不全の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "マイボーム腺機能不全（MGD）による目の乾燥・かすみ・違和感の原因と改善法を解説。眼科ケアや温罨法・眼瞼清拭に加え、目元の血流と自律神経を整える銀座そうぜん鍼灸院の施術をご紹介します。", "url": "https://www.s-treatment.com/disease/meibomian-gland-dysfunction.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "マイボーム腺機能不全"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "マイボーム腺機能不全", "item": "https://www.s-treatment.com/disease/meibomian-gland-dysfunction.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自宅での温めケアはどのくらいの頻度がよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "1日1〜2回、4〜5分ほどまぶたを温めた後に清潔なコットンでまつ毛の生え際を優しく拭き取るケアが推奨されます。"}}, {"@type": "Question", "name": "充血や痛みが強いときも施術を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "強い炎症や感染が疑われる時期は眼科受診を優先していただき、症状が落ち着いた段階で体調ケアとしてご相談ください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -295,5 +303,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

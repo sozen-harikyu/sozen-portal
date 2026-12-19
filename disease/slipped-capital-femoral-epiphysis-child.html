@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "大腿骨頭すべり症の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "思春期に多い大腿骨頭すべり症の症状（股関節痛や太もも・膝への放散痛）と原因を解説。整形外科での緊急手術・免荷が絶対最優先であり、銀座そうぜん鍼灸院では術後安定期に主治医許可下で穏やかな回復ケアを行います。", "url": "https://www.s-treatment.com/disease/slipped-capital-femoral-epiphysis-child.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "大腿骨頭すべり症"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "大腿骨頭すべり症", "item": "https://www.s-treatment.com/disease/slipped-capital-femoral-epiphysis-child.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "股関節や膝が痛い時にまず鍼灸でほぐしても良いですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、大腿骨頭すべり症は放置や負荷ですべりが進行するため、直ちに荷重を避け（免荷）整形外科を受診することが絶対最優先です。"}}, {"@type": "Question", "name": "手術後のリハビリ期に鍼灸を併用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "骨の固定と経過が安定し主治医の許可が得られた安定期であれば、患部を保護しながら周囲の張りや疲労を和らげる穏やかな補完ケアが可能です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -291,5 +299,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "アラジール症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "アラジール症候群は肝臓・心臓・目・脊椎などに特徴がみられる先天性疾患です。小児科での専門治療を最優先とし、安定期に主治医の許可を得たうえで、かゆみ・倦怠感・睡眠のつらさへの穏やかな補完ケアをご案内します。", "url": "https://www.s-treatment.com/disease/alagille-syndrome.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "アラジール症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "アラジール症候群", "item": "https://www.s-treatment.com/disease/alagille-syndrome.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "出血しやすい体質（ビタミンK欠乏等）があっても鍼灸は受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "出血傾向が強い時期や凝固異常がある場合は刺鍼を行えません。必ず主治医に状態を確認し、許可を得た範囲で非侵襲的なケアのみ検討します。"}}, {"@type": "Question", "name": "かゆみや睡眠のつらさへのケアは標準治療の代わりになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、胆汁うっ滞や心疾患の治療は専門医療機関での標準治療が絶対最優先です。鍼灸は安定期の生活の質を支える補完的位置づけです。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -272,5 +280,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

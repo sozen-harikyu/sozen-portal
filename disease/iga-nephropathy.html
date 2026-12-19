@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "ＩｇＡ腎症の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "ＩｇＡ腎症は腎臓専門医での薬物療法や減塩・扁桃摘出術などの標準治療が最優先です。安定期に腎部強刺激を避け、疲労や冷えを整える補完的な鍼灸ケアをご案内します。", "url": "https://www.s-treatment.com/disease/iga-nephropathy.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "ＩｇＡ腎症"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "ＩｇＡ腎症", "item": "https://www.s-treatment.com/disease/iga-nephropathy.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ＩｇＡ腎症でステロイド治療や減塩を続けていますが鍼灸を併用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "状態が落ち着いている安定期で主治医の許可があれば併用可能です。ステロイド服用中は皮膚や体調がデリケートなため、腎部を避けた極めて優しい刺激で施術します。"}}, {"@type": "Question", "name": "鍼灸で蛋白尿や血尿を直接治すことはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "腎炎そのものの治療は腎臓専門医の薬物療法や食事管理が必須です。当院では疲労感や冷え、ストレスを和らげて日々の療養を支える補完ケアに徹しています。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -271,5 +279,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

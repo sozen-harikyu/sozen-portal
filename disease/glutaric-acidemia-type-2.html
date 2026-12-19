@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "グルタル酸血症２型の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "グルタル酸血症２型（GA2）の原因・症状と食事間隔・トリガー管理の重要性を解説します。空腹・感染時の早期受診と専門医治療が最優先です。主治医許可下の安定期に、筋肉の疲れやこわばりを和らげる補完ケアをご案内します。", "url": "https://www.s-treatment.com/disease/glutaric-acidemia-type-2.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "グルタル酸血症２型"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "グルタル酸血症２型", "item": "https://www.s-treatment.com/disease/glutaric-acidemia-type-2.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "強い筋肉痛やだるさ、発熱があるときに鍼灸を受けてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、急性の筋痛や発熱・嘔吐・下痢は横紋筋融解や低血糖発作につながる恐れがあるため鍼灸禁忌です。速やかに専門医療機関を受診し、ブドウ糖点滴などの処置を受けてください。"}}, {"@type": "Question", "name": "成人発症型で安定している時期の筋肉の張りや疲れは相談できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、代謝・心筋の状態が安定しており主治医から施術の許可がある場合に限り、体に負担をかけない穏やかな補完ケアとして対応いたします。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -291,5 +299,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

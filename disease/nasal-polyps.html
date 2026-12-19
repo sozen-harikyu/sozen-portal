@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "鼻茸の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "鼻や副鼻腔の粘膜が垂れ下がってできる鼻茸（鼻ポリープ）の原因と治療法を解説します。耳鼻科での診断・治療を基本に、迎香・鼻通・印堂などのツボで鼻詰まりや頭痛の負担を和らげます。", "url": "https://www.s-treatment.com/disease/nasal-polyps.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "鼻茸"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "鼻茸", "item": "https://www.s-treatment.com/disease/nasal-polyps.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "鍼灸で鼻茸そのものを小さくして消すことはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "形成された鼻茸の除去や縮小には耳鼻咽喉科でのステロイド治療や内視鏡手術が基本となります。鍼灸は鼻周囲の血流改善や頭痛・ストレス軽減、再発予防の体調管理として併用いただけます。"}}, {"@type": "Question", "name": "鼻茸の手術後に再発予防のケアとして通うことはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、術後の経過が落ち着き主治医の許可が得られた段階で、自律神経や粘膜の巡りを整える体調ケアとしてご相談いただけます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -294,5 +302,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

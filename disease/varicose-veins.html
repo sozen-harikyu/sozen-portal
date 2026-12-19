@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "下肢静脈瘤の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "下肢静脈瘤によるふくらはぎのだるさ・むくみ・こむら返りにお悩みの方へ。静脈弁不全の原因や血栓リスクの注意点、血管外科受診と併用できる銀座そうぜん鍼灸院での安全な循環サポートをご紹介します。", "url": "https://www.s-treatment.com/disease/varicose-veins.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "下肢静脈瘤"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "下肢静脈瘤", "item": "https://www.s-treatment.com/disease/varicose-veins.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "急いで病院を受診すべき危険なサインはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "片脚の急激な腫れ、赤み、熱感、強い痛みが出た場合は、肺塞栓症につながる恐れのある深部静脈血栓症のリスクがあるため直ちに医療機関を受診してください。皮膚の潰瘍や出血がある場合も早めの受診が必要です。"}}, {"@type": "Question", "name": "自宅でできる予防やセルフケアはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "長時間の立ちっぱなし・座りっぱなしを避けてこまめに足首を動かすこと、横になるときに脚を心臓より高く上げること、弾性ストッキングの活用や適度な運動が有効です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -244,5 +252,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "偽アルドステロン症の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "甘草（グリチルリチン酸）配合の漢方薬や市販薬で起こる偽アルドステロン症のしびれ・脱力感・高血圧を解説。原因薬の中止と医師の診察を最優先とし、回復後の体調管理を支えます。", "url": "https://www.s-treatment.com/disease/pseudoaldosteronism-endo.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "偽アルドステロン症"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "偽アルドステロン症", "item": "https://www.s-treatment.com/disease/pseudoaldosteronism-endo.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "偽アルドステロン症が疑われるとき自分で薬をやめてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "原因薬の中止が基本ですが、基礎疾患の治療薬も含まれる場合があるため、速やかに処方医や薬剤師へ連絡し指示を受けてください。強い脱力や息苦しさがある場合は直ちに受診してください。"}}, {"@type": "Question", "name": "筋肉痛やこむら返りだけなら鍼灸でほぐしてもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "甘草配合薬を服用中のこむら返りや脱力は低カリウム血症のサインである可能性があるため、まず血液検査で安全を確認することが最優先です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -228,5 +236,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

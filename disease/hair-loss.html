@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "抜け毛の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "自然脱毛と異常脱毛の見分け方や抜け毛の原因を解説。東洋医学「髪は血の余り」の視点から、銀座そうぜん鍼灸院では百会・通天・天柱などで自律神経と頭皮血流を整えます。", "url": "https://www.s-treatment.com/disease/hair-loss.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "抜け毛"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "抜け毛", "item": "https://www.s-treatment.com/disease/hair-loss.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "普通の抜け毛（自然脱毛）と異常脱毛はどう見分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "毛根が尖っている・くびれがない、抜けた毛が細くて短い、1日に200本以上抜ける、頭皮に赤みやかゆみがある場合は異常脱毛のサインです。甲状腺疾患や貧血が隠れていることもあるため、気になる場合は医療機関の受診もご検討ください。"}}, {"@type": "Question", "name": "抜け毛が気になるときは何度も洗髪したほうがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "洗浄力が強すぎるシャンプーや洗いすぎは必要な皮脂まで奪い、乾燥やべたつきの原因になります。汚れを落としつつうるおいを残すシャンプーを選び、優しく洗うことが大切です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -259,5 +267,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

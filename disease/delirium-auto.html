@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "せん妄の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "突然の錯乱・幻覚・意識の混乱が生じるせん妄は、感染症や薬剤・脱水など原因疾患の治療が絶対最優先です。急性期は鍼灸の対象外とし、原因治療完了後の主治医許可下でのみ回復期の体調管理をご相談いただけます。", "url": "https://www.s-treatment.com/disease/delirium-auto.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "せん妄"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "せん妄", "item": "https://www.s-treatment.com/disease/delirium-auto.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "高齢の家族が夜中に急に錯乱し始めたのですが鍼灸で落ち着きますか？", "acceptedAnswer": {"@type": "Answer", "text": "対応できません。急な錯乱や意識の混乱は感染症・脱水・脳卒中・薬剤副作用などの危険なサインであるため、直ちに主治医や救急医療機関を受診してください。"}}, {"@type": "Question", "name": "認知症とせん妄の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "認知症は年単位で緩やかに進行するのに対し、せん妄は数時間〜数日で急激に発症し1日の中で症状が大きく変動する点が特徴です。必ず医師の診断を受けてください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -257,5 +265,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

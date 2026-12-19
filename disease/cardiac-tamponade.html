@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "心タンポナーデの鍼灸｜銀座そうぜん鍼灸院グループ", "description": "心タンポナーデの原因・症状と緊急対応の重要性を解説します。心膜穿刺や救急処置が必要な致死的救急疾患のため、発症時・不安定時は鍼灸禁忌です。完治・安定後の主治医許可下での体調回復サポートをご案内します。", "url": "https://www.s-treatment.com/disease/cardiac-tamponade.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "心タンポナーデ"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "心タンポナーデ", "item": "https://www.s-treatment.com/disease/cardiac-tamponade.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "胸の圧迫感や息苦しさがあるときに鍼灸院へ相談してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、心タンポナーデは命に関わる救急疾患のため絶対に鍼灸院へ来院せず、直ちに救急受診または循環器専門医へご連絡ください。"}}, {"@type": "Question", "name": "治療を終えて退院したあと、体調管理で鍼灸を受けることはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "原疾患の経過や抗凝固薬の服用有無を含め、必ず循環器の主治医に鍼灸の可否をご確認いただき、安定した状態と許可が確認できた場合のみ安全な範囲で対応します。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -238,5 +246,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

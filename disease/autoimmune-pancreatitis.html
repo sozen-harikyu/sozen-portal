@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "自己免疫性膵炎の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "自己免疫性膵炎の専門治療と向き合いながら体調管理をお探しの方へ。銀座そうぜん鍼灸院では、ステロイド等の専門医治療を最優先とし、神門・膵兪・脾兪への鍼灸で自律神経と疲労感を補完ケアします。", "url": "https://www.s-treatment.com/disease/autoimmune-pancreatitis.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "自己免疫性膵炎"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "自己免疫性膵炎", "item": "https://www.s-treatment.com/disease/autoimmune-pancreatitis.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自己免疫性膵炎は鍼灸でステロイド治療の代わりになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、自己免疫性膵炎はステロイドなどの専門的医療管理が不可欠な疾患です。当院の鍼灸は、主治医の治療を継続しながら自律神経や疲労感を整える補完ケアとして位置づけています。"}}, {"@type": "Question", "name": "黄疸や急な体調悪化があるときはどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "皮膚や白目の黄染（黄疸）、強い腹痛・背部痛、急な血糖悪化がみられる場合は、速やかに主治医・専門医療機関を受診してください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -235,5 +243,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

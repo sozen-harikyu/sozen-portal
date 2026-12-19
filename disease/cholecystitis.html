@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "胆嚢炎の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "胆嚢炎の治療後や慢性期の体調管理でお悩みの方へ。銀座そうぜん鍼灸院では、急性期の医療機関受診・治療を最優先としたうえで、治療後の側腹部や背部の緊張・自律神経を鍼灸で補完ケアします。", "url": "https://www.s-treatment.com/disease/cholecystitis.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "胆嚢炎"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "胆嚢炎", "item": "https://www.s-treatment.com/disease/cholecystitis.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "右上腹部が強く痛み、熱も出ています。鍼灸を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、急性胆嚢炎は壊疽や穿孔など重症化する危険があるため、直ちに医療機関を受診してください。鍼灸は治療後の回復期や安定期の補完ケアとしてご利用ください。"}}, {"@type": "Question", "name": "胆嚢摘出手術のあとに残る張りや疲れの相談はできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、主治医の経過観察に問題がないことを確認のうえ、術後の筋緊張や自律神経・胃腸のコンディションを整えるサポートを行います。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -267,5 +275,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

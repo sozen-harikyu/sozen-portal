@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "性機能障害の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "男女の性機能障害（ED・射精障害・性欲低下・性交痛など）に。医療機関やカウンセリングと連携しつつ、中極・三焦兪・命門などで血流と自律神経を整える鍼灸をご案内します。", "url": "https://www.s-treatment.com/disease/sexual-dysfunction.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "性機能障害"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "性機能障害", "item": "https://www.s-treatment.com/disease/sexual-dysfunction.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "女性の性欲低下や性交痛でも相談できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、性機能障害は男女双方に起こるお悩みです。婦人科などでの検査と並行しながら、冷えや骨盤周囲の緊張、ストレスを和らげる全身の鍼灸ケアを行います。"}}, {"@type": "Question", "name": "普段の生活で意識できることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "「中極」や腰の「命門」付近を冷やさないように温め、十分な睡眠とリラックスできる時間を確保することが大切です。必要に応じて専門医やパートナーとの相談も併用しましょう。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -253,5 +261,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

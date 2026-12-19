@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "断捨離依存症の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "必要な物まで捨ててしまう「断捨離依存症」でお悩みの方へ。背景にある不安や完璧主義によるストレスに対し、銀座そうぜん鍼灸院が百会・太衝・内関を用いた施術で自律神経と感情のバランスを整えるサポートを行います。", "url": "https://www.s-treatment.com/disease/decluttering-addiction-auto.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "断捨離依存症"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "断捨離依存症", "item": "https://www.s-treatment.com/disease/decluttering-addiction-auto.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どのくらいの頻度で通うのが目安ですか？", "acceptedAnswer": {"@type": "Answer", "text": "緊張や不眠の程度によりますが、初期は週1回程度から始め、心身の落ち着きに合わせて間隔を空けていく方が多くいらっしゃいます。"}}, {"@type": "Question", "name": "病院でのカウンセリングと併用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、心療内科やカウンセリングでの心理的ケアと並行し、自律神経や睡眠を整える補助として無理なく併用いただけます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -235,5 +243,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

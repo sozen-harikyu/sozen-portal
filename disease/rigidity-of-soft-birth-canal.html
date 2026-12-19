@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "軟産道強靭の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "分娩時に子宮頸部や腟などの軟産道が硬く伸びにくい「軟産道強靭」の原因と産科対応を解説。分娩管理は産婦人科での専門対応が最優先であり分娩期・緊急時は鍼灸対象外です。主治医許可下での産後回復や体調管理をご案内します。", "url": "https://www.s-treatment.com/disease/rigidity-of-soft-birth-canal.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "軟産道強靭"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "軟産道強靭", "item": "https://www.s-treatment.com/disease/rigidity-of-soft-birth-canal.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "妊娠中に鍼灸を受けると軟産道強靭を治せますか？", "acceptedAnswer": {"@type": "Answer", "text": "筋腫や手術瘢痕などの物理的要因を含め、鍼灸で軟産道強靭を直接治療したり分娩リスクを解消したりすることはできません。必ず産婦人科医の診断と分娩方針に従ってください。"}}, {"@type": "Question", "name": "難産だった産後の疲労回復で通うことはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、1か月健診等で主治医から問題ない旨の確認が得られた後であれば、産後の体力回復や腰痛・自律神経ケアとしてサポートいたします。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -251,5 +259,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "再生不良性貧血の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "骨髄の造血幹細胞が減少し汎血球減少をきたす指定難病・再生不良性貧血の原因と治療を解説。血小板低下・易感染期は禁忌とし、安定期・主治医許可下の補完ケアをご案内します。", "url": "https://www.s-treatment.com/disease/aplastic-anemia.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "再生不良性貧血"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "再生不良性貧血", "item": "https://www.s-treatment.com/disease/aplastic-anemia.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "再生不良性貧血で鍼灸を受ける際の注意点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "血小板が低い時期の出血リスクや白血球が低い時期の感染リスクが高いため、不安定な時期は鍼灸禁忌です。必ず最新の血液検査結果をもとに主治医の許可を得てからご相談ください。"}}, {"@type": "Question", "name": "治療で数値が改善した後も通院は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、改善後も再発や骨髄異形成症候群（MDS）・急性骨髄性白血病などへの移行を監視するため、専門医での定期的な血液検査を継続することが非常に重要です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -331,5 +339,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

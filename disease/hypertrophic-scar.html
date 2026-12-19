@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "肥厚性瘢痕の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "怪我や手術・やけどの傷痕が赤く盛り上がる肥厚性瘢痕の原因や予防ケア、三陰交・外関・厲兌のツボを解説。銀座そうぜん鍼灸院では皮膚科・形成外科の治療を基本に肌の回復力を支えるケアを行います。", "url": "https://www.s-treatment.com/disease/hypertrophic-scar.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "肥厚性瘢痕"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "肥厚性瘢痕", "item": "https://www.s-treatment.com/disease/hypertrophic-scar.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "盛り上がった傷痕に直接鍼を打つのですか？", "acceptedAnswer": {"@type": "Answer", "text": "炎症が残る瘢痕部位への過度な刺激は避け、三陰交・外関・厲兌など遠隔のツボを中心に全身の血流や自律神経、肌のコンディションを整える施術を行います。"}}, {"@type": "Question", "name": "肥厚性瘢痕を予防・悪化させないための注意点はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "傷痕を適切に保護して引っ張り刺激を避けること、長時間の入浴や過度な飲酒を控えること、そして医師の指示があるまで通院を続けることが重要です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -230,5 +238,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

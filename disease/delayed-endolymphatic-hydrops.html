@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "遅発性内リンパ水腫の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "高度難聴の後に回転性めまいを繰り返す遅発性内リンパ水腫でお悩みの方へ。耳鼻咽喉科での専門管理を最優先に、安定期・主治医許可下でストレスや睡眠・首肩の緊張を整える鍼灸でサポートします。", "url": "https://www.s-treatment.com/disease/delayed-endolymphatic-hydrops.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "遅発性内リンパ水腫"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "遅発性内リンパ水腫", "item": "https://www.s-treatment.com/disease/delayed-endolymphatic-hydrops.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "めまい発作が起きている最中でも施術を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "激しい回転性めまいや嘔吐がある発作期は通院自体が負担になるため、まず安静と耳鼻咽喉科での対応を優先し、落ち着いた安定期にご利用ください。"}}, {"@type": "Question", "name": "病院の薬や前庭リハビリと併用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、主治医の許可のもとで併用可能です。専門医の治療を軸に、発作の引き金となりやすいストレスや疲労、首肩こりのケアを行います。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -274,5 +282,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

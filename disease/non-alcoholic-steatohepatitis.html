@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "非アルコール性脂肪肝炎の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "非アルコール性脂肪肝炎（NASH）の倦怠感や右上腹部不快感などの症状、原因、食事・運動による減量と太衝などのツボ、銀座そうぜん鍼灸院での生活改善サポートを解説します。", "url": "https://www.s-treatment.com/disease/non-alcoholic-steatohepatitis.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "非アルコール性脂肪肝炎"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "非アルコール性脂肪肝炎", "item": "https://www.s-treatment.com/disease/non-alcoholic-steatohepatitis.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "非アルコール性脂肪肝炎に効く特効薬はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "現時点で確立された特効薬はなく、食事改善と運動（有酸素運動＋筋力トレーニング）による体重5〜10%の減量が治療の基本となります。必要に応じて主治医のもとでビタミンEやインスリン抵抗性改善薬などが検討されます。"}}, {"@type": "Question", "name": "自宅で押せるおすすめのツボはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "足の甲にある太衝（たいしょう）や足首内側の前側にある中封（ちゅうほう）、すね内側にある蠡溝（れいこう）などが巡りや疲労感のケアに役立ちます。心地よい強さで呼吸を止めずに押してみてください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -278,5 +286,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

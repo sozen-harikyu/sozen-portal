@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "中足骨骨頭部痛の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "中足骨骨頭部痛による足裏の第2趾付け根の慢性的な痛みやタコ・ウオノメの原因を解説。母趾の機能不全や靴・アーチの問題に対し、銀座そうぜん鍼灸院での下肢ケアと靴・インソール対策を紹介します。", "url": "https://www.s-treatment.com/disease/metatarsalgia.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "中足骨骨頭部痛"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "中足骨骨頭部痛", "item": "https://www.s-treatment.com/disease/metatarsalgia.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "仕事上ヒールのある靴を履く必要がありますが対策はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "可能な限り負担の少ない靴が理想ですが、やむを得ない場合は靴底の厚みやクッション性を工夫し、横アーチを支えるインソールを併用する方法があります。"}}, {"@type": "Question", "name": "足裏にできたタコを削るだけで痛みは治まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "荷重の偏りやアーチ低下が残ると再発しやすいため、靴選びやインソール調整、足部周囲筋のケアを併せて行うことが大切です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -276,5 +284,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

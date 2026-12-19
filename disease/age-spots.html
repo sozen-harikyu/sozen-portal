@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "しみの鍼灸｜銀座そうぜん鍼灸院グループ", "description": "紫外線やストレス、ホルモン変化で増えるしみの種類と予防法を解説。銀座そうぜん鍼灸院では肝・脾・腎の視点から太谿・血海・三陰交や美容鍼で新陳代謝と肌の巡りを整えます。", "url": "https://www.s-treatment.com/disease/age-spots.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "しみ"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "しみ", "item": "https://www.s-treatment.com/disease/age-spots.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "しみの種類によって対処法は変わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、日光性色素斑・肝斑・炎症後色素沈着・脂漏性角化症では適した治療法やダウンタイムが異なります。まずは皮膚科で種類を正確に診断してもらい、医師と方針を相談することが大切です。"}}, {"@type": "Question", "name": "紫外線を完全に避ければしみは防げますか？", "acceptedAnswer": {"@type": "Answer", "text": "紫外線対策は基本ですが、完全に日光を避けるとビタミンD不足につながるため適度な配慮が必要です。ビタミンCなどの栄養摂取や十分な睡眠、ストレスケアもあわせて心がけましょう。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -233,5 +241,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

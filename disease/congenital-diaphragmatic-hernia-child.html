@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "先天性横隔膜ヘルニアの鍼灸｜銀座そうぜん鍼灸院グループ", "description": "先天性横隔膜ヘルニアの原因や新生児期の緊急治療、術後の呼吸器管理の重要性を解説。専門の小児外科・NICU治療が絶対最優先であり、銀座そうぜん鍼灸院では術後安定期に主治医許可下で穏やかな体調管理をサポートします。", "url": "https://www.s-treatment.com/disease/congenital-diaphragmatic-hernia-child.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "先天性横隔膜ヘルニア"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "先天性横隔膜ヘルニア", "item": "https://www.s-treatment.com/disease/congenital-diaphragmatic-hernia-child.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "手術前や退院直後から鍼灸を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、新生児期・周術期および体調不安定な時期は専門医療機関での管理が絶対最優先のため対象外です。術後に全身状態が安定し主治医の許可が出てからご相談ください。"}}, {"@type": "Question", "name": "術後安定期にはどのようなケアを行いますか？", "acceptedAnswer": {"@type": "Answer", "text": "胸腹部への負担を避けた極めて優しい刺激で、呼吸に伴う肩背部の緊張緩和や自律神経・睡眠リズムの安定を補完します。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -239,5 +247,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

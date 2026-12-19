@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "五十肩の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "夜間痛や腕が上がらない五十肩（肩関節周囲炎）に対し、「本物と偽物」を見極め、炎症鎮静とトリガーポイント鍼灸・正しい動かし方で回復へ導く銀座そうぜん鍼灸院の施術を解説します。", "url": "https://www.s-treatment.com/disease/gojukata.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "五十肩"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "五十肩", "item": "https://www.s-treatment.com/disease/gojukata.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "何回くらいで改善しますか？", "acceptedAnswer": {"@type": "Answer", "text": "当院では128名中101名（回復率80％以上）で改善・良好の結果が出ており、状態にもよりますが2〜10回の鍼灸で変化が出ることが多いです。"}}, {"@type": "Question", "name": "痛いときも頑張ってリハビリで動かした方が良いですか？", "acceptedAnswer": {"@type": "Answer", "text": "強い痛みが出る動かし方をすると再び炎症が起きて長引くため、痛みが出たらすぐ冷やし、炎症が引いてから段階的に動かす塩梅が重要です。"}}, {"@type": "Question", "name": "ステロイド注射は何回でも打って大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "繰り返し打ちすぎると靭帯が細くなり断裂リスクが高まるため、医師と相談のうえ回数（目安3回まで）に注意することが大切です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -319,5 +327,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

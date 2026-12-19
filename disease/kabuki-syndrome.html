@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "歌舞伎症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "特徴的な眼瞼形態や屈折異常、全身の合併症を伴う指定難病・歌舞伎症候群を解説します。専門医での医療管理とリハビリを最優先に、安定期・主治医許可下での体調サポートを銀座の鍼灸院がご案内します。", "url": "https://www.s-treatment.com/disease/kabuki-syndrome.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "歌舞伎症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "歌舞伎症候群", "item": "https://www.s-treatment.com/disease/kabuki-syndrome.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "歌舞伎症候群の根本治療として鍼灸は有効ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、遺伝子変異による先天性疾患のため鍼灸で根本治療はできません。専門医での合併症管理とリハビリテーションが基本となります。"}}, {"@type": "Question", "name": "どのような目的で鍼灸を併用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "主治医の許可があり体調が安定している場合に、姿勢や筋力低下に伴うこりの軽減、眼精疲労の緩和、リラックスを目的とした補助ケアとしてご相談いただけます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -292,5 +300,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

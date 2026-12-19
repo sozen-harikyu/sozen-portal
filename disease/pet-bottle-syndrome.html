@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "ペットボトル症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "ペットボトル症候群は甘い清涼飲料水の大量摂取で起きる急性糖尿病で、喉の渇きや多尿、重症時は意識障害を招きます。受診の目安と水分・食生活の見直し、体調回復期のサポートについて解説します。", "url": "https://www.s-treatment.com/disease/pet-bottle-syndrome.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "ペットボトル症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "ペットボトル症候群", "item": "https://www.s-treatment.com/disease/pet-bottle-syndrome.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "スポーツドリンクでもペットボトル症候群になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ジュースや甘い炭酸飲料だけでなく、スポーツドリンクも糖分を多く含むため、喉の渇きを癒やす目的で大量に飲み続けると発症の原因になります。"}}, {"@type": "Question", "name": "予防のために1日の砂糖はどのくらいを目安にすべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "WHOの指針では1日の総摂取カロリーの5%未満、成人で約25gが目安とされています。普段の水分補給は水やお茶を基本にすることが大切です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -283,5 +291,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

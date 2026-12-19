@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "咽喉頭異常感症の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "咽喉頭異常感症（ヒステリー球・梅核気）の喉のつかえや圧迫感の原因と鍼灸ケアを銀座そうぜん鍼灸院が解説します。器質的疾患の除外を前提に、合谷・神門・天突・労宮のお灸アプローチをご案内します。", "url": "https://www.s-treatment.com/disease/globus-pharyngeus.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "咽喉頭異常感症"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "咽喉頭異常感症", "item": "https://www.s-treatment.com/disease/globus-pharyngeus.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "病院で異常なしと言われましたが、本当に鍼灸で相談してよいのでしょうか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、耳鼻咽喉科で器質的な病気が除外されている咽喉頭異常感症は、自律神経や首喉の筋緊張を整える鍼灸と相性のよいお悩みです。"}}, {"@type": "Question", "name": "自宅でできるおすすめのお灸やツボはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "手のひらの真ん中にある「労宮」のむくみを感じる部分へのお灸や、「合谷」「神門」「天突」への優しい刺激がリラックスに役立ちます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -249,5 +257,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

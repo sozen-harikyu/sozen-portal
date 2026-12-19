@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "クロウ・深瀬症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "クロウ・深瀬症候群（POEMS症候群）の専門医管理下でのケアについて。血液内科・脳神経内科での治療を最優先に、安定期・主治医許可下での手足のしびれや疲労感に対する穏やかな補完ケアをご案内します。", "url": "https://www.s-treatment.com/disease/crow-fukase-syndrome.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "クロウ・深瀬症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "クロウ・深瀬症候群", "item": "https://www.s-treatment.com/disease/crow-fukase-syndrome.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "クロウ・深瀬症候群の根本治療として鍼灸を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、進行すると命に関わる指定難病のため、血液内科・脳神経内科などの専門医による薬物療法や標準治療が不可欠です。鍼灸は安定期・主治医許可下の補完ケアとしてご利用ください。"}}, {"@type": "Question", "name": "むくみや息苦しさが急に出てきた時はどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "胸水・腹水の増加や心・腎機能への影響が疑われるため、施術は控え、速やかに主治医・専門医療機関を受診してください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -259,5 +267,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

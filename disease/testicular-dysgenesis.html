@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "精巣形成不全の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "精巣形成不全の症状や原因、専門医での精査・治療と並行した安定期の鍼灸ケアを解説します。銀座そうぜん鍼灸院では腰眼・関元・横骨などを用い、主治医管理下で体調面を支援します。", "url": "https://www.s-treatment.com/disease/testicular-dysgenesis.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "精巣形成不全"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "精巣形成不全", "item": "https://www.s-treatment.com/disease/testicular-dysgenesis.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "精巣形成不全に対して鍼灸でどのようなサポートができますか？", "acceptedAnswer": {"@type": "Answer", "text": "専門医でのホルモン療法や定期的な腫瘍化リスク評価に代わるものではありませんが、主治医の許可のもとで腰眼・関元・横骨などのツボや深層筋ケアを用い、自律神経や疲労感、巡りの調整を補完的にサポートします。"}}, {"@type": "Question", "name": "自宅でできるセルフケアはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "主治医の経過観察を継続したうえで、おへそから指4本下の関元や、腰の腰眼を息を吐きながら強く押し過ぎない強さで優しく温めたり押圧したりすると、心身のリラックスに役立ちます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -244,5 +252,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "高齢者の慢性腰痛症（歩行・生活機能維持）の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "65歳以上のシニア世代に多い長引く腰痛（高齢者の慢性腰痛症）に対し、2025年の高齢者対象大規模臨床試験知見も踏まえ、薬の副作用リスクを抑えながら歩行と生活機能を守る鍼灸を解説します。", "url": "https://www.s-treatment.com/disease/chronic-low-back-pain-older-adults.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "高齢者の慢性腰痛症（歩行・生活機能維持）"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "高齢者の慢性腰痛症（歩行・生活機能維持）", "item": "https://www.s-treatment.com/disease/chronic-low-back-pain-older-adults.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "高齢で骨粗鬆症があっても受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、強い力を加えない細い鍼と温熱中心の穏やかな施術のため、ご高齢の方でも安心して受けていただけます。"}}, {"@type": "Question", "name": "転倒後の急な背中の激痛や足の麻痺があるときは？", "acceptedAnswer": {"@type": "Answer", "text": "圧迫骨折や重度神経圧迫の恐れがあるため、直ちに整形外科を受診してください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -228,5 +236,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

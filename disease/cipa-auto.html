@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "先天性無痛無汗症の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "指定難病の先天性無痛無汗症（HSAN IV型）の痛覚・温度覚欠如と無汗による体温調節障害を解説。専門医の全身管理が絶対最優先であり、火傷・外傷リスクから施灸や強い刺激を避ける厳格な安全方針をご案内します。", "url": "https://www.s-treatment.com/disease/cipa-auto.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "先天性無痛無汗症"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "先天性無痛無汗症", "item": "https://www.s-treatment.com/disease/cipa-auto.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "先天性無痛無汗症でもお灸や鍼の施術を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "温度覚・痛覚の欠如により重度の火傷や外傷に気づけない極めて高いリスクがあるため、お灸や通常の刺鍼は原則行いません。必ず主治医の安全管理を最優先してください。"}}, {"@type": "Question", "name": "日常生活で最も大切な注意点は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "空調や冷却グッズでの厳密な体温管理（うつ熱予防）と、毎日の全身の皮膚・関節・口腔内の目視チェックによる怪我や感染の早期発見が不可欠です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -239,5 +247,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

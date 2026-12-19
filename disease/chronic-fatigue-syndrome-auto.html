@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "慢性疲労症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "休んでも抜けない激しい倦怠感が続く慢性疲労症候群でお悩みの方へ。専門医の診断・治療を最優先に、首の深層筋の緊張緩和や体質に合わせたお灸・ツボ刺激で段階的に体調を支える銀座そうぜん鍼灸院のアプローチをご紹介します。", "url": "https://www.s-treatment.com/disease/chronic-fatigue-syndrome-auto.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "慢性疲労症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "慢性疲労症候群", "item": "https://www.s-treatment.com/disease/chronic-fatigue-syndrome-auto.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "外出も困難なほど強い倦怠感がある時期でも通院できますか？", "acceptedAnswer": {"@type": "Answer", "text": "強い労作後倦怠感や急性悪化期は安静と専門医の診察が最優先であり、無理な通院や強い刺激は避けるべきです。状態が安定した段階で主治医に相談の上ご検討ください。"}}, {"@type": "Question", "name": "どのようなツボや施術を用いますか？", "acceptedAnswer": {"@type": "Answer", "text": "東洋医学的体質や症状に応じ、壇中・中府・曲池・承山・期門・後谿なども含めて過負荷にならない穏やかな鍼やお灸を選択します。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -314,5 +322,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

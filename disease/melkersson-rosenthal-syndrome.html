@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "メルカーソン・ローゼンタール症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "メルカーソン・ローゼンタール症候群の口唇の腫れ・舌の深いしわ・顔面神経麻痺の3徴と原因を解説。銀座そうぜん鍼灸院では専門医連携のもと顔面循環と自律神経のケアを行います。", "url": "https://www.s-treatment.com/disease/melkersson-rosenthal-syndrome.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "メルカーソン・ローゼンタール症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "メルカーソン・ローゼンタール症候群", "item": "https://www.s-treatment.com/disease/melkersson-rosenthal-syndrome.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "唇の腫れだけでもメルカーソン・ローゼンタール症候群の可能性はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、3つの症状がすべて同時に揃わないケースも多く、口唇の腫れ（肉芽腫性口唇炎）から疑われることがあります。まずは皮膚科や歯科・耳鼻咽喉科で精密検査を受けてください。"}}, {"@type": "Question", "name": "顔面神経麻痺が出ている場合、鍼灸はいつから受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "医療機関での診断と初期治療を開始された後、主治医に相談のうえで併用いただくのが安全です。状態に合わせて刺激量を細かく調整します。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -228,5 +236,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

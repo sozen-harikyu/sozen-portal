@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "そばかすの鍼灸｜銀座そうぜん鍼灸院グループ", "description": "鼻や頬に小さな茶色の斑点が広がるそばかす（雀卵斑）の原因と紫外線対策を解説。銀座そうぜん鍼灸院では中脘・血海・太衝のツボと血流・代謝ケアで透明感のある肌を支えます。", "url": "https://www.s-treatment.com/disease/freckles.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "そばかす"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "そばかす", "item": "https://www.s-treatment.com/disease/freckles.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "そばかすと一般的なしみ（日光性色素斑）や肝斑は違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "そばかすは3歳前後から現れて思春期に目立ちやすい遺伝性の小色素斑で、鼻や頬を中心に散在するのが特徴です。他のしみと混在することもあるため、レーザー治療等を検討される際は皮膚科で正確な診断を受けることが大切です。"}}, {"@type": "Question", "name": "自宅でできる予防やセルフケアはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "徹底した紫外線対策と洗顔時に肌を擦らないこと、ビタミンCの積極的な摂取に加え、中脘・血海・太衝などのツボを心地よい強さでケアして巡りを整えることがおすすめです。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -231,5 +239,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

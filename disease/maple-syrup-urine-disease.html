@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "メープルシロップ尿症の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "メープルシロップ尿症は生涯の厳格な食事療法と専門医管理が必須です。主治医許可下の安定期に限り、疲労や筋緊張を和らげる低刺激な補完的鍼灸ケアをご案内します。", "url": "https://www.s-treatment.com/disease/maple-syrup-urine-disease.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "メープルシロップ尿症"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "メープルシロップ尿症", "item": "https://www.s-treatment.com/disease/maple-syrup-urine-disease.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "食事制限の負担を鍼灸で減らすことはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、鍼灸で酵素の働きを補うことはできません。厳格な食事療法と専門医での定期管理を生涯続けることが最も重要です。"}}, {"@type": "Question", "name": "どのようなタイミングであれば鍼灸を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "検査値が安定しており風邪や胃腸症状などの体調変化がない安定期に、必ず主治医の許可を得た上で、疲労や緊張をほぐす穏やかなケアとしてご利用ください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -270,5 +278,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

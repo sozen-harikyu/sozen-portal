@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "バネ指の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "指の曲げ伸ばし時の引っかかりや早朝の痛みを伴う「バネ指（弾発指）」に対し、局所の炎症緩和と前腕・全身のバランス調整で再発を防ぐ銀座そうぜん鍼灸院の鍼灸を解説します。", "url": "https://www.s-treatment.com/disease/baneyubi.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "バネ指"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "バネ指", "item": "https://www.s-treatment.com/disease/baneyubi.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "手術を勧められましたが鍼灸で対応できますか？", "acceptedAnswer": {"@type": "Answer", "text": "適切に対応すれば改善しやすい症状ですが、重度で保存療法に反応しない場合は腱鞘切開手術が検討されることもあります。状態を見て判断します。"}}, {"@type": "Question", "name": "一度良くなっても再発するのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "体の歪みや日々の無意識な負荷が残っていると再発しやすいため、患部だけでなく前腕や姿勢バランスから整えることが大切です。"}}, {"@type": "Question", "name": "どの指に起こりやすいですか？", "acceptedAnswer": {"@type": "Answer", "text": "親指と中指に特に多く見られますが、薬指や小指に起こることもあります。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -284,5 +292,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

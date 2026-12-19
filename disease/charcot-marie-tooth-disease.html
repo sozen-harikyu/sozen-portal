@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "シャルコー・マリー・トゥース病の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "シャルコー・マリー・トゥース病（CMT）の手足の筋力低下やしびれ、歩行のしづらさにお悩みの方へ。専門医の診療・リハビリを最優先に、安定期の筋緊張や血流をケアする銀座そうぜん鍼灸院のアプローチです。", "url": "https://www.s-treatment.com/disease/charcot-marie-tooth-disease.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "シャルコー・マリー・トゥース病"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "シャルコー・マリー・トゥース病", "item": "https://www.s-treatment.com/disease/charcot-marie-tooth-disease.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "感覚が鈍い部分にお灸や強い鍼をしても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "温度覚や痛覚が低下している部位は火傷や刺激過多のリスクがあるため、皮膚状態と感覚を丁寧に確認しながら安全第一の穏やかな施術を行います。"}}, {"@type": "Question", "name": "どのくらいの頻度で通うのがよいでしょうか？", "acceptedAnswer": {"@type": "Answer", "text": "筋肉の過度な疲労を避けながら、安定期のコンディション維持として週1回〜月2回程度で様子を見る方が多いです。主治医やリハビリ計画に合わせて調整します。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -284,5 +292,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

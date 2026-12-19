@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "マスク皮膚炎の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "マスクの擦れや蒸れ・乾燥でニキビや湿疹が起きるマスク皮膚炎の原因と予防法を解説。銀座そうぜん鍼灸院では外関・三陰交・曲池のツボと自律神経調整でバリア機能を支えます。", "url": "https://www.s-treatment.com/disease/mask-dermatitis.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "マスク皮膚炎"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "マスク皮膚炎", "item": "https://www.s-treatment.com/disease/mask-dermatitis.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "マスク皮膚炎を防ぐ日常の工夫はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "自分に合ったサイズや優しい素材のマスクを選び、不織布と肌の間に綿ガーゼを挟むと摩擦を減らせます。アルコール・香料を避けたセラミド等の保湿を着用前と夜に行い、時々マスクを外して肌を休ませましょう。"}}, {"@type": "Question", "name": "赤みや湿疹が強い場合はどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "強い赤み・ひび割れ・かゆみ・痛みが続く場合は、まず皮膚科を受診してステロイド外用や抗ヒスタミン薬、必要に応じたアレルギーテストを受けてください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -286,5 +294,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

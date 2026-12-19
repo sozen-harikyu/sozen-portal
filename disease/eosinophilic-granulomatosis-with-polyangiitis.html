@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "好酸球性多発血管炎性肉芽腫症の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "好酸球性多発血管炎性肉芽腫症（EGPA）の原因・症状と長期治療の重要性を解説します。ステロイドや生物学的製剤等の専門治療を最優先とし、寛解・安定期の手足のしびれや体調管理を補完的にサポートします。", "url": "https://www.s-treatment.com/disease/eosinophilic-granulomatosis-with-polyangiitis.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "好酸球性多発血管炎性肉芽腫症"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "好酸球性多発血管炎性肉芽腫症", "item": "https://www.s-treatment.com/disease/eosinophilic-granulomatosis-with-polyangiitis.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ステロイドで症状が落ち着いてきましたが、残っている手足のしびれに鍼灸は受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "炎症が安定し主治医から施術の許可が得られている寛解期であれば、末梢の循環や周囲の筋緊張を穏やかに整える補完ケアとしてご相談いただけます。感染・出血対策を徹底し低刺激で行います。"}}, {"@type": "Question", "name": "喘息が悪化しているときや発熱があるときでも施術できますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、喘息の悪化や発熱、皮膚の出血斑は病状の再燃や合併症のサインである可能性があるため鍼灸禁忌です。直ちに担当の専門医を受診してください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -243,5 +251,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

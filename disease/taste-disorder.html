@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "味覚障害の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "味がしない、何を食べても苦いといった味覚障害でお悩みの方へ。銀座そうぜん鍼灸院では百会・地倉・承漿への鍼灸や耳下腺・顎下腺ケアで神経と血流の巡りを整え、食事の楽しみを取り戻すお手伝いをします。", "url": "https://www.s-treatment.com/disease/taste-disorder.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "味覚障害"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "味覚障害", "item": "https://www.s-treatment.com/disease/taste-disorder.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "亜鉛製剤や漢方薬を飲んでいますが、鍼灸も併用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、併用可能です。医療機関での栄養補充や原因疾患の治療を続けながら、神経の巡りや唾液分泌、自律神経を整えるサポートを行います。"}}, {"@type": "Question", "name": "鼻づまりがひどいのですが、それも味覚と関係ありますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、風味は嗅覚と味覚が脳で統合されて感じるため、鼻炎や副鼻腔炎の影響で味がわかりにくくなることがあります。鼻周囲のケアもあわせて行います。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -280,5 +288,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

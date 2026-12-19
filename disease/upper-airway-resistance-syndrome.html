@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "上気道抵抗症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "上気道抵抗症候群（UARS）による浅い眠りや日中の眠気、頭痛の原因と鍼灸ケアを銀座そうぜん鍼灸院が解説します。迎香・人迎のツボや鼻づまり・首周りの緊張へのアプローチをご案内します。", "url": "https://www.s-treatment.com/disease/upper-airway-resistance-syndrome.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "上気道抵抗症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "上気道抵抗症候群", "item": "https://www.s-treatment.com/disease/upper-airway-resistance-syndrome.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "検査で睡眠時無呼吸症候群ではないと言われましたが、強い眠気があります。相談できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、上気道抵抗症候群の可能性も含め専門医での確認を継続しつつ、鼻づまりや首肩の緊張、自律神経の乱れを整える鍼灸ケアでご相談いただけます。"}}, {"@type": "Question", "name": "鼻炎があると悪化しやすいのでしょうか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、鼻の通りが悪くなると口呼吸が増え気道抵抗が上がりやすくなります。耳鼻科治療とあわせて「迎香」などのツボケアも役立ちます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -339,5 +347,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

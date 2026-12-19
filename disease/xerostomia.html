@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "口腔乾燥症の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "唾液の減少で口内が乾く口腔乾燥症（ドライマウス）の原因と対策を解説します。原因疾患や服薬の確認を大切にしながら、湧泉・頬車・内関のツボ施術と唾液腺ケアで潤いをサポートします。", "url": "https://www.s-treatment.com/disease/xerostomia.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "口腔乾燥症"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "口腔乾燥症", "item": "https://www.s-treatment.com/disease/xerostomia.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "シェーグレン症候群や糖尿病と診断されていますが相談できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、主治医のもとでの定期治療と薬物管理を最優先とし、安定期の補完的ケアとして口の渇きや自律神経の乱れの緩和をサポートします。"}}, {"@type": "Question", "name": "普段の生活で手軽にできる対策はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "こまめな水分補給や加湿器の使用、食事でよく噛むこと、就寝時のマスク活用に加えて、湧泉や頬車の優しいツボ押しが役立ちます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -234,5 +242,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

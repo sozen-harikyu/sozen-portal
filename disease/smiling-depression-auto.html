@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "笑顔うつ病の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "人前では笑顔で振る舞いながら内面に強い苦痛を抱える「笑顔うつ病」でお悩みの方へ。専門医への早期受診を最優先に、合谷・神門・百会などを用いた穏やかな施術で自律神経と睡眠を支える当院のケアをご紹介します。", "url": "https://www.s-treatment.com/disease/smiling-depression-auto.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "笑顔うつ病"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "笑顔うつ病", "item": "https://www.s-treatment.com/disease/smiling-depression-auto.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "希死念慮や強い衝動がある状態でも相談できますか？", "acceptedAnswer": {"@type": "Answer", "text": "希死念慮や自傷の恐れがある状態は鍼灸の対象外であり、直ちに精神科・心療内科や公的相談窓口・救急医療を受診してください。"}}, {"@type": "Question", "name": "病院へ行くべきか迷っている段階でも利用できますか？", "acceptedAnswer": {"@type": "Answer", "text": "まずは心療内科・精神科で医師の診断を受けることを強くお勧めします。そのうえで主治医の許可のもと補完的ケアとしてご利用ください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -238,5 +246,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

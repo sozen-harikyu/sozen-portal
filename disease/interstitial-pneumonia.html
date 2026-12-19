@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "間質性肺炎の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "間質性肺炎の息切れや乾いた咳の原因と安全配慮を銀座そうぜん鍼灸院が解説します。呼吸器内科での薬物療法・酸素療法を最優先に、安定期・主治医許可下で尺沢・肺兪などを活用した補完ケアをご案内します。", "url": "https://www.s-treatment.com/disease/interstitial-pneumonia.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "間質性肺炎"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "間質性肺炎", "item": "https://www.s-treatment.com/disease/interstitial-pneumonia.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "間質性肺炎の線維化を鍼灸で治すことはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "肺の線維化そのものを元に戻すことはできません。呼吸器内科での標準治療を継続しながら、安定期の筋緊張緩和やリラックスを支える補完ケアとしてお考えください。"}}, {"@type": "Question", "name": "急に息苦しさや咳が増えたときは施術を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、急性増悪の危険があるため鍼灸は中止し、直ちに呼吸器内科の主治医を受診してください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -330,5 +338,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

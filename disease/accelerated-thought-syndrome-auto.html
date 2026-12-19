@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "加速思考症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "思考が止まらず頭が休まらない加速思考症候群でお悩みの方へ。心療内科等での評価を前提に、脳過敏と自律神経の過緊張を鎮めて深い休息を取り戻す銀座そうぜん鍼灸院のアプローチをご紹介します。", "url": "https://www.s-treatment.com/disease/accelerated-thought-syndrome-auto.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "加速思考症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "加速思考症候群", "item": "https://www.s-treatment.com/disease/accelerated-thought-syndrome-auto.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "双極性障害の思考奔逸とは違うのでしょうか？", "acceptedAnswer": {"@type": "Answer", "text": "睡眠不要感や過度な高揚感を伴う場合は双極性障害の可能性もあるため、自己判断せず精神科・心療内科で医師の評価を受けてください。"}}, {"@type": "Question", "name": "頭がずっと冴えて眠れない状態に鍼灸は合いますか？", "acceptedAnswer": {"@type": "Answer", "text": "専門医の受診・許可を前提に、首肩の過緊張と交感神経の高ぶりを穏やかに緩めることで、心身が休息モードへ切り替わりやすくなるようサポートします。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -296,5 +304,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

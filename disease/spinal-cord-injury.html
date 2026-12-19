@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "脊髄損傷の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "脊髄損傷の原因・症状と医療優先の対応を解説。急性期は救急・専門医療機関での治療が最優先であり、安定期・慢性期の筋のこわばりや神経痛への補完ケアとしての鍼灸の位置づけをご案内します。", "url": "https://www.s-treatment.com/disease/spinal-cord-injury.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "脊髄損傷"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "脊髄損傷", "item": "https://www.s-treatment.com/disease/spinal-cord-injury.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "受傷直後でも鍼灸を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。急性期は呼吸・循環管理や脊椎固定・減圧手術など専門医療機関での緊急治療が最優先です。状態が安定し主治医の了承を得てからご相談ください。"}}, {"@type": "Question", "name": "鍼灸ではどのようなサポートが受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "医療行為の代替ではなく、リハビリ期・慢性期における筋のこわばりや神経痛、自律神経由来の不調に対する補完的なコンディション調整を行います。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -289,5 +297,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

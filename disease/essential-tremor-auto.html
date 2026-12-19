@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "本態性振戦の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "字を書くときや緊張時に手・声・頭が震える本態性振戦でお悩みの方へ。脳神経内科での鑑別診断を最優先に、大陵などを用いた自律神経ケアで緊張による震えの悪化緩和を補完サポートします。", "url": "https://www.s-treatment.com/disease/essential-tremor-auto.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "本態性振戦"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "本態性振戦", "item": "https://www.s-treatment.com/disease/essential-tremor-auto.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "手の震えがあるとき、最初に受診すべきはどこですか？", "acceptedAnswer": {"@type": "Answer", "text": "パーキンソン病や甲状腺機能亢進症、薬剤性振戦などとの鑑別が不可欠ですので、まずは脳神経内科での診察をおすすめします。"}}, {"@type": "Question", "name": "緊張すると震えが強くなるのですが鍼灸は役立ちますか？", "acceptedAnswer": {"@type": "Answer", "text": "専門医の治療を前提に、大陵などを用いた自律神経ケアや首肩の緊張緩和によって、緊張による悪化要因を和らげる補完的サポートを行います。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -234,5 +242,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

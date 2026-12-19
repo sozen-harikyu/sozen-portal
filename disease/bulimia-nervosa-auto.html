@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "神経性過食症の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "抑えきれない過食と排出行動を繰り返す神経性過食症でお悩みの方へ。精神科・心療内科での専門治療と内科管理を最優先に、湧泉などを用いた自律神経ケアで心身の安定を補完サポートします。", "url": "https://www.s-treatment.com/disease/bulimia-nervosa-auto.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "神経性過食症"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "神経性過食症", "item": "https://www.s-treatment.com/disease/bulimia-nervosa-auto.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "過食嘔吐が続いている状態で鍼灸を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "頻繁な嘔吐や下剤乱用は電解質異常や不整脈の危険があるため、まず内科・精神科での身体評価と専門治療を最優先し、主治医の許可を得てからご相談ください。"}}, {"@type": "Question", "name": "病院の心理療法と並行して通えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、主治医の治療方針を尊重しながら、自律神経の乱れや不眠・緊張を和らげる補完ケアとして併用いただけます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -236,5 +244,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

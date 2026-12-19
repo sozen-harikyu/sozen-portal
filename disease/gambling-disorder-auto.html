@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "ギャンブル依存症の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "ギャンブルをやめられず生活や心身に支障が出ている方へ。依存症専門外来・相談機関・自助グループでの専門支援を最優先とし、主治医の許可のもとストレスや不眠・自律神経の乱れを穏やかに補完ケアします。", "url": "https://www.s-treatment.com/disease/gambling-disorder-auto.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "ギャンブル依存症"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "ギャンブル依存症", "item": "https://www.s-treatment.com/disease/gambling-disorder-auto.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "鍼灸でギャンブルへの衝動をなくすことはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。依存症の回復には専門外来での心理療法や自助グループでの継続的な支援が不可欠です。鍼灸は回復過程での不眠やストレス、自律神経の乱れを和らげる補完ケアです。"}}, {"@type": "Question", "name": "病院に通いながら相談しても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、主治医の許可のもとで日々のコンディション管理とリラックスの場として併用いただけます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -234,5 +242,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

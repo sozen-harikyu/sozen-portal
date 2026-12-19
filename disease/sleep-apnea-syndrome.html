@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "睡眠時無呼吸症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "睡眠時無呼吸症候群（SAS）のいびきや日中の眠気の原因と、医療治療に寄り添う鍼灸ケアを銀座そうぜん鍼灸院が解説します。CPAPやマウスピースと併用できる鼻通・合谷・人迎のツボもご案内します。", "url": "https://www.s-treatment.com/disease/sleep-apnea-syndrome.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "睡眠時無呼吸症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "睡眠時無呼吸症候群", "item": "https://www.s-treatment.com/disease/sleep-apnea-syndrome.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "鍼灸だけでCPAPやマウスピースをやめられますか？", "acceptedAnswer": {"@type": "Answer", "text": "無呼吸の重症度によってはCPAP等の継続が必須ですので、自己判断で中止せず必ず主治医の指示に従ってください。鍼灸は鼻づまりや首肩のこわばり、睡眠の質を支える補完ケアとして併用いただけます。"}}, {"@type": "Question", "name": "自宅でできる予防やセルフケアはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "適正体重の維持や就寝前の飲酒を控えること、横向きで寝る工夫に加え、小鼻横の「鼻通」を優しく押すセルフケアも役立ちます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -290,5 +298,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

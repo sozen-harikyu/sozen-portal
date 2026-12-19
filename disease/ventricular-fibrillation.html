@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "心室細動の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "心室細動の危険性と救急対応（119番・心肺蘇生・AED）を解説。発作時は鍼灸絶対禁忌であり専門医療での救命・ICD管理が最優先です。回復後の安定期に主治医許可下で銀座そうぜん鍼灸院が心身の緊張をケアします。", "url": "https://www.s-treatment.com/disease/ventricular-fibrillation.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "心室細動"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "心室細動", "item": "https://www.s-treatment.com/disease/ventricular-fibrillation.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "心室細動の予防や治療を鍼灸で行えますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、心室細動の治療・再発予防はAEDやICD（植込み型除細動器）、抗不整脈薬、基礎心疾患の治療など専門医療が絶対最優先です。鍼灸は代替治療にはなりません。"}}, {"@type": "Question", "name": "ICD（植込み型除細動器）が入っていても鍼灸を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "主治医の明確な許可がある安定期に限り検討可能ですが、誤作動防止のため電気鍼（通電）や胸部・ICD周辺の施術は一切行わず、安全な遠位部への穏やかな施術のみ対応します。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -289,5 +297,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

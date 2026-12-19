@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "胎便吸引症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "出産前後に胎便を肺へ吸い込むことで起こる新生児の呼吸障害「胎便吸引症候群（MAS）」の原因と治療を解説。小児科・NICUでの緊急集中治療が絶対最優先であり、新生児の急性期は鍼灸対象外です。お母様の産後体調ケアをご案内します。", "url": "https://www.s-treatment.com/disease/meconium-aspiration-syndrome.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "胎便吸引症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "胎便吸引症候群", "item": "https://www.s-treatment.com/disease/meconium-aspiration-syndrome.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "胎便吸引症候群の赤ちゃんに鍼灸施術を行うことはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。胎便吸引症候群は小児科・NICUでの緊急呼吸管理や専門治療が必要な疾患であり、急性期や入院中は鍼灸の対象外です。必ず担当小児科医の指示に従ってください。"}}, {"@type": "Question", "name": "出産後の母親が疲労や不安のケアで通うことはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、お母様ご自身の産後の体調が安定し産婦人科医の許可があれば、疲労回復や自律神経・睡眠ケアとしてご利用いただけます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -253,5 +261,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

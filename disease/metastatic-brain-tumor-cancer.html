@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "転移性脳腫瘍の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "転移性脳腫瘍の原因・症状・標準治療を解説。銀座そうぜん鍼灸院では脳神経外科・腫瘍専門医の手術・放射線・抗脳浮腫薬治療を絶対最優先とし、主治医の許可のもと全身状態が安定した時期の倦怠感・不眠・不安を和らげる支持療法を行います。", "url": "https://www.s-treatment.com/disease/metastatic-brain-tumor-cancer.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "転移性脳腫瘍"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "転移性脳腫瘍", "item": "https://www.s-treatment.com/disease/metastatic-brain-tumor-cancer.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "転移性脳腫瘍で頭痛や吐き気がある時、鍼灸で和らげられますか？", "acceptedAnswer": {"@type": "Answer", "text": "頭痛・吐き気・嘔吐・意識障害・めまい・麻痺などの症状は頭蓋内圧上昇や病状変化のサインである可能性が高いため、施術対象外です。直ちに主治医・脳神経外科を受診してください。"}}, {"@type": "Question", "name": "放射線治療後に症状が安定していれば鍼灸を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "主治医の明確な許可があり神経症状や全身状態が安定している場合のみ、頭部・照射部・転移部位を完全に避けた遠隔部位への低刺激な支持療法としてご相談いただけます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -238,5 +246,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

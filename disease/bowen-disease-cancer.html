@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "ボーエン病の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "ボーエン病（表皮内がん）の原因・症状・手術治療を解説。銀座そうぜん鍼灸院では皮膚科での切除治療を最優先とし、主治医の許可のもと治療前後の不安・不眠・倦怠感など全身の体調を整える支持療法としての鍼灸をご案内します。", "url": "https://www.s-treatment.com/disease/bowen-disease-cancer.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "ボーエン病"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "ボーエン病", "item": "https://www.s-treatment.com/disease/bowen-disease-cancer.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ボーエン病の赤茶色の皮膚病変の周囲に鍼やお灸をしても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、腫瘍部位や術創部・照射部への直接刺鍼や温熱刺激は禁忌です。皮膚科での切除治療を最優先とし、主治医許可後に遠隔部位から全身の体調管理を行います。"}}, {"@type": "Question", "name": "早期なら転移しないと聞きましたが、鍼灸だけで経過を見られますか？", "acceptedAnswer": {"@type": "Answer", "text": "放置すると真皮へ浸潤し有棘細胞がんへ進行する恐れがあるため、必ず皮膚科専門医で適切な手術等の標準治療を受けてください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -235,5 +243,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

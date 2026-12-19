@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "魚の目の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "足裏や指の摩擦・圧迫で硬い芯ができ歩くと痛む魚の目（鶏眼）の原因と対策を解説します。皮膚科での芯の処置や靴の見直しに加え、三陰交・大都・太白のツボケアや下肢のバランス調整をご案内します。", "url": "https://www.s-treatment.com/disease/corn-clavus.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "魚の目"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "魚の目", "item": "https://www.s-treatment.com/disease/corn-clavus.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自分でハサミやカッターで削っても大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "深く削りすぎると出血や細菌感染の原因になるため自己処理は危険です。足浴で柔らかくした後のやさしいケアにとどめ、芯が深い場合は皮膚科で処置を受けてください。"}}, {"@type": "Question", "name": "魚の目を予防するために一番大切なことは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "自分の足のサイズと形に合った靴を履くことが最も大切です。長時間のハイヒールを避け、入浴時のマッサージと入浴後のクリーム保湿で皮膚を柔らかく保つことも効果的です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -253,5 +261,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

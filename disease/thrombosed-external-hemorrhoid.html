@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "血栓性外痔核の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "血栓性外痔核の急な痛みやしこりの原因、肛門外科での処置目安と再発予防の鍼灸ケアを解説します。大量出血や激痛時は受診を最優先に、天枢・長強・孔最等で安定期の巡りを整えます。", "url": "https://www.s-treatment.com/disease/thrombosed-external-hemorrhoid.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "血栓性外痔核"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "血栓性外痔核", "item": "https://www.s-treatment.com/disease/thrombosed-external-hemorrhoid.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "急に肛門に硬いしこりと激痛が出ました。すぐ鍼灸を受けてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "急な激痛や大量出血がある場合は、まず肛門外科で血栓の状態や処置の必要性を確認してもらうことが最優先です。痛みが落ち着いた安定期の血流・便通ケアとして鍼灸をご活用ください。"}}, {"@type": "Question", "name": "再発を防ぐためのツボやセルフケアはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "排便を整える天枢や腕の孔最への指圧・お灸、頭頂部の百会と尾骨先の長強のケアに加え、湯船でしっかり体を温め、強い力みや長時間の座りっぱなしを避けることが大切です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -246,5 +254,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

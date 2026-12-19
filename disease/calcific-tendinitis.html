@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "石灰沈着性腱板炎の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "夜中に突然激しい肩の痛みが起こる石灰沈着性腱板炎でお悩みの方へ。リン酸カルシウム結晶による炎症の仕組みや医療機関での治療、痛みが引いた後の拘縮予防・再発防止ケアを解説します。", "url": "https://www.s-treatment.com/disease/calcific-tendinitis.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "石灰沈着性腱板炎"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "石灰沈着性腱板炎", "item": "https://www.s-treatment.com/disease/calcific-tendinitis.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "急性期・亜急性期・慢性期で経過は違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "急性型は発症後1〜4週の強い症状、亜急性型は1〜6ヶ月の中等度の症状、慢性型は運動時痛などが6ヶ月以上続くのが目安とされています。"}}, {"@type": "Question", "name": "激痛が治まったあとに大切なことは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "関節が固まる（拘縮）ことや再発を防ぐため、痛みが落ち着いた後は温めて血流を促しつつ、無理のない範囲でストレッチやリハビリを続けることが重要です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -233,5 +241,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

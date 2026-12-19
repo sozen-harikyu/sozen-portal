@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "むずむず脚症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "むずむず脚症候群（レストレスレッグス症候群）による夕方や夜間の足の違和感・不眠にお悩みの方へ。ドパミンや鉄分不足の原因、陰陵泉・陽陵泉のツボや栄養ケア、銀座そうぜん鍼灸院の施術をご紹介します。", "url": "https://www.s-treatment.com/disease/restless-legs-syndrome.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "むずむず脚症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "むずむず脚症候群", "item": "https://www.s-treatment.com/disease/restless-legs-syndrome.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "自宅でできるセルフケアやおすすめのツボはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "膝内側のすねの骨の下のくぼみにある「陰陵泉」や、膝外側の骨の下にある「陽陵泉」のケア、就寝前の軽いストレッチや温冷ケアが役立ちます。夕方以降のコーヒー・紅茶・緑茶や過度な飲酒・喫煙も控えめにしましょう。"}}, {"@type": "Question", "name": "食事で意識したほうがよい栄養素はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ドパミン合成に関わる鉄分、神経の働きを助けるビタミンB群（特にB6・B12）、筋肉や神経の緊張を和らげるマグネシウムをバランスよく摂ることが推奨されます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -292,5 +300,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "胃・十二指腸潰瘍の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "胃・十二指腸潰瘍の治療中や再発予防でお悩みの方へ。銀座そうぜん鍼灸院では、医療機関での除菌・薬物治療を最優先としたうえで、体性自律神経反射を活かした鍼灸で胃の血流と自律神経を補完ケアします。", "url": "https://www.s-treatment.com/disease/peptic-ulcer.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "胃・十二指腸潰瘍"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "胃・十二指腸潰瘍", "item": "https://www.s-treatment.com/disease/peptic-ulcer.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "胃潰瘍の痛みがあるとき、病院より先に鍼灸院へ行ってもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、出血や穿孔のリスクがあるため、まずは消化器内科で正確な診断と薬物治療・ピロリ菌検査を受けてください。鍼灸は医療治療を補完し再発を防ぐ目的で併用します。"}}, {"@type": "Question", "name": "胃潰瘍と十二指腸潰瘍で痛みの出方に違いはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "一般的に胃潰瘍は食中〜食後、十二指腸潰瘍は空腹時にみぞおちが痛みやすい傾向がありますが、無症状のケースもあるため検査が大切です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -263,5 +271,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

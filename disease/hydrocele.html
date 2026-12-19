@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "陰のう水腫の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "陰のう水腫の症状や原因、泌尿器科での精査・手術適応評価と安定期の補完ケアを解説します。銀座そうぜん鍼灸院では主治医許可のもと、全身の巡りと体調管理をサポートします。", "url": "https://www.s-treatment.com/disease/hydrocele.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "陰のう水腫"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "陰のう水腫", "item": "https://www.s-treatment.com/disease/hydrocele.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "陰のう水腫に痛みが出てきた場合も鍼灸を受けてよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、陰のう水腫は通常無痛のため、痛みや赤み、急な腫れがある場合は精巣上体炎や精巣捻転など別の疾患の可能性があります。速やかに泌尿器科を受診してください。"}}, {"@type": "Question", "name": "針で水を抜く処置を受ければ完治しますか？", "acceptedAnswer": {"@type": "Answer", "text": "針穿刺による液抜きは一時的な軽減にとどまり再発しやすいとされています。生活に支障がある大きさの場合は手術が検討されますので、泌尿器科の主治医と治療方針をご相談ください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -248,5 +256,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

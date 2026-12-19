@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "蕁麻疹の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "突然のかゆみや赤い膨疹が出る蕁麻疹の原因と緊急受診の目安を解説。銀座そうぜん鍼灸院では医療機関での治療を基本に、自律神経と疲労・ストレス面から体質を整えます。", "url": "https://www.s-treatment.com/disease/urticaria.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "蕁麻疹"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "蕁麻疹", "item": "https://www.s-treatment.com/disease/urticaria.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "蕁麻疹が出たときにすぐ病院へ行くべきサインはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "まぶたや唇の腫れ、胸や喉の苦しさ、息苦しさ、めまいなどを伴う場合は、気道粘膜の浮腫やアナフィラキシーショックの危険があるため、速やかに救急や医療機関を受診してください。"}}, {"@type": "Question", "name": "かゆいときは温めたほうがよいですか、冷やしたほうがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "一般的には入浴や摩擦を控えて冷やすとかゆみが和らぎますが、冷たい刺激で悪化する寒冷蕁麻疹の場合は冷やさないよう注意が必要です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -249,5 +257,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

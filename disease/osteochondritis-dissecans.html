@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "離断性骨軟骨炎の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "野球肘などに代表される離断性骨軟骨炎の原因・症状を解説。反復負荷による血流障害と軟骨剥離のメカニズム、整形外科での安静・手術を優先しつつ行う銀座そうぜん鍼灸院の補助ケアを紹介します。", "url": "https://www.s-treatment.com/disease/osteochondritis-dissecans.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "離断性骨軟骨炎"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "離断性骨軟骨炎", "item": "https://www.s-treatment.com/disease/osteochondritis-dissecans.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "痛みが軽いうちならスポーツを続けながらケアできますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、関節を使い続けると軟骨が完全に剥がれて重症化し競技継続が困難になる恐れがあるため、医師の指示による運動休止・ポジション変更が非常に重要です。"}}, {"@type": "Question", "name": "手術後のリハビリ中に鍼灸を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "主治医の許可のもと、術後リハビリ期の周囲筋の緊張緩和や血流ケアとして併用いただけます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -258,5 +266,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

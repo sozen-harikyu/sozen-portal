@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "単純性いびき症の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "単純性いびき症の原因と改善・予防法、ツボケアを銀座そうぜん鍼灸院が解説します。鼻づまりや首周りの巡りを整える鼻通・人迎のツボや、横向き寝・節酒などのセルフケアもあわせてご案内します。", "url": "https://www.s-treatment.com/disease/primary-snoring.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "単純性いびき症"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "単純性いびき症", "item": "https://www.s-treatment.com/disease/primary-snoring.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "単純性いびき症と睡眠時無呼吸症候群はどう見分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "睡眠中の呼吸停止や日中の強い眠気がある場合は睡眠時無呼吸症候群の可能性があります。気になる場合は耳鼻咽喉科や睡眠外来で検査を受けることをおすすめします。"}}, {"@type": "Question", "name": "自分でできる簡単な対策はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "抱き枕を活用して横向きに寝ること、就寝前の過度な飲酒を控えること、そして小鼻の横にある「鼻通」をゆっくり3秒ほど押すセルフケアが有効です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -234,5 +242,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

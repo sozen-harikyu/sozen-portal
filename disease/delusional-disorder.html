@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "妄想性障害の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "根拠のない強い思い込みが1か月以上続く「妄想性障害」の原因・症状を解説。精神科・心療内科での専門治療を最優先とし、安定期の主治医許可下で行う神門・内関・百会・合谷の補完ケアをご案内します。", "url": "https://www.s-treatment.com/disease/delusional-disorder.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "妄想性障害"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "妄想性障害", "item": "https://www.s-treatment.com/disease/delusional-disorder.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "鍼灸で妄想そのものをなくすことはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、妄想性障害の根本的な治療は精神科・心療内科での薬物療法や心理療法が最優先です。鍼灸は主治医の許可を得た安定期に、不安や不眠などを和らげる補完ケアとして行います。"}}, {"@type": "Question", "name": "家族が受診を嫌がる場合はどうすればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "妄想を頭ごなしに否定せず本人の不安に寄り添いながら、まずは地域の精神保健福祉センターや精神科の家族相談など専門機関へご相談ください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -232,5 +240,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

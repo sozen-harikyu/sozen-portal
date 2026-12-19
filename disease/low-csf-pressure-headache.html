@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "低髄液圧性頭痛の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "立ち上がると悪化し横になると軽快する低髄液圧性頭痛の原因と対処を解説。腰椎穿刺後や外傷による髄液漏れへの安静・補液・ブラッドパッチ治療を最優先とし、安定期の補完ケアと生活養生をご案内します。", "url": "https://www.s-treatment.com/disease/low-csf-pressure-headache.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "低髄液圧性頭痛"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "低髄液圧性頭痛", "item": "https://www.s-treatment.com/disease/low-csf-pressure-headache.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "立ち上がると痛む頭痛がありますが、すぐに鍼灸を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、起立性頭痛は低髄液圧性頭痛など専門的な検査・治療が必要な疾患のサインです。急性期や未診断の段階は鍼灸の対象外ですので、まずは脳神経外科等をご受診ください。"}}, {"@type": "Question", "name": "自宅で気をつけるべきセルフケアはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "医療機関の受診・診断を前提に、できるだけ横になって安静を保つこと、十分な水分補給を行うことが基本です。カフェイン摂取も一時的に有効な場合がありますが、必ず主治医と相談して調整してください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -256,5 +264,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

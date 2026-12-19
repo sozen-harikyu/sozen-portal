@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "へバーデン結節の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "40代以降の女性に多い指の第一関節の腫れ・痛み・変形（へバーデン結節）でお悩みの方へ。軟骨摩耗やホルモン変化・血流障害の原因と、銀座そうぜん鍼灸院の局所・体質改善アプローチを解説します。", "url": "https://www.s-treatment.com/disease/heberdens-nodes.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "へバーデン結節"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "へバーデン結節", "item": "https://www.s-treatment.com/disease/heberdens-nodes.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "関節リウマチとの違いはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "へバーデン結節は主に第一関節に限局し、関節リウマチのような全身症状を伴わない点が異なります。正確な鑑別のため、初回は整形外科での検査もおすすめしています。"}}, {"@type": "Question", "name": "すでに変形がある状態でも鍼灸は受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "骨の変形自体を元に戻すことは難しいですが、関節周囲の血流改善や炎症に伴う痛み・こわばりの軽減、進行予防のサポートとしてご相談いただけます。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -262,5 +270,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

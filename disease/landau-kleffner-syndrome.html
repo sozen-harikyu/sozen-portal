@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "ランドウ・クレフナー症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "ランドウ・クレフナー症候群は正常発達後に言葉の理解が急に困難となり睡眠時脳波異常を伴う小児疾患です。小児神経科での薬物・免疫治療と言語療育を最優先とし、安定期の穏やかな補完ケアをご案内します。", "url": "https://www.s-treatment.com/disease/landau-kleffner-syndrome.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "ランドウ・クレフナー症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "ランドウ・クレフナー症候群", "item": "https://www.s-treatment.com/disease/landau-kleffner-syndrome.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "言葉の理解が急に低下した段階で鍼灸を先に試してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、ランドウ・クレフナー症候群は早期の小児神経科受診と睡眠時脳波検査・専門治療が予後に大きく関わるため、速やかに医療機関を受診してください。"}}, {"@type": "Question", "name": "施術時はコミュニケーションに配慮してもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、安定期に主治医の許可を得て行う際は、雑音を減らし口元や表情が見える静かな環境で、身振りも交えながら安心感を最優先に対応いたします。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -240,5 +248,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

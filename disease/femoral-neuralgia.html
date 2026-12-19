@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "大腿神経痛の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "大腿神経痛による太もも前側や鼠径部の痛み・ピリピリしたしびれにお悩みの方へ。大腰筋の緊張や骨盤の歪み、衣類の締め付けなど主な原因と、銀座そうぜん鍼灸院での深部筋アプローチをご紹介します。", "url": "https://www.s-treatment.com/disease/femoral-neuralgia.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "大腿神経痛"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "大腿神経痛", "item": "https://www.s-treatment.com/disease/femoral-neuralgia.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "病院の検査で異常がないと言われましたが施術を受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、画像上では明らかな神経圧迫が写らない場合でも、大腰筋の緊張や骨盤の歪みが痛みに関与していることがあります。まず重大な疾患を除外したうえで鍼灸で筋肉と神経周囲の環境を整えます。"}}, {"@type": "Question", "name": "日常生活で悪化を防ぐコツはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "きついベルトやスパッツ・ガードルを避け、足を組まずにクッションを活用して座ること、長時間の同一姿勢を避けてこまめに身体を動かすことが有効です。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -293,5 +301,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

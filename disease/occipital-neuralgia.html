@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "後頭神経痛の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "後頭部や耳の後ろがピリピリ・ズキッと痛む後頭神経痛でお悩みの方へ。首肩の筋緊張や猫背、頸椎負担による神経圧迫の原因を解説し、完骨・肩井・風池と深層筋への鍼灸で改善を目指す銀座そうぜん鍼灸院のアプローチをご紹介します。", "url": "https://www.s-treatment.com/disease/occipital-neuralgia.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "後頭神経痛"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "後頭神経痛", "item": "https://www.s-treatment.com/disease/occipital-neuralgia.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "髪の毛に触れるだけで後頭部がヒリヒリ痛みますが、後頭神経痛でしょうか？", "acceptedAnswer": {"@type": "Answer", "text": "神経の走行に沿った圧痛や皮膚の過敏さは後頭神経痛に特徴的ですが、帯状疱疹など別の原因もあるため、発疹や強い違和感が続く場合は医療機関の受診もご検討ください。"}}, {"@type": "Question", "name": "首をポキポキ鳴らすと楽になる気がしますが控えるべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、自分で首を鳴らす行為は関節や周囲の神経・深層筋に強い負担をかけ、後頭神経痛を長引かせる原因になるため控えることをおすすめします。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -247,5 +255,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "アルコール性肝障害の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "アルコール性肝障害の原因・進行段階と禁酒・生活改善の重要性を解説。専門医での管理を第一に、肝経のツボや深層筋の鍼灸で疲労感・自律神経の乱れを補完ケアする銀座そうぜん鍼灸院のご案内です。", "url": "https://www.s-treatment.com/disease/alcoholic-liver-disease.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "アルコール性肝障害"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "アルコール性肝障害", "item": "https://www.s-treatment.com/disease/alcoholic-liver-disease.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "お酒をやめなくても鍼灸で肝障害は改善しますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、アルコール性肝障害の基本は医師の指導のもとでの禁酒・節酒と食事改善です。長期の重度飲酒からの急な断酒は離脱症状のリスクもあるため、必ず医師へご相談ください。"}}, {"@type": "Question", "name": "鍼灸ではどのようなサポートが受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "主治医の管理下において、慢性的な疲労感や首肩背部のこり、ストレスによる自律神経の乱れや睡眠の質を整える補完ケアを行います。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -249,5 +257,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

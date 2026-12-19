@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "デジタル認知症の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "スマホやPCの長時間使用による脳疲労・物忘れ・集中力低下（デジタル認知症）でお悩みの方へ。神経内科での鑑別を前提に、眼精疲労や首肩の緊張・自律神経を整える銀座そうぜん鍼灸院のケアをご紹介します。", "url": "https://www.s-treatment.com/disease/digital-dementia-auto.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "デジタル認知症"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "デジタル認知症", "item": "https://www.s-treatment.com/disease/digital-dementia-auto.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "本当の認知症との違いはどう確認すればよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "日常生活に支障が出る物忘れや見当識障害がある場合は、自己判断せず早めに脳神経内科やもの忘れ外来で検査を受けることが大切です。"}}, {"@type": "Question", "name": "眼精疲労や首こりも一緒に施術してもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。デジタル機器の長時間使用に伴う首肩の凝りや目の疲れ、睡眠の質低下を総合的にケアします。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -248,5 +256,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "尺骨神経障害の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "小指や薬指のしびれ・細かい動作のしづらさを引き起こす尺骨神経障害（肘部管・ギヨン管）に対し、圧迫部位の見極めと深層筋鍼灸で回復を促す銀座そうぜん鍼灸院の施術を解説します。", "url": "https://www.s-treatment.com/disease/shakkotsu_shinkei.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "尺骨神経障害"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "尺骨神経障害", "item": "https://www.s-treatment.com/disease/shakkotsu_shinkei.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "病院で手術を勧められましたが、必ず手術が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "強い麻痺や鷲手変形のリスクがあるケースは早期手術が重要ですが、筋肉の圧迫が主因で改善するタイプは手術せずに回復するケースも多くあります。"}}, {"@type": "Question", "name": "どの順番で回復していきますか？", "acceptedAnswer": {"@type": "Answer", "text": "多くの場合、薬指の甲→小指球（手のひらの膨らみ）→小指の先端という3段階でしびれが引いていきます。"}}, {"@type": "Question", "name": "セルフケアで注意することはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "筋肉を強くグリグリ押すと神経の圧迫が悪化するため、必ず皮膚と筋肉の間を優しくつまむようにケアしてください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -269,5 +277,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

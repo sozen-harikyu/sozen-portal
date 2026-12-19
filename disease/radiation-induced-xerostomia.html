@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "放射線誘発性口腔乾燥症（頭頸部がん放射線治療後）の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "頭頸部がんの放射線治療後に続く慢性的な口の渇き（放射線誘発性口腔乾燥症）に対する鍼灸の解説。2024年JAMA Network Openの大規模第3相RCTに基づき、口腔ケア併用アプローチを紹介します。", "url": "https://www.s-treatment.com/disease/radiation-induced-xerostomia.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "放射線誘発性口腔乾燥症（頭頸部がん放射線治療後）"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "放射線誘発性口腔乾燥症（頭頸部がん放射線治療後）", "item": "https://www.s-treatment.com/disease/radiation-induced-xerostomia.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "放射線治療が終わってから1年以上経っていても意味はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。2024年のJAMA Network Open第3相試験では、放射線治療終了から1年以上経過した慢性期の患者さまでも症状とQOLの改善が報告されています。\nQ. 放射線が当たった首や顔への刺激は大丈夫ですか？\nA. 皮膚炎や線維化のある照射野への過度な刺激は避け、安全性を最優先に遠隔経穴や耳介刺激を中心に調整します。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -233,5 +241,21 @@ A. 皮膚炎や線維化のある照射野への過度な刺激は避け、安�
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

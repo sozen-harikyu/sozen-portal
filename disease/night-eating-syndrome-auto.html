@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "夜食症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "寝る前や夜中に食べることをやめられない夜食症候群でお悩みの方へ。医療機関での診断・治療を前提に、銀座そうぜん鍼灸院が睡眠リズムと自律神経の乱れを穏やかに整える補完ケアを行います。", "url": "https://www.s-treatment.com/disease/night-eating-syndrome-auto.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "夜食症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "夜食症候群", "item": "https://www.s-treatment.com/disease/night-eating-syndrome-auto.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "夜食症候群は病院を受診した方がよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、不眠症やうつ病、生活習慣病が背景にある場合もあるため、心療内科・精神科・内科等での評価と標準治療が最優先です。主治医の許可のもと補完的にご利用ください。"}}, {"@type": "Question", "name": "抑うつ症状が強い時や重度の過食がある場合も受けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "急性期の精神症状や希死念慮、重篤な身体合併症がある場合は鍼灸の対象外となります。速やかに専門医療機関を受診してください。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -236,5 +244,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

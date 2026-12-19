@@ -51,6 +51,14 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "副腎疲労症候群の鍼灸｜銀座そうぜん鍼灸院グループ", "description": "朝起きられない・休んでも抜けない疲れなど副腎疲労症候群のストレス要因と生活改善・食事のポイントを解説。内科疾患の除外を優先しつつ、銀座そうぜん鍼灸院の自律神経ケアをご案内します。", "url": "https://www.s-treatment.com/disease/adrenal-fatigue-syndrome-endo.html", "inLanguage": "ja", "about": {"@type": "MedicalCondition", "name": "副腎疲労症候群"}, "publisher": {"@type": "MedicalClinic", "name": "銀座そうぜん鍼灸院グループ", "url": "https://www.s-treatment.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "総合ポータル", "item": "https://www.s-treatment.com/"}, {"@type": "ListItem", "position": 2, "name": "症状・疾患から探す", "item": "https://www.s-treatment.com/disease/index.html"}, {"@type": "ListItem", "position": 3, "name": "副腎疲労症候群", "item": "https://www.s-treatment.com/disease/adrenal-fatigue-syndrome-endo.html"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "副腎疲労が疑われるとき、まず病院へ行くべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。強い疲労感には甲状腺疾患や副腎不全、貧血、うつ病などが隠れていることがあるため、まず内科等で検査を受けて器質的疾患を除外することが大切です。"}}, {"@type": "Question", "name": "日常生活で最初に取り組むとよいことは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ストレス源から距離を置く工夫、添加物や濃い味付けを控えたバランスの良い食事、就寝リズムを整えて十分な休息をとることから無理なく始めるのがおすすめです。"}}]}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body class="min-h-screen antialiased pb-24 sm:pb-12">
   <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-5 sm:py-8 space-y-6">
@@ -235,5 +243,21 @@
       }
     })();
   </script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').trim();
+    var txt = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (txt.indexOf('予約') !== -1 || txt.indexOf('院を探す') !== -1) {
+      gtag('event', 'disease_reserve_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    } else if (txt.indexOf('事例') !== -1) {
+      gtag('event', 'disease_cases_cta_click', { page_path: location.pathname, link_text: txt, link_url: href });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
