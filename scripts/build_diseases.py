@@ -21,9 +21,9 @@ CATEGORY_EVIDENCE_PATH = Path(__file__).resolve().parent / "category_evidence.js
 YOUTUBE_VIDEOS_PATH = Path(__file__).resolve().parent / "youtube_channel_videos.json"
 
 SHEET_CSV_URL = os.environ.get("SHEET_CSV_URL", "").strip()
-SITE_BASE_URL = os.environ.get("SITE_BASE_URL", "https://sozen-harikyu.github.io/sozen-portal").rstrip("/")
-PORTAL_URL = os.environ.get("PORTAL_URL", "https://sozen-harikyu.github.io/sozen-portal/").strip()
-ALLOW_INDEXING = os.environ.get("ALLOW_INDEXING", "false").lower() == "true"
+SITE_BASE_URL = os.environ.get("SITE_BASE_URL", "https://www.s-treatment.com").rstrip("/")
+PORTAL_URL = os.environ.get("PORTAL_URL", "https://www.s-treatment.com/").strip()
+ALLOW_INDEXING = os.environ.get("ALLOW_INDEXING", "true").lower() == "true"
 INCLUDE_DRAFTS = os.environ.get("INCLUDE_DRAFTS", "true").lower() == "true"
 GENERATE_STATIC_REDIRECTS = os.environ.get("GENERATE_STATIC_REDIRECTS", "false").lower() == "true"
 
