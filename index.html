@@ -333,6 +333,14 @@
     .video-aspect-wrap { position: relative; padding-bottom: 56.25%; }
     .video-aspect-wrap iframe { position: absolute; width: 100%; height: 100%; border: none; }
   </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QNDCVWF2W9');
+</script>
 </head>
 <body>
 
@@ -837,6 +845,26 @@
       box.appendChild(d);
     });
   }
+</script>
+<script>
+(function(){
+  document.addEventListener('click', function(ev){
+    if (typeof window.gtag !== 'function') return;
+    var el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+    if (!el) return;
+    var href = (el.getAttribute('href') || '').trim();
+    var text = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (href.indexOf('tel:') === 0) {
+      gtag('event', 'tel_click', { link_url: href, link_text: text });
+    } else if (href.indexOf('line.me') !== -1 || href.indexOf('lin.ee') !== -1) {
+      gtag('event', 'line_click', { link_url: href, link_text: text });
+    } else if (href.indexOf('sozen-reserve') !== -1 || href.indexOf('reserve') !== -1 || text.indexOf('予約') !== -1) {
+      gtag('event', 'reserve_click', { link_url: href || location.href, link_text: text });
+    } else if (text.indexOf('質問する') !== -1 || text.indexOf('お問い合わせ') !== -1) {
+      gtag('event', 'inquiry_click', { link_text: text });
+    }
+  }, true);
+})();
 </script>
 </body>
 </html>
