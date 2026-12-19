@@ -43,7 +43,7 @@ jobs:
           TARGET_SLUGS: ${{ inputs.target_slugs }}
           OVERWRITE_EXISTING: ${{ inputs.overwrite_existing }}
           EXTRACTION_MODE: ${{ inputs.extraction_mode }}
-          SITE_BASE_URL: 'https://www.s-treatment.com''
+          SITE_BASE_URL: 'https://www.s-treatment.com'
         run: |
           python3 scripts/import_youtube_from_site.py
 
