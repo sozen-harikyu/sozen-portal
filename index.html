@@ -147,6 +147,236 @@
     .right-bubble::after { content:''; position:absolute; top:50%; left:-7px; transform:translateY(-50%); border-width:7px 7px 7px 0; border-style:solid; border-color:transparent var(--color-honiin) transparent transparent; }
     .right-bubble::before { content:''; position:absolute; top:50%; left:-4px; transform:translateY(-50%); border-width:6px 6px 6px 0; border-style:solid; border-color:transparent #fff transparent transparent; z-index:1; }
 
+    /* ★ キャラクター横 2段吹き出し＆3本柱・安心ガイド（イラスト付き）モーダルCSS */
+    .mascot-bubbles-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .guide-bubble-card.pillars-bubble {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+    .guide-bubble-card.pillars-bubble .guide-bubble-desc {
+      background: var(--primary);
+      color: #f7e7be;
+    }
+    .right-bubble.pillars-bubble::after {
+      border-color: transparent var(--primary) transparent transparent;
+    }
+
+    .pillars-modal-content {
+      max-width: 640px;
+      padding: 24px 20px 26px;
+    }
+    .pillars-hero {
+      background: linear-gradient(135deg, #0f2c4d 0%, #1d3563 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px 16px;
+      margin: 6px 0 16px;
+    }
+    .pillars-hero-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      color: #f3dfb1;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .pillars-hero-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      line-height: 1.45;
+      color: #fff;
+    }
+    .pillars-hero-sub {
+      font-size: 0.78rem;
+      color: #dbe5f5;
+      margin: 0;
+      line-height: 1.6;
+    }
+    .pillar-card {
+      background: #faf8f4;
+      border: 1px solid #e5d5b5;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .pillar-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid #e5d5b5;
+      background: #f6f4ef;
+    }
+    .pillar-inner { padding: 13px 14px 14px; }
+    .pillar-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .pillar-num {
+      background: var(--primary);
+      color: #f3dfb1;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pillar-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.35;
+    }
+    .pillar-body {
+      font-size: 0.8rem;
+      color: #334155;
+      line-height: 1.68;
+      margin: 0 0 8px;
+    }
+    .pillar-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pillar-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #7c5b29;
+      background: #fff;
+      border: 1px solid #e5d5b5;
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+    .pillars-diff-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 14px 0 10px;
+    }
+    .pillars-diff-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .pillars-diff-row {
+      font-size: 0.77rem;
+      color: #334155;
+      padding: 5px 0;
+      border-top: 1px dashed #e2e8f0;
+      line-height: 1.55;
+    }
+    .pillars-diff-row:first-of-type { border-top: none; padding-top: 0; }
+    .pillars-note {
+      font-size: 0.71rem;
+      color: #64748b;
+      line-height: 1.55;
+      margin: 8px 0 14px;
+    }
+    .pillars-cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pillars-cta-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ★ 安心ガイドモーダル（イラスト＋ステップカード＋アコーディオンFAQ） */
+    .guide-hero-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid #e5d5b5;
+      display: block;
+      margin: 8px 0 14px;
+      background: #f6f4ef;
+    }
+    .guide-sec-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 14px 0 10px;
+    }
+    .guide-step-list { display: flex; flex-direction: column; gap: 8px; }
+    .guide-step-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #faf8f4;
+      border: 1px solid #e5d5b5;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .guide-step-badge {
+      background: var(--color-honiin);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+    .guide-step-card strong {
+      font-size: 0.84rem;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .guide-step-card p {
+      font-size: 0.77rem;
+      color: #475569;
+      margin: 0;
+      line-height: 1.55;
+    }
+    .guide-faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .guide-faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #fcfbf9;
+    }
+    .guide-faq-item summary::-webkit-details-marker { display: none; }
+    .guide-faq-item[open] summary .faq-arrow { transform: rotate(180deg); }
+    .guide-faq-ans {
+      padding: 10px 12px;
+      font-size: 0.77rem;
+      color: #475569;
+      border-top: 1px solid #f1ede4;
+      line-height: 1.62;
+    }
+    @media (max-width: 600px) {
+      .guide-bubble-card { width: 178px; padding: 9px 10px; }
+    }
+
     @media (max-width: 600px) {
       .map-container-relative { display: flex; flex-direction: column; }
       .mascot-combo-wrapper {
@@ -387,9 +617,15 @@
         <!-- ★ セルフ問診を削除し「キャラ＋初めての方へ安心ガイド」のみスッキリ配置 -->
         <div class="mascot-combo-wrapper">
           <img src="https://lh3.googleusercontent.com/d/11aegic8ZRXYrZ5yOYRdeEqJn291jz41-=w800" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=11aegic8ZRXYrZ5yOYRdeEqJn291jz41-&sz=w800';" alt="案内キャラクター" class="central-mascot-img">
-          <div class="guide-bubble-card right-bubble" onclick="openInfoModal()">
-            <div class="guide-bubble-title">初めての方へ🔰</div>
-            <div class="guide-bubble-desc">安心ガイドを見る 👆</div>
+          <div class="mascot-bubbles-stack">
+            <div class="guide-bubble-card right-bubble pillars-bubble" onclick="openPillarsModal()">
+              <div class="guide-bubble-title">そうぜん鍼灸の3本柱✨</div>
+              <div class="guide-bubble-desc">他院との違いを見る 👆</div>
+            </div>
+            <div class="guide-bubble-card right-bubble" onclick="openInfoModal()">
+              <div class="guide-bubble-title">初めての方へ🔰</div>
+              <div class="guide-bubble-desc">安心ガイドを見る 👆</div>
+            </div>
           </div>
         </div>
 
@@ -446,18 +682,90 @@
   </div>
 </div>
 
-<!-- はじめての方へ 安心ガイドモーダル -->
+<!-- はじめての方へ 安心ガイドモーダル（イラスト付き刷新版） -->
 <div class="info-modal-overlay" id="infoModalOverlay" onclick="closeInfoModal()">
   <div class="info-modal-content" onclick="event.stopPropagation()">
     <span class="info-modal-close" onclick="closeInfoModal()">&times;</span>
-    <h3 style="color:var(--primary); margin-top:0;">🌿 はじめての方へ</h3>
-    <div style="margin-bottom: 24px;">
-      <h4 style="color:var(--color-honiin); font-size:1.05rem; margin-bottom:10px;">【施術の流れ】</h4>
+    <h3 style="color:var(--primary); margin:0 0 6px;">🌿 はじめての方へ（安心ガイド）</h3>
+    <img src="./images/first_time_guide.jpg" alt="初めての方へ 白衣の女性鍼灸師による丁寧なカウンセリングのイメージ" class="guide-hero-img" loading="lazy" />
+    <div style="margin-bottom: 20px;">
+      <h4 class="guide-sec-title">🌿 初めてでも安心・ご来院の流れ</h4>
       <div id="modalStepListContainer"></div>
     </div>
     <div>
-      <h4 style="color:var(--color-honiin); font-size:1.05rem; margin-bottom:10px;">【よくあるご質問】</h4>
+      <h4 class="guide-sec-title">❓ よくあるご質問（タップで開きます）</h4>
       <div id="modalFaqListContainer"></div>
+    </div>
+  </div>
+</div>
+
+<!-- そうぜん鍼灸の3本柱（他院との違い）モーダル -->
+<div class="info-modal-overlay" id="pillarsModalOverlay" onclick="closePillarsModal()">
+  <div class="info-modal-content pillars-modal-content" onclick="event.stopPropagation()">
+    <span class="info-modal-close" onclick="closePillarsModal()">&times;</span>
+    <div class="pillars-hero">
+      <div class="pillars-hero-kicker">SOZEN ACUPUNCTURE 3 PILLARS</div>
+      <h3 class="pillars-hero-title">銀座そうぜん鍼灸院グループが選ばれる「独自の3本柱」</h3>
+      <p class="pillars-hero-sub">表面的なリラクゼーションにとどまらず、深層筋・脳と自律神経・内臓の3方向から身体の状態を見極めます。</p>
+    </div>
+
+    <div class="pillar-card">
+      <img src="./images/pillar_deep_muscle.jpg" alt="最長9cmの鍼による深層筋アプローチ図解" class="pillar-img" loading="lazy" />
+      <div class="pillar-inner">
+        <div class="pillar-head">
+          <span class="pillar-num">柱 01</span>
+          <div class="pillar-title">最長9cm（3寸）の鍼で狙う「深層筋アプローチ」</div>
+        </div>
+        <p class="pillar-body">一般的な浅い刺鍼や手技では届きにくい骨格の奥の深層筋（インナーマッスル）や筋膜の硬結に対し、最長9cmの鍼を用いて直接アプローチ。体格・部位・症状に合わせて深さと刺激量を精密に調整します。</p>
+        <div class="pillar-tags">
+          <span class="pillar-tag">最長9cm（3寸）鍼対応</span>
+          <span class="pillar-tag">深部トリガーポイント</span>
+          <span class="pillar-tag">安全深度の精密調整</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar-card">
+      <img src="./images/pillar_brain_hypersensitivity.jpg" alt="脳過敏・自律神経の鍼灸図解" class="pillar-img" loading="lazy" />
+      <div class="pillar-inner">
+        <div class="pillar-head">
+          <span class="pillar-num">柱 02</span>
+          <div class="pillar-title">神経の興奮状態に着目した「脳過敏の鍼灸」</div>
+        </div>
+        <p class="pillar-body">頭鳴り・耳鳴り・めまい・慢性頭痛・不眠など、検査では原因が分かりにくい不調の背景にある「脳・自律神経の過敏状態」に着目。後頸部・側頭部・遠位穴を組み合わせ、神経の鎮静と血流循環の調整を図ります。</p>
+        <div class="pillar-tags">
+          <span class="pillar-tag">脳過敏・自律神経ケア</span>
+          <span class="pillar-tag">頭鳴り・めまい・頭痛</span>
+          <span class="pillar-tag">頸部・頭部バランス調整</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar-card">
+      <img src="./images/pillar_blood_organs.jpg" alt="血液検査項目を参考にする内臓・体質調整図解" class="pillar-img" loading="lazy" />
+      <div class="pillar-inner">
+        <div class="pillar-head">
+          <span class="pillar-num">柱 03</span>
+          <div class="pillar-title">血液検査項目も指標にする「内臓・体質調整」</div>
+        </div>
+        <p class="pillar-body">東洋医学の問診・脈診・腹診に加え、お持ちの健康診断・血液検査の数値（肝・腎機能、糖・脂質、貧血傾向、炎症項目など）も体調把握の参考指標として活用。五臓六腑・代謝・巡りを内側から整えます。</p>
+        <div class="pillar-tags">
+          <span class="pillar-tag">健診・血液データを参考に</span>
+          <span class="pillar-tag">五臓六腑・内臓調整</span>
+          <span class="pillar-tag">東洋医学×客観指標</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillars-diff-box">
+      <div class="pillars-diff-title">🔍 一般的な鍼灸とのアプローチの違い</div>
+      <div class="pillars-diff-row"><strong>深さ：</strong>表層だけでなく、必要に応じて最長9cmの鍼で深層筋まで的確にアプローチ</div>
+      <div class="pillars-diff-row"><strong>視点：</strong>筋肉のコリだけでなく、脳過敏・自律神経の興奮状態まで踏み込んで評価</div>
+      <div class="pillars-diff-row"><strong>根拠：</strong>感覚だけに頼らず、お持ちの血液検査項目も参考に内臓・体質面からケア</div>
+    </div>
+    <p class="pillars-note">※使用する鍼の長さ・太さは体調やご希望に合わせて調整します。血液検査の医学的診断は医療機関で行われるものであり、当院では体調管理・施術方針検討の参考情報として活用しています。</p>
+    <div class="pillars-cta-row">
+      <button type="button" class="pillars-cta-btn" onclick="closePillarsModal()">各院一覧から探す</button>
     </div>
   </div>
 </div>
@@ -612,6 +920,11 @@
 
   function openInfoModal() { document.getElementById('infoModalOverlay').classList.add('active'); }
   function closeInfoModal() { document.getElementById('infoModalOverlay').classList.remove('active'); }
+  function openPillarsModal() {
+    document.getElementById('pillarsModalOverlay').classList.add('active');
+    if (typeof gtag === 'function') { gtag('event', 'pillars_modal_open'); }
+  }
+  function closePillarsModal() { document.getElementById('pillarsModalOverlay').classList.remove('active'); }
 
   /* ★ 6院詳細・院長ストーリーモーダルを開く */
   function openClinicDetailModal(idx) {
@@ -774,12 +1087,18 @@
   function renderSteps(st) {
     var b = document.getElementById('modalStepListContainer'); var html = '';
     var list = (st.length > 0) ? st : [{title:'カウンセリング', desc:'丁寧に行います'}];
-    list.forEach(function(s, i) { var numStr = String(i + 1).padStart(2, '0'); html += '<div class="step-box"><div class="step-num">STEP ' + numStr + '</div><div class="step-title">' + escapeHtml(s.title) + '</div><div class="step-desc">' + escapeHtml(s.desc) + '</div></div>'; });
-    b.innerHTML = '<div class="step-boxes">' + html + '</div>';
+    list.forEach(function(s, i) {
+      var numStr = String(i + 1).padStart(2, '0');
+      html += '<div class="guide-step-card"><span class="guide-step-badge">STEP ' + numStr + '</span><div><strong>' + escapeHtml(s.title) + '</strong><p>' + escapeHtml(s.desc) + '</p></div></div>';
+    });
+    b.innerHTML = '<div class="guide-step-list">' + html + '</div>';
   }
   function renderFaqs(fq) {
     var b = document.getElementById('modalFaqListContainer'); var html = '';
-    fq.forEach(function(f) { html += '<div class="faq-item"><div class="faq-q">Q. ' + escapeHtml(f.q) + '</div><div class="faq-a">' + escapeHtml(f.a) + '</div></div>'; });
+    fq.forEach(function(f, idx) {
+      var openAttr = (idx === 0) ? ' open' : '';
+      html += '<details class="guide-faq-item"' + openAttr + '><summary><span>Q. ' + escapeHtml(f.q) + '</span><span class="faq-arrow">▾</span></summary><div class="guide-faq-ans">' + escapeHtml(f.a) + '</div></details>';
+    });
     b.innerHTML = html;
   }
 
