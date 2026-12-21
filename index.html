@@ -101,6 +101,83 @@
     .map-indicator { display: flex; gap: 12px; font-size: 0.75rem; font-weight: 700; }
     .dot-gold, .dot-yellow, .dot-green { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 4px; }
     .dot-gold { background: var(--color-honiin); } .dot-yellow { background: var(--color-honkyoten); } .dot-green { background: var(--color-chokkei); }
+    .indicator-item {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .indicator-item:hover { background: #faf5eb; border-color: var(--color-honiin); }
+    .indicator-item.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .tile-pref.no-clinic { opacity: 0.42; }
+    .tile-pref.no-clinic:hover { opacity: 0.85; }
+    .tile-pref.has-clinic { opacity: 1; stroke: #0f2c4d; stroke-width: 2.2px; filter: drop-shadow(0 2px 3px rgba(15,44,77,0.22)); }
+
+    .card-clinic-name.clickable-clinic { cursor: pointer; transition: color 0.15s; }
+    .card-clinic-name.clickable-clinic:hover { color: var(--color-honiin); text-decoration: underline; text-underline-offset: 4px; }
+    .clinic-photo-box.clickable-clinic { cursor: pointer; overflow: hidden; }
+    .clinic-photo-box.clickable-clinic img { transition: transform 0.25s ease; }
+    .clinic-photo-box.clickable-clinic:hover img { transform: scale(1.03); }
+
+    .empty-clinic-card {
+      background: #fff;
+      border: 1.5px dashed #d6cfc2;
+      border-radius: 18px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .empty-clinic-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 8px;
+    }
+    .empty-clinic-desc {
+      font-size: 0.84rem;
+      color: #475569;
+      line-height: 1.68;
+      margin: 0 auto 16px;
+      max-width: 480px;
+    }
+    .empty-clinic-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .empty-btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .empty-btn-secondary {
+      background: #faf5eb;
+      color: var(--primary);
+      border: 1.5px solid var(--color-honiin);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
 
     .map-hint-text { font-size: 0.84rem; color: var(--text-muted); text-align: center; margin-bottom: 10px; }
     .map-container-relative { position: relative; max-width: 580px; margin: 0 auto 16px; }
@@ -606,9 +683,9 @@
       <div class="map-top-bar">
         <div class="map-title">JAPAN ACUPUNCTURE CLINIC NAVIGATOR</div>
         <div class="map-indicator">
-          <span class="indicator-item"><span class="dot-gold"></span>総本院</span>
-          <span class="indicator-item"><span class="dot-yellow"></span>本拠点</span>
-          <span class="indicator-item"><span class="dot-green"></span>直系院</span>
+          <button type="button" class="indicator-item" data-badge="総本院" onclick="filterByBadge('総本院')"><span class="dot-gold"></span>総本院</button>
+          <button type="button" class="indicator-item" data-badge="本拠点" onclick="filterByBadge('本拠点')"><span class="dot-yellow"></span>本拠点</button>
+          <button type="button" class="indicator-item" data-badge="直系院" onclick="filterByBadge('直系院')"><span class="dot-green"></span>直系院</button>
         </div>
       </div>
 
@@ -641,7 +718,7 @@
       <div class="filter-tags-wrap" id="featureFilterTags"></div>
     </div>
 
-    <div class="list-header">
+    <div class="list-header" id="clinicListAnchor" style="scroll-margin-top: 16px;">
       <h2 class="list-heading">開院中の鍼灸院一覧</h2>
       <span class="count-tag" id="clinicCountBadge">0 CLINICS</span>
     </div>
@@ -795,6 +872,7 @@
   var allCases = [];
   var curPref = 'ALL';
   var curTag = 'ALL';
+  var curBadge = 'ALL';
   var curSymp = 'ALL';
 
   window.addEventListener('DOMContentLoaded', function() {
@@ -1102,14 +1180,71 @@
     b.innerHTML = html;
   }
 
+  function scrollToClinicList() {
+    var target = document.getElementById('clinicListAnchor');
+    if (target && typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
   function buildAreaButtons() {
     var b = document.getElementById('areaNav'); var ps = [];
     allClinics.forEach(function(c) { if (c.pref && ps.indexOf(c.pref) === -1) ps.push(c.pref); });
-    var sn = {}; ps.forEach(function(p) { var s = p.replace(/(都|府|県)$/,''); if(!sn[s]){ sn[s] = 1; var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'area-pill'; bt.textContent = s; bt.onclick = function(){ filterClinics(s); }; b.appendChild(bt); } });
+    var sn = {};
+    ps.forEach(function(p) {
+      var s = p.replace(/(都|府|県)$/,'');
+      if (!sn[s]) {
+        sn[s] = 1;
+        var bt = document.createElement('button');
+        bt.type = 'button';
+        bt.className = 'area-pill';
+        bt.textContent = s;
+        bt.onclick = function(){ filterClinics(s); };
+        b.appendChild(bt);
+      }
+    });
+    // ★ 開院中の都道府県タイルを自動強調（未開院エリアはやさしく控えめに表示）
+    document.querySelectorAll('.tile-pref').forEach(function(tile) {
+      var prefName = (tile.id || '').replace(/^map_/, '');
+      if (sn[prefName]) {
+        tile.classList.add('has-clinic');
+        tile.classList.remove('no-clinic');
+      } else {
+        tile.classList.add('no-clinic');
+        tile.classList.remove('has-clinic');
+      }
+    });
   }
   function filterClinics(p) {
-    curPref = p; document.querySelectorAll('.area-pill').forEach(function(b) { if(b.textContent === p || (p === 'ALL' && b.textContent === '全国すべて')) b.classList.add('active'); else b.classList.remove('active'); });
-    document.querySelectorAll('.tile-pref').forEach(function(t){ t.classList.remove('active'); }); var mt = document.getElementById('map_' + p); if(mt) mt.classList.add('active'); applyFilters();
+    curPref = p;
+    if (p === 'ALL') {
+      curBadge = 'ALL';
+      document.querySelectorAll('.indicator-item').forEach(function(el){ el.classList.remove('active'); });
+    }
+    document.querySelectorAll('.area-pill').forEach(function(b) { if(b.textContent === p || (p === 'ALL' && b.textContent === '全国すべて')) b.classList.add('active'); else b.classList.remove('active'); });
+    document.querySelectorAll('.tile-pref').forEach(function(t){ t.classList.remove('active'); });
+    var mt = document.getElementById('map_' + p);
+    if (mt) mt.classList.add('active');
+    applyFilters();
+    scrollToClinicList();
+  }
+  function filterByBadge(badgeType) {
+    curBadge = (curBadge === badgeType) ? 'ALL' : badgeType;
+    document.querySelectorAll('.indicator-item').forEach(function(el) {
+      el.classList.toggle('active', el.getAttribute('data-badge') === curBadge);
+    });
+    applyFilters();
+    scrollToClinicList();
+  }
+  function resetAllClinicFilters() {
+    curPref = 'ALL';
+    curTag = 'ALL';
+    curBadge = 'ALL';
+    document.querySelectorAll('.area-pill').forEach(function(b) { b.classList.toggle('active', b.textContent === '全国すべて'); });
+    document.querySelectorAll('.filter-tag-btn').forEach(function(b) { b.classList.toggle('active', b.textContent === 'すべて'); });
+    document.querySelectorAll('.indicator-item').forEach(function(el) { el.classList.remove('active'); });
+    document.querySelectorAll('.tile-pref').forEach(function(t) { t.classList.remove('active'); });
+    applyFilters();
+    scrollToClinicList();
   }
   function filterByTag(t) { curTag = t; document.querySelectorAll('.filter-tag-btn').forEach(function(b) { if(b.textContent === t || (t === 'ALL' && b.textContent === 'すべて')) b.classList.add('active'); else b.classList.remove('active'); }); applyFilters(); }
 
@@ -1117,10 +1252,33 @@
     var ls = allClinics.map(function(c, origIdx) { return { c: c, idx: origIdx }; })
       .filter(function(item) {
         var c = item.c;
-        return (curPref === 'ALL' || (c.pref && c.pref.indexOf(curPref) !== -1)) && (curTag === 'ALL' || (c.tags && c.tags.indexOf(curTag) !== -1));
+        var b = c.badge || '';
+        var prefOk = (curPref === 'ALL' || (c.pref && c.pref.indexOf(curPref) !== -1));
+        var tagOk = (curTag === 'ALL' || (c.tags && c.tags.indexOf(curTag) !== -1));
+        var badgeOk = true;
+        if (curBadge === '総本院') badgeOk = (b.indexOf('総本院') !== -1 || b.indexOf('本院') !== -1);
+        else if (curBadge === '本拠点') badgeOk = (b.indexOf('本拠点') !== -1);
+        else if (curBadge === '直系院') badgeOk = (b.indexOf('直系') !== -1);
+        return prefOk && tagOk && badgeOk;
       });
     document.getElementById('clinicCountBadge').textContent = ls.length + ' CLINICS';
     var box = document.getElementById('clinicListContainer'); box.innerHTML = '';
+
+    if (ls.length === 0) {
+      var titleText = (curPref !== 'ALL')
+        ? ('現在、' + escapeHtml(curPref) + 'エリアには直系院がございません')
+        : '選択中の条件に一致する院がございません';
+      box.innerHTML =
+        '<div class="empty-clinic-card">' +
+          '<h3 class="empty-clinic-title">📍 ' + titleText + '</h3>' +
+          '<p class="empty-clinic-desc">現在、東京・埼玉・神奈川・福岡にて開院しております。遠方から銀座総本院へご来院される方も多くいらっしゃいますので、全国一覧や1,200疾患の詳しい解説もぜひご覧ください。</p>' +
+          '<div class="empty-clinic-actions">' +
+            '<button type="button" class="empty-btn-primary" onclick="resetAllClinicFilters()">全国すべての開院中一覧を見る</button>' +
+            '<a href="./disease/index.html" class="empty-btn-secondary">🌿 症状・疾患解説（1,200件）を見る</a>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
 
     ls.forEach(function(item) {
       var c = item.c;
@@ -1135,7 +1293,7 @@
 
       var badgeHtml = b ? '<span class="' + bc + '">' + escapeHtml(b) + '</span>' : '';
       var safeImgUrl = toPublicDriveImageUrl(c.imageUrl);
-      var photoHtml = safeImgUrl ? '<div class="clinic-photo-box"><img src="' + escapeHtml(safeImgUrl) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(c.imageUrl) + '\';" class="clinic-photo-img" loading="lazy" alt="' + escapeHtml(n) + '"></div>' : '';
+      var photoHtml = safeImgUrl ? '<div class="clinic-photo-box clickable-clinic" onclick="openClinicDetailModal(' + origIdx + ')" title="詳細・院長ストーリーを見る"><img src="' + escapeHtml(safeImgUrl) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(c.imageUrl) + '\';" class="clinic-photo-img" loading="lazy" alt="' + escapeHtml(n) + '"></div>' : '';
       var accessHtml = c.access ? '<div class="detail-line">📍 <a href="https://maps.google.com/?q=' + encodeURIComponent(n + ' ' + c.access) + '" target="_blank" rel="noopener noreferrer" class="map-direct-link">' + escapeHtml(c.access) + '</a></div>' : '';
       var hoursHtml = c.hours ? '<div class="detail-line">🕒 ' + escapeHtml(c.hours) + '</div>' : '';
 
@@ -1155,7 +1313,7 @@
         '<div class="card-layout-wrapper">' +
           '<div class="card-left-col">' +
             '<div class="badge-row">' + badgeHtml + '<span style="font-size:0.75rem;color:#64748b;">📍 ' + escapeHtml(c.pref||'') + '</span></div>' +
-            '<h3 class="card-clinic-name">' + escapeHtml(n) + '</h3>' +
+            '<h3 class="card-clinic-name clickable-clinic" onclick="openClinicDetailModal(' + origIdx + ')" title="詳細・院長ストーリーを見る">' + escapeHtml(n) + '</h3>' +
             '<div class="card-main-content">' +
               photoHtml +
               '<div class="card-details-box">' +
