@@ -40,6 +40,8 @@ YT_BY_SLUG = YOUTUBE_CATALOG.get("by_slug", {})
 # 旧サイト自動取り込み等に混入した無関係なショート動画の除外リスト
 BLOCKED_YT_IDS = {
     "e1V3jLvL6E4",  # 【幹細胞美容鍼は肌質を変えれる】最先端の鍼灸、ぜひご覧ください#acupuncture #shorts
+    "fUnKHxdkCfM",  # スピリチュアル言及Q&A（ブランド方針により除外）
+    "Xbyd2Spgb3c",  # スピリチュアル言及Q&A（ブランド方針により除外）
 }
 
 
@@ -295,7 +297,7 @@ def render_youtube_section_card(d: dict) -> str:
     """公式YouTube動画紹介＋厳選切り抜き（1本目表示・2本目以降折りたたみ）を1枚の美しいカードにまとめる。"""
     e = html.escape
     slug = d["slug"]
-    videos = YT_BY_SLUG.get(slug, [])
+    videos = [v for v in YT_BY_SLUG.get(slug, []) if v.get("id") not in BLOCKED_YT_IDS]
 
     # 公式チャンネル動画カード（「このような説明をしている動画」紹介付き）
     videos_html = ""
@@ -310,7 +312,7 @@ def render_youtube_section_card(d: dict) -> str:
                 f'class="group grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-center rounded-2xl border border-slate-200 bg-[#faf8f4] hover:bg-white hover:border-[#b68d40] p-3.5 transition-all">'
                 f'<div class="sm:col-span-5 relative rounded-xl overflow-hidden bg-slate-900 aspect-video">'
                 f'<img src="{e(thumb)}" alt="{e(v["title"])}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />'
-                f'<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-red-600 text-white text-[10px] font-bold">▶ YouTube</span>'
+                f'<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-red-600 text-white text-[10px] font-bold">▶ YouTube{(" " + e(v["duration"])) if v.get("duration") else ""}</span>'
                 f'</div>'
                 f'<div class="sm:col-span-7 space-y-1.5">'
                 f'<p class="font-mincho font-bold text-sm sm:text-[15px] text-[#16284c] group-hover:text-[#b68d40] leading-snug">{e(v["title"])}</p>'
@@ -2855,16 +2857,23 @@ def render_detail_html(d: dict, by_category: dict[str, list[dict]]) -> str:
     visual_hero_card = render_plan_b_visual_card(d)
     mech_block_html = render_mechanism_block(d)
     mid_cases_bridge = (
-        f'<div class="rounded-2xl bg-[#faf5eb] border border-[#e5d5b5] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">'
-        f'<div class="text-xs sm:text-sm text-[#16284c]">'
-        f'<p class="font-bold">✨ 「同じような症状で本当に良くなるの？」という方へ</p>'
-        f'<p class="text-[11px] sm:text-xs text-slate-600 mt-0.5">当グループの実際の臨床改善事例や、お近くの院の空き枠をご確認いただけます。</p>'
+        f'<section class="rounded-3xl bg-[#faf5eb] border border-[#e5d5b5] px-5 py-5 sm:px-6 sm:py-6 space-y-3.5 shadow-sm">'
+        f'<div class="space-y-1.5">'
+        f'<p class="text-[11px] font-bold tracking-wider text-[#b68d40]">SOZEN 3-PILLAR APPROACH</p>'
+        f'<h2 class="font-mincho text-base sm:text-lg font-bold text-[#16284c]">銀座そうぜん鍼灸院の「3つのアプローチ」とご相談案内</h2>'
+        f'<p class="text-xs sm:text-sm text-slate-700 leading-relaxed">{e(d["name"])}をはじめ、検査で「異常なし」と言われたお悩みにも、西洋医学の解剖学・神経学・血液データに基づき、お身体の状態に合わせた3本柱で向き合います。</p>'
         f'</div>'
-        f'<div class="flex flex-wrap gap-2 shrink-0">'
-        f'<a href="{e(PORTAL_URL)}?tab=cases" class="px-4 py-2 rounded-full bg-white border border-[#b68d40] hover:bg-[#b68d40] hover:text-white text-[#16284c] text-xs font-bold transition-colors">✨ 改善事例を見る</a>'
-        f'<a href="{e(PORTAL_URL)}" class="px-4 py-2 rounded-full bg-[#16284c] hover:bg-[#243b6b] text-white text-xs font-bold transition-colors">🏥 最寄り院を探す →</a>'
+        f'<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">'
+        f'<div class="rounded-xl bg-white/90 border border-[#e8e3d9] px-3 py-2.5"><span class="font-bold text-[#16284c]">① 深層筋アプローチ</span><p class="text-[11px] text-slate-600 mt-0.5">深部の筋緊張と局所循環を丁寧に評価</p></div>'
+        f'<div class="rounded-xl bg-white/90 border border-[#e8e3d9] px-3 py-2.5"><span class="font-bold text-[#16284c]">② 脳の過覚醒・自律神経</span><p class="text-[11px] text-slate-600 mt-0.5">神経の興奮・過敏状態の鎮静を図る</p></div>'
+        f'<div class="rounded-xl bg-white/90 border border-[#e8e3d9] px-3 py-2.5"><span class="font-bold text-[#16284c]">③ 血流・内臓バランス</span><p class="text-[11px] text-slate-600 mt-0.5">血液データや全身の土台から整える</p></div>'
         f'</div>'
+        f'<div class="flex flex-wrap items-center gap-2.5 pt-1">'
+        f'<a href="{e(PORTAL_URL)}" class="px-5 py-2.5 rounded-full bg-[#16284c] hover:bg-[#243b6b] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">📅 空き枠確認・ご予約（全国6院） →</a>'
+        f'<a href="{e(PORTAL_URL)}?tab=cases" class="px-4 py-2.5 rounded-full bg-white border border-[#b68d40] hover:bg-[#b68d40] hover:text-white text-[#16284c] text-xs sm:text-sm font-bold transition-colors">✨ 臨床改善事例を見る</a>'
         f'</div>'
+        f'<p class="text-[11px] text-slate-500 leading-relaxed">※施術の感じ方や経過には個人差があり、特定の効果を保証するものではありません。医療機関での検査・標準治療と併用しながらご相談ください。</p>'
+        f'</section>'
     )
     if rich_html:
         rich_with_mech = inject_mechanism_into_rich_html(rich_html, mech_block_html)
@@ -3253,6 +3262,34 @@ def render_index_html(diseases: list[dict]) -> str:
       return `<a href="./${{esc(d.slug)}}.html" class="group bg-white rounded-2xl border border-[#e8e3d9] shadow-sm hover:border-[#b68d40] transition-all overflow-hidden flex"><div class="w-1.5 shrink-0 bg-[#16284c] group-hover:bg-[#b68d40]"></div><div class="flex-1 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center"><div class="sm:col-span-4">${{thumb}}</div><div class="sm:col-span-8 space-y-2"><div class="flex flex-wrap items-center gap-1.5">${{badges}}</div><h3 class="font-mincho text-lg sm:text-xl font-bold text-[#16284c] group-hover:text-[#b68d40]">${{esc(d.name)}}</h3><p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${{esc(d.summary)}}</p><div class="text-right text-xs font-semibold text-[#16284c]">詳しい解説を読む →</div></div></div></a>`;
     }}
 
+    let lastHitCount = INDEXED.length;
+    let searchTimer = null;
+    let lastTrackedSearchKey = "";
+
+    function scrollToList() {{
+      const listEl = document.getElementById("list");
+      if (!listEl) return;
+      const rect = listEl.getBoundingClientRect();
+      if (rect.top > 120 || rect.top < 0) {{
+        const top = window.pageYOffset + rect.top - 16;
+        window.scrollTo({{ top: Math.max(0, top), behavior: "smooth" }});
+      }}
+    }}
+
+    function trackDiseaseSearch(term, hitCount, trigger) {{
+      if (typeof window.gtag !== "function") return;
+      const cleaned = String(term || "").trim().slice(0, 60);
+      if (!cleaned) return;
+      const key = cleaned + "|" + hitCount + "|" + trigger;
+      if (key === lastTrackedSearchKey) return;
+      lastTrackedSearchKey = key;
+      gtag("event", "disease_search", {{
+        search_term: cleaned,
+        hit_count: hitCount,
+        search_trigger: trigger
+      }});
+    }}
+
     function render() {{
       const counts = {{ "すべて": INDEXED.length }};
       INDEXED.forEach((d) => {{ counts[d.category] = (counts[d.category] || 0) + 1; }});
@@ -3269,6 +3306,7 @@ def render_index_html(diseases: list[dict]) -> str:
         return tokens.every((tk) => d._haystack.includes(tk));
       }});
 
+      lastHitCount = filtered.length;
       document.getElementById("count").textContent = filtered.length;
       const slice = filtered.slice(0, visibleLimit);
       document.getElementById("list").innerHTML = slice.map(cardHtml).join("") || '<p class="text-center text-sm text-slate-500 py-10 bg-white rounded-2xl border border-[#e8e3d9]">該当する疾患が見つかりませんでした。別のひらがな・キーワードでお試しください。</p>';
@@ -3282,21 +3320,50 @@ def render_index_html(diseases: list[dict]) -> str:
       }} else {{
         wrap.classList.add("hidden");
       }}
+      return filtered.length;
     }}
 
-    document.getElementById("q").addEventListener("input", (e) => {{ query = e.target.value; visibleLimit = 30; render(); }});
+    const qInput = document.getElementById("q");
+    qInput.addEventListener("input", (e) => {{
+      query = e.target.value;
+      visibleLimit = 30;
+      const hits = render();
+      clearTimeout(searchTimer);
+      if (query.trim().length >= 2) {{
+        searchTimer = setTimeout(() => trackDiseaseSearch(query, hits, "input"), 1200);
+      }}
+    }});
+    qInput.addEventListener("keydown", (e) => {{
+      if (e.key === "Enter") {{
+        e.preventDefault();
+        clearTimeout(searchTimer);
+        if (query.trim().length >= 1) {{
+          trackDiseaseSearch(query, lastHitCount, "enter");
+        }}
+        qInput.blur();
+        scrollToList();
+      }}
+    }});
     document.getElementById("cats").addEventListener("click", (e) => {{
       const b = e.target.closest("button[data-cat]");
-      if (b) {{ selectedCat = b.dataset.cat; visibleLimit = 30; render(); }}
+      if (b) {{
+        selectedCat = b.dataset.cat;
+        visibleLimit = 30;
+        render();
+        scrollToList();
+      }}
     }});
     document.getElementById("quick-chips").addEventListener("click", (e) => {{
       const b = e.target.closest("button[data-quick]");
       if (b) {{
+        clearTimeout(searchTimer);
         query = b.dataset.quick;
         selectedCat = "すべて";
         visibleLimit = 30;
-        document.getElementById("q").value = query;
-        render();
+        qInput.value = query;
+        const hits = render();
+        trackDiseaseSearch(query, hits, "quick_chip");
+        scrollToList();
       }}
     }});
     document.getElementById("load-more-btn").addEventListener("click", () => {{ visibleLimit += 50; render(); }});
