@@ -43,10 +43,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap"></noscript>
   <style>
     :root { --bg: #f6f4ef; --surface: #ffffff; --primary: #16284c; --color-honiin: #b68d40; --color-honkyoten: #eab308; --color-chokkei: #65a30d; --text-dark: #1e293b; --text-muted: #64748b; --border: #e8e3d9; --radius: 14px; --radius-sm: 8px; --shadow-sm: 0 4px 14px rgba(15,44,77,0.05); }
     * { box-sizing: border-box; }
+    button, a, .clickable-clinic, .tile-pref, .indicator-item, .area-pill, .filter-tag-btn, .mascot-bubble, summary { touch-action: manipulation; }
+    .clinic-card, .case-card { content-visibility: auto; contain-intrinsic-size: auto 260px; }
     body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text-dark); margin: 0; padding: 20px 12px 48px; line-height: 1.6; }
     .portal-wrap { max-width: 860px; margin: 0 auto; overflow-x: hidden; }
     .brand-header { text-align: center; margin-bottom: 18px; }
@@ -1115,9 +1118,10 @@
 
   function filterCases() {
     curSymp = document.getElementById('symptomSelect').value;
-    var box = document.getElementById('caseListContainer'); box.innerHTML = '';
+    var box = document.getElementById('caseListContainer');
     var ls = (curSymp === 'ALL') ? allCases : allCases.filter(function(c) { return c.symptom && c.symptom.indexOf(curSymp) !== -1; });
     document.getElementById('caseCountBadge').textContent = ls.length + ' CASES';
+    var frag = document.createDocumentFragment();
     ls.forEach(function(c) {
       var d = document.createElement('div'); d.className = 'case-card'; d.onclick = function() { openCaseModal(c); };
       var shortP = c.problem.length > 40 ? c.problem.substring(0, 40) + '...' : c.problem;
@@ -1125,8 +1129,10 @@
       var reportTitle = c.complaint ? escapeHtml(c.complaint) : '改善レポート';
 
       d.innerHTML = '<div class="case-title"><span class="symptom-badge">【' + escapeHtml(c.symptom) + '】</span><span class="complaint-highlight">' + reportTitle + '</span></div><div class="case-meta">👤 ' + escapeHtml(c.demographic) + ' <span class="clinic-name-badge">📍 ' + escapeHtml(c.clinic) + '</span> ' + mb + '</div><div class="case-problem">💬 ' + escapeHtml(shortP) + '</div><div style="font-size:0.75rem; color:var(--color-honiin); text-align:right; margin-top:8px;">詳細を読む →</div>';
-      box.appendChild(d);
+      frag.appendChild(d);
     });
+    box.innerHTML = '';
+    box.appendChild(frag);
   }
 
   function openCaseModal(c) {
@@ -1183,7 +1189,9 @@
   function scrollToClinicList() {
     var target = document.getElementById('clinicListAnchor');
     if (target && typeof target.scrollIntoView === 'function') {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      requestAnimationFrame(function() {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     }
   }
   function buildAreaButtons() {
@@ -1262,7 +1270,7 @@
         return prefOk && tagOk && badgeOk;
       });
     document.getElementById('clinicCountBadge').textContent = ls.length + ' CLINICS';
-    var box = document.getElementById('clinicListContainer'); box.innerHTML = '';
+    var box = document.getElementById('clinicListContainer');
 
     if (ls.length === 0) {
       var titleText = (curPref !== 'ALL')
@@ -1280,6 +1288,7 @@
       return;
     }
 
+    var frag = document.createDocumentFragment();
     ls.forEach(function(item) {
       var c = item.c;
       var origIdx = item.idx;
@@ -1293,7 +1302,7 @@
 
       var badgeHtml = b ? '<span class="' + bc + '">' + escapeHtml(b) + '</span>' : '';
       var safeImgUrl = toPublicDriveImageUrl(c.imageUrl);
-      var photoHtml = safeImgUrl ? '<div class="clinic-photo-box clickable-clinic" onclick="openClinicDetailModal(' + origIdx + ')" title="詳細・院長ストーリーを見る"><img src="' + escapeHtml(safeImgUrl) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(c.imageUrl) + '\';" class="clinic-photo-img" loading="lazy" alt="' + escapeHtml(n) + '"></div>' : '';
+      var photoHtml = safeImgUrl ? '<div class="clinic-photo-box clickable-clinic" onclick="openClinicDetailModal(' + origIdx + ')" title="詳細・院長ストーリーを見る"><img src="' + escapeHtml(safeImgUrl) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(c.imageUrl) + '\';" class="clinic-photo-img" loading="lazy" decoding="async" alt="' + escapeHtml(n) + '"></div>' : '';
       var accessHtml = c.access ? '<div class="detail-line">📍 <a href="https://maps.google.com/?q=' + encodeURIComponent(n + ' ' + c.access) + '" target="_blank" rel="noopener noreferrer" class="map-direct-link">' + escapeHtml(c.access) + '</a></div>' : '';
       var hoursHtml = c.hours ? '<div class="detail-line">🕒 ' + escapeHtml(c.hours) + '</div>' : '';
 
@@ -1327,8 +1336,10 @@
           '</div>' +
         '</div>' + tagsHtml;
 
-      box.appendChild(d);
+      frag.appendChild(d);
     });
+    box.innerHTML = '';
+    box.appendChild(frag);
   }
 </script>
 <script>
