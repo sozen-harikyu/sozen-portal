@@ -311,7 +311,7 @@ def render_youtube_section_card(d: dict) -> str:
                 f'<a href="{e(vurl)}" target="_blank" rel="noopener" '
                 f'class="group grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-center rounded-2xl border border-slate-200 bg-[#faf8f4] hover:bg-white hover:border-[#b68d40] p-3.5 transition-all">'
                 f'<div class="sm:col-span-5 relative rounded-xl overflow-hidden bg-slate-900 aspect-video">'
-                f'<img src="{e(thumb)}" alt="{e(v["title"])}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />'
+                f'<img src="{e(thumb)}" alt="{e(v["title"])}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />'
                 f'<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-red-600 text-white text-[10px] font-bold">▶ YouTube{(" " + e(v["duration"])) if v.get("duration") else ""}</span>'
                 f'</div>'
                 f'<div class="sm:col-span-7 space-y-1.5">'
@@ -2974,8 +2974,9 @@ def render_detail_html(d: dict, by_category: dict[str, list[dict]]) -> str:
   <link rel="stylesheet" href="./tailwind.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
-  <style>body {{ font-family: 'Noto Sans JP', sans-serif; background-color: #f6f4ef; color: #1e293b; }} .font-mincho {{ font-family: 'Noto Serif JP', serif; }}{RICH_ARTICLE_CSS}</style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" /></noscript>
+  <style>body {{ font-family: 'Noto Sans JP', sans-serif; background-color: #f6f4ef; color: #1e293b; }} .font-mincho {{ font-family: 'Noto Serif JP', serif; }} button, a, summary {{ touch-action: manipulation; }}{RICH_ARTICLE_CSS}</style>
   {structured_ld_html}
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
@@ -3179,12 +3180,14 @@ def render_index_html(diseases: list[dict]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>症状・疾患から探す｜そうぜん鍼灸院グループ</title>
   <meta name="description" content="銀座そうぜん鍼灸院グループが対応する全{len(diseases):,}疾患・症状をひらがな・キーワード・カテゴリから検索できる総合解説ページです。" />
+  <link rel="canonical" href="{e(SITE_BASE_URL)}/disease/index.html" />
   {robots_meta_tag()}
   <link rel="stylesheet" href="./tailwind.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
-  <style>body {{ font-family: 'Noto Sans JP', sans-serif; background-color: #f6f4ef; color: #1e293b; }} .font-mincho {{ font-family: 'Noto Serif JP', serif; }}</style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@700&display=swap" /></noscript>
+  <style>body {{ font-family: 'Noto Sans JP', sans-serif; background-color: #f6f4ef; color: #1e293b; }} .font-mincho {{ font-family: 'Noto Serif JP', serif; }} button, a {{ touch-action: manipulation; }} #list > a {{ content-visibility: auto; contain-intrinsic-size: auto 210px; }}</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QNDCVWF2W9"></script>
 <script>
@@ -3253,7 +3256,7 @@ def render_index_html(diseases: list[dict]) -> str:
     }}));
 
     function cardHtml(d) {{
-      const thumb = `<img src="./cards/${{esc(d.slug)}}.svg" alt="${{esc(d.name)}}" loading="lazy" class="w-full h-36 sm:h-full object-cover rounded-xl border border-slate-100 shadow-xs" />`;
+      const thumb = `<img src="./cards/${{esc(d.slug)}}.svg" alt="${{esc(d.name)}}" loading="lazy" decoding="async" class="w-full h-36 sm:h-full object-cover rounded-xl border border-slate-100 shadow-xs" />`;
       const badges = [
         `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#16284c] text-white">${{esc(d.category)}}</span>`,
         d.has_youtube ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#eef7fc] text-[#0369a1] border border-[#bae6fd]">🎥 YouTube解説あり</span>` : "",
@@ -3290,15 +3293,30 @@ def render_index_html(diseases: list[dict]) -> str:
       }});
     }}
 
-    function render() {{
+    const CAT_ACTIVE_CLS = "px-3.5 py-1.5 rounded-full text-xs font-medium border bg-[#b68d40] text-white border-[#b68d40]";
+    const CAT_IDLE_CLS = "px-3.5 py-1.5 rounded-full text-xs font-medium border bg-slate-50 text-slate-600 border-slate-200 hover:border-[#b68d40]";
+    const catsEl = document.getElementById("cats");
+    let catButtons = [];
+
+    function initCategories() {{
       const counts = {{ "すべて": INDEXED.length }};
       INDEXED.forEach((d) => {{ counts[d.category] = (counts[d.category] || 0) + 1; }});
-      document.getElementById("cats").innerHTML = Object.keys(counts).map((c) => {{
-        const active = c === selectedCat;
-        const cls = active ? "bg-[#b68d40] text-white border-[#b68d40]" : "bg-slate-50 text-slate-600 border-slate-200 hover:border-[#b68d40]";
-        return `<button type="button" data-cat="${{esc(c)}}" class="px-3.5 py-1.5 rounded-full text-xs font-medium border ${{cls}}">${{esc(c)}} (${{counts[c]}})</button>`;
+      catsEl.innerHTML = Object.keys(counts).map((c) => {{
+        const cls = (c === selectedCat) ? CAT_ACTIVE_CLS : CAT_IDLE_CLS;
+        return `<button type="button" data-cat="${{esc(c)}}" class="${{cls}}">${{esc(c)}} (${{counts[c]}})</button>`;
       }}).join("");
+      catButtons = Array.from(catsEl.querySelectorAll("button[data-cat]"));
+    }}
 
+    function updateCategoryStyles() {{
+      for (let i = 0; i < catButtons.length; i++) {{
+        const btn = catButtons[i];
+        btn.className = (btn.dataset.cat === selectedCat) ? CAT_ACTIVE_CLS : CAT_IDLE_CLS;
+      }}
+    }}
+
+    function render() {{
+      updateCategoryStyles();
       const tokens = norm(query).split(" ").filter(Boolean);
       const filtered = INDEXED.filter((d) => {{
         if (selectedCat !== "すべて" && d.category !== selectedCat) return false;
@@ -3324,38 +3342,60 @@ def render_index_html(diseases: list[dict]) -> str:
     }}
 
     const qInput = document.getElementById("q");
+    let renderTimer = null;
+    let isComposing = false;
+
+    function scheduleInputRender() {{
+      clearTimeout(renderTimer);
+      renderTimer = setTimeout(() => {{
+        visibleLimit = 30;
+        const hits = render();
+        clearTimeout(searchTimer);
+        if (query.trim().length >= 2) {{
+          searchTimer = setTimeout(() => trackDiseaseSearch(query, hits, "input"), 1200);
+        }}
+      }}, 120);
+    }}
+
+    qInput.addEventListener("compositionstart", () => {{ isComposing = true; }});
+    qInput.addEventListener("compositionend", (e) => {{
+      isComposing = false;
+      query = e.target.value;
+      scheduleInputRender();
+    }});
     qInput.addEventListener("input", (e) => {{
       query = e.target.value;
-      visibleLimit = 30;
-      const hits = render();
-      clearTimeout(searchTimer);
-      if (query.trim().length >= 2) {{
-        searchTimer = setTimeout(() => trackDiseaseSearch(query, hits, "input"), 1200);
-      }}
+      if (isComposing || e.isComposing) return;
+      scheduleInputRender();
     }});
     qInput.addEventListener("keydown", (e) => {{
-      if (e.key === "Enter") {{
+      if (e.key === "Enter" && !isComposing && !e.isComposing) {{
         e.preventDefault();
+        clearTimeout(renderTimer);
         clearTimeout(searchTimer);
+        visibleLimit = 30;
+        const hits = render();
         if (query.trim().length >= 1) {{
-          trackDiseaseSearch(query, lastHitCount, "enter");
+          trackDiseaseSearch(query, hits, "enter");
         }}
         qInput.blur();
-        scrollToList();
+        requestAnimationFrame(scrollToList);
       }}
     }});
-    document.getElementById("cats").addEventListener("click", (e) => {{
+    catsEl.addEventListener("click", (e) => {{
       const b = e.target.closest("button[data-cat]");
       if (b) {{
+        clearTimeout(renderTimer);
         selectedCat = b.dataset.cat;
         visibleLimit = 30;
         render();
-        scrollToList();
+        requestAnimationFrame(scrollToList);
       }}
     }});
     document.getElementById("quick-chips").addEventListener("click", (e) => {{
       const b = e.target.closest("button[data-quick]");
       if (b) {{
+        clearTimeout(renderTimer);
         clearTimeout(searchTimer);
         query = b.dataset.quick;
         selectedCat = "すべて";
@@ -3363,10 +3403,11 @@ def render_index_html(diseases: list[dict]) -> str:
         qInput.value = query;
         const hits = render();
         trackDiseaseSearch(query, hits, "quick_chip");
-        scrollToList();
+        requestAnimationFrame(scrollToList);
       }}
     }});
     document.getElementById("load-more-btn").addEventListener("click", () => {{ visibleLimit += 50; render(); }});
+    initCategories();
     render();
   </script>
 <script>
