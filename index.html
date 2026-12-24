@@ -661,6 +661,15 @@
 </script>
 </head>
 <body>
+<!-- Overseas-only YouTube English showcase bar (hidden for Japanese browsers) -->
+<div id="overseasYtBar" style="display:none;background:#16284c;color:#fff;border-bottom:2px solid #b68d40;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <div style="max-width:1100px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:13px;position:relative;padding-right:38px;">
+    <span style="color:#f3dfb1;font-weight:700;">🌏 Watching from outside Japan?</span>
+    <span style="color:rgba(255,255,255,0.92);">Watch our deep-muscle acupuncture videos in English</span>
+    <a id="overseasYtLink" href="./youtube-en.html" style="display:inline-flex;align-items:center;gap:5px;background:#b68d40;color:#111f3b;font-weight:800;font-size:12px;padding:5px 13px;border-radius:999px;text-decoration:none;white-space:nowrap;">▶ Watch YouTube (EN)</a>
+    <button id="overseasYtClose" type="button" aria-label="Close banner" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:rgba(255,255,255,0.75);font-size:18px;line-height:1;cursor:pointer;padding:4px 8px;">&times;</button>
+  </div>
+</div>
 
 <div class="portal-wrap">
   <div class="brand-header">
@@ -1360,6 +1369,38 @@
       gtag('event', 'inquiry_click', { link_text: text });
     }
   }, true);
+})();
+</script>
+<script>
+(function(){
+  try {
+    var bar = document.getElementById('overseasYtBar');
+    if (!bar) return;
+    var params = new URLSearchParams(window.location.search);
+    var forceEn = params.get('lang') === 'en';
+    var dismissed = false;
+    try { dismissed = sessionStorage.getItem('sozen_yt_en_dismissed') === '1'; } catch(e){}
+    var lang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'ja').toLowerCase();
+    var isJapanese = (lang === 'ja' || lang.indexOf('ja-') === 0);
+    if (forceEn || (!isJapanese && !dismissed)) {
+      bar.style.display = 'block';
+    }
+    var closeBtn = document.getElementById('overseasYtClose');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function(){
+        bar.style.display = 'none';
+        try { sessionStorage.setItem('sozen_yt_en_dismissed', '1'); } catch(e){}
+      });
+    }
+    var ctaLink = document.getElementById('overseasYtLink');
+    if (ctaLink) {
+      ctaLink.addEventListener('click', function(){
+        if (typeof gtag === 'function') {
+          gtag('event', 'overseas_yt_banner_click', { browser_lang: lang });
+        }
+      });
+    }
+  } catch(e){}
 })();
 </script>
 </body>
