@@ -532,8 +532,14 @@
     .card-details-box { font-size: 0.85rem; color: #334155; }
     @media (max-width: 600px) { .card-main-content { flex-direction: column; } .clinic-photo-box { width: 100%; height: 160px; } }
 
-    .detail-line { display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px; }
+    .detail-line { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 4px; }
     .map-direct-link { color: #0369a1; text-decoration: underline; font-weight: 600; }
+    .access-block { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .access-top-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .map-chip-badge { display: inline-flex; align-items: center; gap: 2px; padding: 1px 7px; font-size: 0.7rem; font-weight: 700; color: #0369a1; background: #e0f2fe; border: 1px solid #bae6fd; border-radius: 999px; text-decoration: none; white-space: nowrap; line-height: 1.4; }
+    .access-addr-sub { display: block; font-size: 0.78rem; color: #475569; font-weight: 500; line-height: 1.45; margin-top: 1px; }
+    .access-addr-link { color: inherit; text-decoration: none; }
+    .access-addr-link:hover { text-decoration: underline; color: #0369a1; }
     .btn-video-watch { display: inline-flex; align-items: center; padding: 4px 12px; background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; border-radius: 20px; font-size: 0.75rem; font-weight: 700; cursor: pointer; margin-top: 4px; font-family: inherit; }
 
     /* ★ 全スマホ対応SNSピル型ボタン */
@@ -889,7 +895,7 @@
 
   window.addEventListener('DOMContentLoaded', function() {
     if (location.search.indexOf('tab=cases') !== -1 || location.hash === '#cases') {
-      switchTab('cases');
+      switchTab('cases', 'url_param');
     }
     loadPortalData();
     loadDiseasesIndex();
@@ -990,11 +996,40 @@
       .catch(function() {});
   }
 
-  function switchTab(t) {
+  function switchTab(t, source) {
     document.getElementById('tabClinics').classList.toggle('active', t==='clinics');
     document.getElementById('tabCases').classList.toggle('active', t==='cases');
     document.getElementById('clinicsSection').style.display = (t==='clinics') ? 'block' : 'none';
     document.getElementById('casesSection').style.display = (t==='cases') ? 'block' : 'none';
+    if (t === 'cases' && typeof gtag === 'function') {
+      gtag('event', 'cases_tab_open', { open_source: source || 'top_tab' });
+    }
+  }
+
+  function buildClinicAccessHtml(clinicName, rawAccess, rawAddress) {
+    var acc = (rawAccess || '').trim();
+    var addr = (rawAddress || '').trim();
+    if (!addr && acc) {
+      var parts = acc.split(/\r?\n|\s*[|｜]\s*/);
+      if (parts.length >= 2) {
+        acc = parts[0].trim();
+        addr = parts.slice(1).join(' ').trim();
+      }
+    }
+    if (!acc && !addr) return '';
+    var mapQuery = addr ? (clinicName + ' ' + addr) : (clinicName + ' ' + acc);
+    var mapUrl = 'https://maps.google.com/?q=' + encodeURIComponent(mapQuery);
+    var mainLabel = acc || addr;
+    var subHtml = (acc && addr)
+      ? '<span class="access-addr-sub"><a href="' + mapUrl + '" target="_blank" rel="noopener noreferrer" class="access-addr-link">' + escapeHtml(addr) + '</a></span>'
+      : '';
+    return '<div class="access-block">' +
+      '<div class="access-top-row">' +
+        '<a href="' + mapUrl + '" target="_blank" rel="noopener noreferrer" class="map-direct-link">' + escapeHtml(mainLabel) + '</a>' +
+        '<a href="' + mapUrl + '" target="_blank" rel="noopener noreferrer" class="map-chip-badge" aria-label="Googleマップで開く">地図 ↗</a>' +
+      '</div>' +
+      subHtml +
+    '</div>';
   }
 
   function toPublicDriveImageUrl(u) {
@@ -1040,8 +1075,8 @@
 
     var specHtml =
       '<div class="cm-spec-grid">' +
-        '<div class="cm-spec-card"><span>📍</span><div><div class="cm-spec-k">アクセス</div><div class="cm-spec-v">' +
-          (c.access ? '<a href="https://maps.google.com/?q=' + encodeURIComponent(c.name + ' ' + c.access) + '" target="_blank" rel="noopener noreferrer" class="map-direct-link">' + escapeHtml(c.access) + '</a>' : '各院予約ページをご確認ください') +
+        '<div class="cm-spec-card"><span>📍</span><div><div class="cm-spec-k">アクセス・住所</div><div class="cm-spec-v">' +
+          ((c.access || c.address) ? buildClinicAccessHtml(c.name, c.access, c.address) : '各院予約ページをご確認ください') +
         '</div></div></div>' +
         '<div class="cm-spec-card"><span>🕒</span><div><div class="cm-spec-k">営業時間</div><div class="cm-spec-v">' + escapeHtml(c.hours || '完全予約制') + '</div></div></div>' +
       '</div>';
@@ -1145,6 +1180,13 @@
   }
 
   function openCaseModal(c) {
+    if (typeof gtag === 'function') {
+      gtag('event', 'case_detail_open', {
+        case_symptom: (c.symptom || '').slice(0, 60),
+        case_clinic: (c.clinic || '').slice(0, 40),
+        case_title: (c.complaint || '改善レポート').slice(0, 80)
+      });
+    }
     var btn = '';
     var target = c.clinic.replace(/院$/, '');
     var match = allClinics.find(function(cl) { return cl.name.indexOf(target) !== -1 || c.clinic.indexOf(cl.name) !== -1; });
@@ -1312,7 +1354,8 @@
       var badgeHtml = b ? '<span class="' + bc + '">' + escapeHtml(b) + '</span>' : '';
       var safeImgUrl = toPublicDriveImageUrl(c.imageUrl);
       var photoHtml = safeImgUrl ? '<div class="clinic-photo-box clickable-clinic" onclick="openClinicDetailModal(' + origIdx + ')" title="詳細・院長ストーリーを見る"><img src="' + escapeHtml(safeImgUrl) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(c.imageUrl) + '\';" class="clinic-photo-img" loading="lazy" decoding="async" alt="' + escapeHtml(n) + '"></div>' : '';
-      var accessHtml = c.access ? '<div class="detail-line">📍 <a href="https://maps.google.com/?q=' + encodeURIComponent(n + ' ' + c.access) + '" target="_blank" rel="noopener noreferrer" class="map-direct-link">' + escapeHtml(c.access) + '</a></div>' : '';
+      var accessInner = buildClinicAccessHtml(n, c.access, c.address);
+      var accessHtml = accessInner ? '<div class="detail-line"><span>📍</span>' + accessInner + '</div>' : '';
       var hoursHtml = c.hours ? '<div class="detail-line">🕒 ' + escapeHtml(c.hours) + '</div>' : '';
 
       var tagsHtml = '';
